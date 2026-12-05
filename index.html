@@ -6,6 +6,40 @@
   <title>Wassim Ben Younes — Portfolio</title>
   <meta name="description" content="Portfolio — Infrastructure informatique & cybersécurité (Windows Server, Linux, réseaux, sécurité, supervision, Python)." />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .showcase{scroll-margin-top:95px}
+    .showcase-intro,.showcase-more>p{color:#bfcbd9}
+    .showcase-intro{max-width:640px;margin-bottom:24px}
+    .showcase h2{color:#f3f7fb;font-size:clamp(1.75rem,4vw,2.55rem);letter-spacing:-.035em;line-height:1.1;margin:.25rem 0 .65rem}
+    .showcase-kicker{color:#8be8d1;font-size:.75rem;font-weight:750;letter-spacing:.10em;text-transform:uppercase;margin:0 0 .55rem}
+    .showcase-main,.showcase-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .showcase-card,.showcase-group{border:1px solid #30455a;background:linear-gradient(155deg,#16283a,#101a2b);border-radius:18px;padding:20px;min-width:0}
+    .showcase-card{display:flex;flex-direction:column;align-items:flex-start}
+    .showcase-card h3,.showcase-group h3{font-size:1.2rem;line-height:1.22;margin:0;color:#f3f7fb}
+    .showcase-card p:not(.showcase-kicker),.showcase-mini p{color:#c1cedd;margin:.7rem 0 .9rem;font-size:.93rem}
+    .showcase-goal{min-height:3em}
+    .showcase-diagram,.showcase-capture{width:100%;box-sizing:border-box;margin:0 0 .4rem;background:#0b1523;border:1px solid #30455a;border-radius:12px;overflow:hidden}
+    .showcase-diagram,.showcase-capture{min-height:178px;display:flex;flex-direction:column;justify-content:space-between}
+    .showcase-flow{display:grid;justify-items:stretch;padding:10px 16px;color:#d8edf5;text-align:center;font-size:.77rem;font-weight:700}
+    .showcase-flow span{border:1px solid #355668;background:#163144;border-radius:7px;padding:4px 6px}
+    .showcase-flow b{color:#8be8d1;font-size:.75rem;line-height:1.1}
+    .showcase-capture a{flex:1;display:flex;align-items:center}
+    .showcase-capture img{display:block;width:100%;height:auto}
+    .showcase figcaption{padding:6px 12px 8px;color:#bfcbd9;font-size:.72rem}
+    .showcase-tech{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:5px}
+    .showcase-tech li{font-size:.72rem;border:1px solid #3a5165;padding:3px 7px;border-radius:999px;color:#d8edf5}
+    .showcase-link{display:inline-block;color:#9aecd8;font-size:.87rem;font-weight:750;text-decoration:underline;text-underline-offset:.2em}
+    .showcase-card .showcase-link{margin-top:auto}
+    .showcase a:focus-visible{outline:2px solid #9aecd8;outline-offset:4px}
+    .showcase-more{margin-top:42px}
+    .showcase-more h2{font-size:clamp(1.45rem,3vw,1.9rem)}
+    .showcase-mini{border-top:1px solid #30455a;margin-top:14px;padding-top:13px}
+    .showcase-mini h4{font-size:.98rem;margin:0;color:#f3f7fb}
+    .showcase-mini p{margin:.35rem 0 .4rem}
+    .showcase-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media(max-width:960px){.showcase-main,.showcase-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:660px){.showcase-main,.showcase-groups{grid-template-columns:minmax(0,1fr)}.showcase-card,.showcase-group{padding:17px}.showcase-goal{min-height:0}}
+  </style>
 </head>
 <body>
 
@@ -168,335 +202,73 @@
       </div>
     </section>
 
-    <!-- PROJETS -->
-    <section id="projets" class="section alt">
+    <section id="projets" class="section alt showcase" aria-labelledby="showcase-title">
       <div class="container">
-        <div class="section-head">
-          <h2>Projets</h2>
-          <p class="muted">Découvrez d’abord trois laboratoires en administration Windows, services réseau sous Debian et supervision. Les autres projets suivent.</p>
+        <div class="showcase-intro">
+          <p class="showcase-kicker">Portfolio technique · Laboratoires et réalisations</p>
+          <h2 id="showcase-title">Projets en vedette</h2>
+          <p>Trois projets pour découvrir comment je configure, dépanne et supervise des systèmes et des réseaux.</p>
         </div>
-
-        <div class="projects-grid">
-          <!-- 1 -->
-          <article class="card project">
-            <div class="project-head">
-              <h3>Windows Server : Active Directory, DNS, DHCP et GPO</h3>
-              <span class="tag">Windows Server</span>
-            </div>
-            <p>
-              Laboratoire d’administration Windows : domaine Active Directory, comptes utilisateurs, stratégies de groupe et services réseau.
-            </p>
-            <ul class="project-list">
-              <li>AD DS : OU, groupes, RBAC, politiques mots de passe</li>
-              <li>DNS/DHCP : étendues, réservations, options</li>
-              <li>GPO : paramètres utilisateurs/ordinateurs, durcissement</li>
-            </ul>
-            <div class="project-tech">
-              <span>Windows Server</span><span>AD DS</span><span>DNS</span><span>DHCP</span><span>GPO</span>
-            </div>
-            <div class="project-actions">
-              <a class="btn-sm" href="https://github.com/wassim-18/windows-infra-ad-dns-dhcp-gpo" target="_blank" rel="noreferrer">GitHub du projet</a>
-            </div>
+        <div class="showcase-main">          <article class="showcase-card">
+            <p class="showcase-kicker">01 / Systèmes Windows</p>
+            <h3>Windows Server et Active Directory</h3>
+            <p class="showcase-goal">Administrer un domaine Windows et appliquer des règles communes aux postes.</p>
+            <figure class="showcase-diagram">
+              <div class="showcase-flow"><span>Postes Windows</span><b aria-hidden="true">↓</b><span>Active Directory</span><b aria-hidden="true">↓</b><span>GPO · DNS · DHCP</span></div>
+              <figcaption>Schéma simplifié du laboratoire</figcaption>
+            </figure>
+            <p>J’ai organisé les comptes et les groupes dans Active Directory, configuré les GPO et validé les services DNS et DHCP.</p>
+            <ul class="showcase-tech" aria-label="Technologies"><li>Windows Server 2022</li><li>AD DS</li><li>GPO</li><li>DNS / DHCP</li></ul>
+            <a class="showcase-link" href="https://github.com/wassim-18/windows-infra-ad-dns-dhcp-gpo">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Windows Server et Active Directory</span></a>
           </article>
-
-          <!-- 2 -->
-          <article class="card project">
-            <div class="project-head">
-              <h3>Debian 12 : DNS, DHCP et supervision</h3>
-              <span class="tag">Durcissement</span>
-            </div>
-            <p>
-              Déploiement et sécurisation d’un serveur Debian minimal : SSH, pare-feu, services réseau, journaux, audit.
-            </p>
-            <ul class="project-list">
-              <li>SSH sécurisé, règles nftables, Fail2Ban</li>
-              <li>DNS/DHCP : BIND9 / Kea + supervision Stork</li>
-              <li>Cahier d’installation reproductible</li>
-            </ul>
-            <div class="project-tech">
-              <span>Debian</span><span>nftables</span><span>Fail2Ban</span><span>BIND9</span><span>Kea</span><span>Stork</span>
-            </div>
-            <div class="project-actions">
-              <a class="btn-sm" href="https://github.com/wassim-18/debian12-hardened-services-stork" target="_blank" rel="noreferrer">GitHub du projet</a>
-            </div>
+          <article class="showcase-card">
+            <p class="showcase-kicker">02 / Services réseau</p>
+            <h3>Debian 12 : DNS, DHCP et supervision</h3>
+            <p class="showcase-goal">Fournir l’adressage IP et la résolution de noms dans un réseau de laboratoire.</p>
+            <figure class="showcase-diagram">
+              <div class="showcase-flow"><span>Clients du lab</span><b aria-hidden="true">↓</b><span>BIND9 · Kea</span><b aria-hidden="true">↓</b><span>Supervision Stork</span></div>
+              <figcaption>Schéma simplifié du laboratoire</figcaption>
+            </figure>
+            <p>J’ai déployé BIND9 et Kea, utilisé Stork pour superviser le DHCP et renforcé les accès au serveur Debian.</p>
+            <ul class="showcase-tech" aria-label="Technologies"><li>Debian 12</li><li>BIND9</li><li>Kea</li><li>Stork</li></ul>
+            <a class="showcase-link" href="https://github.com/wassim-18/debian12-hardened-services-stork">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Debian 12 : DNS, DHCP et supervision</span></a>
           </article>
-
-          <!-- 3 -->
-          <article class="card project">
-            <div class="project-head">
-              <h3>Supervision des serveurs et du pare-feu avec Zabbix</h3>
-              <span class="tag">Supervision</span>
-            </div>
-            <p>
-              Laboratoire de supervision : collecte de métriques, alertes et suivi de la disponibilité des services.
-            </p>
-            <ul class="project-list">
-              <li>Déploiement d’agents Linux et configuration d’alertes</li>
-              <li>Suivi du pare-feu, des services et de la latence réseau</li>
-              <li>Tableaux de bord et captures de validation</li>
-            </ul>
-            <div class="project-tech">
-              <span>Zabbix</span><span>Linux</span><span>Logs</span><span>Firewall</span>
-            </div>
-            <div class="project-actions">
-              <a class="btn-sm" href="https://github.com/wassim-18/mini-soc-zabbix" target="_blank" rel="noreferrer">GitHub du projet</a>
-            </div>
+          <article class="showcase-card">
+            <p class="showcase-kicker">03 / Supervision</p>
+            <h3>Zabbix : serveurs et pare-feu</h3>
+            <p class="showcase-goal">Repérer les problèmes de disponibilité sans attendre un signalement.</p>
+            <figure class="showcase-capture"><a href="https://github.com/wassim-18/mini-soc-zabbix/blob/main/screens/dashboard.png" aria-label="Voir la capture des hôtes Zabbix en grand"><img src="https://raw.githubusercontent.com/wassim-18/mini-soc-zabbix/main/screens/dashboard.png" alt="Capture de Zabbix : deux hôtes de laboratoire suivis, dont un pare-feu" width="1882" height="690" loading="lazy"></a><figcaption>Capture réelle : suivi des hôtes dans Zabbix</figcaption></figure>
+            <p>J’ai installé les agents Linux, configuré les alertes et organisé le suivi des hôtes dans Zabbix.</p>
+            <ul class="showcase-tech" aria-label="Technologies"><li>Zabbix</li><li>Linux</li><li>Pare-feu</li></ul>
+            <a class="showcase-link" href="https://github.com/wassim-18/mini-soc-zabbix">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Zabbix : serveurs et pare-feu</span></a>
           </article>
-
-          <!-- 4 -->
-          <article class="card project">
-            <div class="project-head">
-              <h3>SecureAdmin — Application Python (gestion & logs)</h3>
-              <span class="tag">Développement</span>
-            </div>
-            <p>
-              Application desktop pour centraliser gestion utilisateurs, rôles, journalisation et exports, avec base de données.
-            </p>
-            <ul class="project-list">
-              <li>Authentification, hachage mots de passe, RBAC</li>
-              <li>Gestion utilisateurs, historiques, exports</li>
-              <li>PostgreSQL (et version SQLite)</li>
-            </ul>
-            <div class="project-tech">
-              <span>Python</span><span>PyQt5</span><span>PostgreSQL</span><span>RBAC</span><span>Logs</span>
-            </div>
-            <div class="project-actions">
-              <a class="btn-sm" href="https://github.com/wassim-18/secureadmin" target="_blank" rel="noreferrer">GitHub du projet</a>
-            </div>
-          </article>
-
-          <!-- 5 -->
-          <article class="card project">
-            <div class="project-head">
-              <h3>Intranet scolaire — Envoi d’emails automatisés (Flask)</h3>
-              <span class="tag">Web</span>
-            </div>
-            <p>
-              Application intranet pour communication école-parents : interface web enseignants, personnalisation, envoi mail.
-            </p>
-            <ul class="project-list">
-              <li>Flask + templates : rédaction, prévisualisation, envoi</li>
-              <li>SMTP/Postfix (selon déploiement) + journaux de preuve</li>
-              <li>Déploiement Linux (ex : Gunicorn/systemd, reverse-proxy)</li>
-            </ul>
-            <div class="project-tech">
-              <span>Python</span><span>Flask</span><span>Linux</span><span>Postfix</span><span>Logs</span>
-            </div>
-            <div class="project-actions">
-              <a class="btn-sm" href="https://github.com/wassim-18/intranet-scolaire-email-automation" target="_blank" rel="noreferrer">GitHub du projet</a>
-            </div>
-          </article>
-
-          <!-- 6 -->
-          <article class="card project">
-            <div class="project-head">
-              <h3>VPN & sécurité réseau — Labs (site-to-site / road-warrior)</h3>
-              <span class="tag">Réseau</span>
-            </div>
-            <p>
-              Mise en place de VPN, règles de filtrage, validation par tests (ping/ports), et documentation.
-            </p>
-            <ul class="project-list">
-              <li>VPN (IPsec / OpenVPN selon lab)</li>
-              <li>ACL/pare-feu, NAT, routage</li>
-              <li>Captures Wireshark + preuves</li>
-            </ul>
-            <div class="project-tech">
-              <span>IPsec</span><span>OpenVPN</span><span>nftables</span><span>Wireshark</span>
-            </div>
-            <div class="project-actions">
-              <a class="btn-sm" href="#" target="_blank" rel="noreferrer">GitHub du projet</a>
-            </div>
-          </article>
-
-          <!-- 7 -->
-<article class="card project">
-  <div class="project-head">
-    <h3>Entreprise Équitable — Infrastructure & sécurité</h3>
-    <span class="tag">Infrastructure</span>
-  </div>
-  <p>
-    Conception et déploiement d’une infrastructure d’entreprise sécurisée (Linux & Windows Server) avec services cœur,
-    sécurité réseau, supervision et documentation.
-  </p>
-  <ul class="project-list">
-    <li>Active Directory, DNS/DHCP, gestion des identités et politiques</li>
-    <li>Pare-feu, VPN, services web et messagerie</li>
-    <li>Supervision + documentation technique (cahier d’installation / d’administration)</li>
-  </ul>
-  <div class="project-tech">
-    <span>Windows Server</span><span>Linux</span><span>AD DS</span><span>DNS</span><span>DHCP</span><span>VPN</span><span>Firewall</span><span>Supervision</span>
-  </div>
-  <div class="project-actions">
-    <!-- Remplace le lien par ton repo GitHub -->
-    <a class="btn-sm" href="https://github.com/wassim-18/Entreprise-quitable-Infrastructure-s-curit-" target="_blank" rel="noreferrer">GitHub du projet</a>
-  </div>
-</article>
-
-<!-- 8 -->
-<article class="card project">
-  <div class="project-head">
-    <h3>Projet infonuagique — Infrastructure cloud sécurisée</h3>
-    <span class="tag">Cloud / DevOps</span>
-  </div>
-  <p>
-    Déploiement d’environnements infonuagiques (IaaS/PaaS/SaaS) intégrant virtualisation, conteneurisation,
-    automatisation et renforcement de la sécurité.
-  </p>
-  <ul class="project-list">
-    <li>Virtualisation et architecture d’environnement</li>
-    <li>Conteneurisation Docker + mise en production de services</li>
-    <li>Automatisation (Ansible) + hardening (bonnes pratiques)</li>
-  </ul>
-  <div class="project-tech">
-    <span>Cloud</span><span>Docker</span><span>Ansible</span><span>Linux</span><span>Hardening</span><span>IaC</span>
-  </div>
-  <div class="project-actions">
-    <a class="btn-sm" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-" target="_blank" rel="noreferrer">GitHub du projet</a>
-  </div>
-</article>
-
-<!-- 9 -->
-<article class="card project">
-  <div class="project-head">
-    <h3>Automatisation & DevOps — Déploiement serveurs (Ansible)</h3>
-    <span class="tag">Automatisation</span>
-  </div>
-  <p>
-    Automatisation du déploiement et de la configuration de serveurs Linux et d’applications web
-    via Infrastructure as Code.
-  </p>
-  <ul class="project-list">
-    <li>Playbooks Ansible : installation, configuration, sécurisation</li>
-    <li>Stack type : Debian/AlmaLinux, MediaWiki, MariaDB</li>
-    <li>Reproductibilité : variables, rôles, inventaire, documentation</li>
-  </ul>
-  <div class="project-tech">
-    <span>Ansible</span><span>Debian</span><span>AlmaLinux</span><span>MediaWiki</span><span>MariaDB</span><span>IaC</span>
-  </div>
-  <div class="project-actions">
-    <a class="btn-sm" href="https://github.com/wassim-18/ansible-mediawiki-automation" target="_blank" rel="noreferrer">GitHub du projet</a>
-  </div>
-</article>
-
-<!-- 10 -->
-<article class="card project">
-  <div class="project-head">
-    <h3>Sécurité systèmes & supervision — Debian durci + services réseau</h3>
-    <span class="tag">Sécurité</span>
-  </div>
-  <p>
-    Durcissement de serveurs Debian 12 et déploiement de services réseau supervisés :
-    filtrage, protection brute-force, TLS, VPN, DNS/DHCP et observabilité.
-  </p>
-  <ul class="project-list">
-    <li>SSH durci, pare-feu nftables, Fail2Ban</li>
-    <li>Services : Kea DHCP, BIND9, supervision Stork</li>
-    <li>Supervision/alerting + preuves (logs, captures, checklists)</li>
-  </ul>
-  <div class="project-tech">
-    <span>Debian</span><span>nftables</span><span>Fail2Ban</span><span>TLS</span><span>VPN</span><span>Kea</span><span>BIND9</span><span>Stork</span>
-  </div>
-  <div class="project-actions">
-    <a class="btn-sm" href="#" target="_blank" rel="noreferrer">GitHub du projet</a>
-  </div>
-</article>
-
-<!-- 11 -->
-<article class="card project">
-  <div class="project-head">
-    <h3>Bases de données & réseaux — SQL Server + Cisco (Packet Tracer)</h3>
-    <span class="tag">DB / Réseau</span>
-  </div>
-  <p>
-    Travaux pratiques orientés entreprise : administration SQL Server (réplication, rôles, maintenance)
-    et conception réseau Cisco (segmentation, routage, NAT, ACL).
-  </p>
-  <ul class="project-list">
-    <li>SQL Server 2022 : réplication, rôles, sauvegardes/maintenance</li>
-    <li>Réseaux Cisco : VLAN, OSPF, HSRP, NAT/PAT, ACL</li>
-    <li>Validation : tests, captures, documentation des procédures</li>
-  </ul>
-  <div class="project-tech">
-    <span>SQL Server</span><span>Réplication</span><span>Maintenance</span><span>Cisco</span><span>VLAN</span><span>OSPF</span><span>HSRP</span><span>NAT</span><span>ACL</span>
-  </div>
-  <div class="project-actions">
-    <a class="btn-sm" href="#" target="_blank" rel="noreferrer">GitHub du projet</a>
-  </div>
-</article>
-
-<!-- 12 -->
-<article class="card project">
-  <div class="project-head">
-    <h3>Mini SOC (académique) — Détection & analyse (Wireshark / Zabbix)</h3>
-    <span class="tag">Cybersécurité</span>
-  </div>
-  <p>
-    Environnement virtualisé dédié à la surveillance réseau/système, l’analyse de trafic
-    et la détection d’attaques simulées.
-  </p>
-  <ul class="project-list">
-    <li>Analyse trafic : Wireshark, interprétation paquets et flux</li>
-    <li>Supervision : SNMP (Nagios/Zabbix) + alertes</li>
-    <li>Détection : attaques simulées (Kali Linux / Metasploit) + journalisation</li>
-  </ul>
-  <div class="project-tech">
-    <span>Wireshark</span><span>Zabbix</span><span>SNMP</span><span>Nagios</span><span>Kali</span><span>Metasploit</span><span>Logs</span>
-  </div>
-  <div class="project-actions">
-    <a class="btn-sm" href="https://github.com/wassim-18/Mini-SOC-acad-mique-" target="_blank" rel="noreferrer">GitHub du projet</a>
-  </div>
-</article>
-<!-- 13 -->
-          <article class="card project">
-  <div class="project-head">
-    <h3>Sécurisation Serveurs Web & Mail — NGINX / Postfix (Debian 12)</h3>
-    <span class="tag">Cybersécurité</span>
-  </div>
-
-  <p>
-    Mise en place et sécurisation d’un serveur web et d’un serveur de messagerie
-    sous Debian 12, avec protection contre les attaques, chiffrement et supervision.
-  </p>
-
-  <ul class="project-list">
-    <li>Durcissement NGINX : HTTPS, headers sécurité, anti-DoS</li>
-    <li>Sécurisation Postfix : TLS, SASL, anti-open relay</li>
-    <li>Protection : UFW, Fail2Ban, journalisation</li>
-    <li>Tests d’attaque : scan, brute-force, DoS léger</li>
-  </ul>
-
-  <div class="project-tech">
-    <span>Debian 12</span>
-    <span>NGINX</span>
-    <span>Postfix</span>
-    <span>UFW</span>
-    <span>Fail2Ban</span>
-    <span>TLS</span>
-    <span>Hydra</span>
-    <span>Nmap</span>
-  </div>
-
-  <div class="project-actions">
-    <a class="btn-sm"
-       href="https://github.com/wassim-18/securisation-nginx-postfix-debian12"
-       target="_blank"
-       rel="noreferrer">
-      GitHub du projet
-    </a>
-  </div>
-</article>
-
         </div>
-
-        <p class="note">
-         
-        </p>
+        <div class="showcase-more">
+          <h2>Autres réalisations</h2>
+          <p>Des projets de formation et des travaux pratiques, classés par domaine.</p>
+          <div class="showcase-groups">
+            <section class="showcase-group">
+              <h3>Infrastructure et réseau</h3>
+              <article class="showcase-mini"><h4>Infrastructure d’entreprise Équitable</h4><p>Laboratoire intégrant Active Directory, DNS/DHCP, pare-feu, VPN, services web et messagerie.</p><a class="showcase-link" href="https://github.com/wassim-18/Entreprise-quitable-Infrastructure-s-curit-">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Infrastructure d’entreprise Équitable</span></a></article>
+              <article class="showcase-mini"><h4>VPN et segmentation réseau</h4><p>Laboratoires de connectivité distante et intersites, avec routage, filtrage et validation des flux.</p></article>
+              <article class="showcase-mini"><h4>SQL Server et réseaux Cisco</h4><p>Travaux pratiques de réplication et de sauvegarde SQL Server 2022, ainsi que de segmentation et routage en environnement Cisco.</p></article>
+              <article class="showcase-mini"><h4>Infrastructure infonuagique</h4><p>Projet de virtualisation, de conteneurisation et de déploiement automatisé de services.</p><a class="showcase-link" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Infrastructure infonuagique</span></a></article>
+            </section>
+            <section class="showcase-group">
+              <h3>Sécurité et exploitation</h3>
+              <article class="showcase-mini"><h4>Mini-SOC académique</h4><p>Analyse de trafic de laboratoire avec Wireshark, suivi des journaux et alertes de supervision.</p><a class="showcase-link" href="https://github.com/wassim-18/Mini-SOC-acad-mique-">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Mini-SOC académique</span></a></article>
+              <article class="showcase-mini"><h4>Sécurisation des services web et de messagerie</h4><p>Durcissement de NGINX et Postfix sous Debian 12 : HTTPS, TLS, contrôle des accès et journalisation.</p><a class="showcase-link" href="https://github.com/wassim-18/securisation-nginx-postfix-debian12">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Sécurisation des services web et de messagerie</span></a></article>
+            </section>
+            <section class="showcase-group">
+              <h3>Automatisation et développement</h3>
+              <article class="showcase-mini"><h4>Déploiement de MediaWiki avec Ansible</h4><p>Rôles Ansible et inventaire pour automatiser l’installation de MediaWiki, Apache et MariaDB.</p><a class="showcase-link" href="https://github.com/wassim-18/ansible-mediawiki-automation">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Déploiement de MediaWiki avec Ansible</span></a></article>
+              <article class="showcase-mini"><h4>SecureAdmin</h4><p>Application Python/PyQt5 de gestion des utilisateurs, des rôles et des journaux, avec base de données relationnelle.</p><a class="showcase-link" href="https://github.com/wassim-18/secureadmin">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : SecureAdmin</span></a></article>
+              <article class="showcase-mini"><h4>Intranet scolaire et courriels automatisés</h4><p>Application Flask pour rédiger, prévisualiser et envoyer des courriels depuis un intranet.</p><a class="showcase-link" href="https://github.com/wassim-18/intranet-scolaire-email-automation">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Intranet scolaire et courriels automatisés</span></a></article>
+            </section>
+          </div>
+        </div>
       </div>
     </section>
-
-    
-
 
     <!-- FORMATION -->
     <section id="formation" class="section">
