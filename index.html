@@ -39,6 +39,12 @@
     .showcase-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     @media(max-width:960px){.showcase-main,.showcase-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:660px){.showcase-main,.showcase-groups{grid-template-columns:minmax(0,1fr)}.showcase-card,.showcase-group{padding:17px}.showcase-goal{min-height:0}}
+    .support-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+    .support-answer{width:100%;margin-top:auto;border-top:1px solid #30455a;padding-top:12px;color:#c1cedd}
+    .support-answer summary{cursor:pointer;color:#9aecd8;font-weight:700}
+    .support-answer summary:focus-visible{outline:2px solid #9aecd8;outline-offset:3px}
+    .support-answer li+li{margin-top:.65rem}
+    @media(max-width:660px){.support-cases{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
 <body>
@@ -56,6 +62,7 @@
       <nav class="nav">
         <a href="#competences">Compétences</a>
         <a href="#projets">Projets</a>
+        <a href="#soutien-ti">Soutien TI</a>
         <a href="#formation">Formation</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
@@ -243,12 +250,7 @@
             <a class="showcase-link" href="https://github.com/wassim-18/mini-soc-zabbix">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Zabbix : serveurs et pare-feu</span></a>
           </article>
         </div>
-        <aside class="showcase-card" aria-labelledby="labo-dns-titre" style="margin-top:24px">
-          <p class="showcase-kicker">Exercice interactif · Soutien TI</p>
-          <h3 id="labo-dns-titre">Diagnostiquer une panne DNS</h3>
-          <p>Un poste Windows simulé n’accède plus à un partage de fichiers. Compare la connexion par IP et par nom, corrige le DNS du poste et vérifie que le partage s’ouvre. Aucune installation requise.</p>
-          <a class="btn" href="labo-diagnostic-reseau.html">Lancer le simulateur</a>
-        </aside>
+        <p style="margin-top:24px"><a class="btn-outline" href="#soutien-ti">Découvrir les exercices de soutien TI</a></p>
         <div class="showcase-more">
           <h2>Autres réalisations</h2>
           <p>Des projets de formation et des travaux pratiques, classés par domaine.</p>
@@ -273,6 +275,61 @@
             </section>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="soutien-ti" class="section showcase" aria-labelledby="soutien-ti-titre">
+      <div class="container">
+        <div class="showcase-intro">
+          <p class="showcase-kicker">Apprendre par la pratique · Débutant</p>
+          <h2 id="soutien-ti-titre">Soutien TI : exercices de dépannage</h2>
+          <p>Pars du symptôme, pose une hypothèse, fais un test à la fois, puis confirme la résolution. Lis le scénario et note ta démarche avant d’ouvrir le corrigé.</p>
+        </div>
+        <article class="showcase-card" aria-labelledby="labo-dns-titre">
+          <p class="showcase-kicker">Exercice interactif · DNS</p>
+          <h3 id="labo-dns-titre">Diagnostiquer une panne DNS</h3>
+          <p>Un poste Windows simulé n’accède plus à un partage. Compare l’accès par IP et par nom, corrige le DNS du poste, puis valide l’accès. Aucune installation requise.</p>
+          <a class="btn" href="labo-diagnostic-reseau.html">Lancer le simulateur</a>
+        </article>
+        <div class="support-cases" aria-label="Scénarios avec corrigé">
+          <article class="showcase-card">
+            <p class="showcase-kicker">01 · Réseau</p>
+            <h3>Le Wi-Fi est connecté, mais Internet ne répond pas</h3>
+            <p>Le portable rejoint le Wi-Fi, mais aucune page ne charge. Un autre poste fonctionne sur le même réseau.</p>
+            <p><strong>À toi :</strong> Le problème semble-t-il toucher le réseau ou le poste? Que regardes-tu dans la configuration IP? Comment distinguer un problème de connectivité d’un problème DNS?</p>
+            <details class="support-answer"><summary>Voir le corrigé<span class="showcase-sr"> : Le Wi-Fi est connecté, mais Internet ne répond pas</span></summary>
+              <ol><li>Vérifie l’adresse IP, le masque, la passerelle et les serveurs DNS avec ipconfig /all. Une adresse 169.254.x.x sans passerelle indique qu’il faut d’abord vérifier l’attribution DHCP.</li><li>Teste la passerelle, puis une destination externe approuvée par IP et enfin par nom. Si l’adresse IP fonctionne mais pas le nom, vérifie le DNS au lieu de réinitialiser tout le réseau.</li><li>Après correction, ouvre un site autorisé et confirme que le poste récupère une configuration IP valide.</li></ol>
+            </details>
+          </article>
+          <article class="showcase-card">
+            <p class="showcase-kicker">02 · Impression</p>
+            <h3>Les documents restent dans la file</h3>
+            <p>Une personne ne peut pas imprimer. Son document reste bloqué dans la file; un collègue imprime sur la même imprimante.</p>
+            <p><strong>À toi :</strong> Qu’est-ce que le test du collègue t’apprend? Quelles vérifications fais-tu avant de relancer un service?</p>
+            <details class="support-answer"><summary>Voir le corrigé<span class="showcase-sr"> : Les documents restent dans la file</span></summary>
+              <ol><li>Vérifie l’imprimante choisie, son état sur le poste et si la file est suspendue. Regarde le premier travail bloqué; n’efface pas les travaux des autres utilisateurs.</li><li>Corrige l’état de la file ou annule le travail concerné avec l’accord de la personne. Si le problème persiste, teste la connexion au serveur d’impression et applique la procédure de ton organisation.</li><li>Imprime une page de test, puis fais confirmer par la personne que son document s’imprime.</li></ol>
+            </details>
+          </article>
+          <article class="showcase-card">
+            <p class="showcase-kicker">03 · Accès</p>
+            <h3>Un collègue voit « Accès refusé »</h3>
+            <p>Le dossier partagé s’ouvre pour l’équipe, mais pas pour un nouvel employé. Le chemin réseau est correct.</p>
+            <p><strong>À toi :</strong> Comment vérifies-tu si le souci vient du nom du serveur ou des droits? Que dois-tu confirmer avant d’ajouter une permission?</p>
+            <details class="support-answer"><summary>Voir le corrigé<span class="showcase-sr"> : Un collègue voit « Accès refusé »</span></summary>
+              <ol><li>Vérifie que le poste joint le serveur et reproduis le refus avec le compte concerné. Un refus explicite suggère de vérifier l’identité et les permissions, pas de contourner le contrôle.</li><li>Compare les groupes et les permissions effectives avec un rôle équivalent. Obtiens l’approbation du propriétaire avant de modifier l’accès; utilise le groupe prévu plutôt qu’un accès général.</li><li>Vérifie l’accès avec le niveau prévu, par exemple la lecture seulement, puis documente l’approbation.</li></ol>
+            </details>
+          </article>
+          <article class="showcase-card">
+            <p class="showcase-kicker">04 · Poste Windows</p>
+            <h3>Le poste est très lent après l’ouverture de session</h3>
+            <p>Windows est utilisable, mais l’ouverture de session et les applications prennent beaucoup plus de temps que d’habitude.</p>
+            <p><strong>À toi :</strong> De quelles mesures as-tu besoin? Comment identifier la cause sans désactiver la sécurité?</p>
+            <details class="support-answer"><summary>Voir le corrigé<span class="showcase-sr"> : Le poste est très lent après l’ouverture de session</span></summary>
+              <ol><li>Demande depuis quand le problème existe et s’il touche d’autres postes. Ouvre le Gestionnaire des tâches et relève l’utilisation du processeur, de la mémoire et du disque au moment où la lenteur survient.</li><li>Vérifie l’espace libre et les tâches en cours : mises à jour, synchronisation ou application bloquée. N’arrête pas un processus système ou un outil de sécurité au hasard.</li><li>Refais la même opération après correction. Compare le délai et note ce qui a changé dans le ticket.</li></ol>
+            </details>
+          </article>
+        </div>
+        <p class="lead" style="margin-top:18px"><strong>À noter dans ton ticket :</strong> symptôme, tests, cause, correction et résultat vérifié.</p>
       </div>
     </section>
 
