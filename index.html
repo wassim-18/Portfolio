@@ -175,8 +175,8 @@
       <div class="container">
         <div class="showcase-intro">
           <p class="showcase-kicker">Apprendre par la pratique · Débutant</p>
-          <h2 id="soutien-ti-titre">Soutien TI : exercices de dépannage</h2>
-          <p>Pars du symptôme, pose une hypothèse, fais un test à la fois, puis confirme la résolution. Lis le scénario et note ta démarche avant d’ouvrir le corrigé.</p>
+          <h2 id="soutien-ti-titre">Soutien TI</h2>
+          <p>Le simulateur, les exercices corrigés et les fiches de dépannage sont réunis dans l’Atelier TI.</p>
         </div>
         <article class="showcase-card atelier-feature" aria-labelledby="atelier-ti-titre">
           <figure class="atelier-visual"><img src="atelier-ti/hero.webp" width="1200" height="800" loading="lazy" alt=""></figure>
@@ -185,78 +185,9 @@
           <h3 id="atelier-ti-titre">Atelier TI</h3>
           <p>Prends un ticket comme au centre de services : pose ton diagnostic, corrige la panne sur un poste simulé et valide la résolution. Le diagnostic guidé aide à démarrer avec le Wi-Fi, l’impression et les dossiers partagés.</p>
           <div class="atelier-actions"><a class="btn" href="atelier-ti/">Ouvrir l’Atelier TI</a>
-          <a class="showcase-link" href="atelier-ti/depannage.html">Consulter la base de dépannage</a></div>
+          <a class="showcase-link" href="atelier-ti/exercices.html">Voir les exercices et corrigés</a></div>
           </div>
         </article>
-        <article class="showcase-card" aria-labelledby="labo-dns-titre">
-          <p class="showcase-kicker">Exercice interactif · DNS</p>
-          <h3 id="labo-dns-titre">Diagnostiquer une panne DNS</h3>
-          <p>Un poste Windows simulé n’accède plus à un partage. Compare l’accès par IP et par nom, corrige le DNS du poste, puis valide l’accès. Aucune installation requise.</p>
-          <a class="btn" href="labo-diagnostic-reseau.html">Lancer le simulateur</a>
-        </article>
-        <div class="support-cases" aria-label="Scénarios avec corrigé">
-          <article class="showcase-card">
-            <p class="showcase-kicker">01 · Réseau</p>
-            <h3>Le Wi-Fi est connecté, mais Internet ne répond pas</h3>
-            <p>Le portable rejoint le Wi-Fi, mais aucune page ne charge. Un autre poste fonctionne sur le même réseau.</p>
-            <p><strong>À toi :</strong> Le problème semble-t-il toucher le réseau ou le poste? Que regardes-tu dans la configuration IP? Comment distinguer un problème de connectivité d’un problème DNS?</p>
-            <details class="support-answer"><summary>Voir le corrigé<span class="showcase-sr"> : Le Wi-Fi est connecté, mais Internet ne répond pas</span></summary>
-              <ol><li>Vérifie l’adresse IP, le masque, la passerelle et les serveurs DNS avec ipconfig /all. Une adresse 169.254.x.x sans passerelle indique qu’il faut d’abord vérifier l’attribution DHCP.</li><li>Teste la passerelle, puis une destination externe approuvée par IP et enfin par nom. Si l’adresse IP fonctionne mais pas le nom, vérifie le DNS au lieu de réinitialiser tout le réseau.</li><li>Après correction, ouvre un site autorisé et confirme que le poste récupère une configuration IP valide.</li></ol>
-            </details>
-          </article>
-          <article class="showcase-card">
-            <p class="showcase-kicker">02 · Impression</p>
-            <h3>Les documents restent dans la file</h3>
-            <p>Une personne ne peut pas imprimer. Son document reste bloqué dans la file; un collègue imprime sur la même imprimante.</p>
-            <p><strong>À toi :</strong> Qu’est-ce que le test du collègue t’apprend? Quelles vérifications fais-tu avant de relancer un service?</p>
-            <details class="support-answer"><summary>Voir le corrigé<span class="showcase-sr"> : Les documents restent dans la file</span></summary>
-              <ol><li>Vérifie l’imprimante choisie, son état sur le poste et si la file est suspendue. Regarde le premier travail bloqué; n’efface pas les travaux des autres utilisateurs.</li><li>Corrige l’état de la file ou annule le travail concerné avec l’accord de la personne. Si le problème persiste, teste la connexion au serveur d’impression et applique la procédure de ton organisation.</li><li>Imprime une page de test, puis fais confirmer par la personne que son document s’imprime.</li></ol>
-            </details>
-          </article>
-          <article class="showcase-card">
-            <p class="showcase-kicker">03 · Accès</p>
-            <h3>Un collègue voit « Accès refusé »</h3>
-            <p>Le dossier partagé s’ouvre pour l’équipe, mais pas pour un nouvel employé. Le chemin réseau est correct.</p>
-            <p><strong>À toi :</strong> Comment vérifies-tu si le souci vient du nom du serveur ou des droits? Que dois-tu confirmer avant d’ajouter une permission?</p>
-            <details class="support-answer"><summary>Voir le corrigé<span class="showcase-sr"> : Un collègue voit « Accès refusé »</span></summary>
-              <ol><li>Vérifie que le poste joint le serveur et reproduis le refus avec le compte concerné. Un refus explicite suggère de vérifier l’identité et les permissions, pas de contourner le contrôle.</li><li>Compare les groupes et les permissions effectives avec un rôle équivalent. Obtiens l’approbation du propriétaire avant de modifier l’accès; utilise le groupe prévu plutôt qu’un accès général.</li><li>Vérifie l’accès avec le niveau prévu, par exemple la lecture seulement, puis documente l’approbation.</li></ol>
-            </details>
-          </article>
-          <article class="showcase-card">
-            <p class="showcase-kicker">04 · Poste Windows</p>
-            <h3>Le poste est très lent après l’ouverture de session</h3>
-            <p>Windows est utilisable, mais l’ouverture de session et les applications prennent beaucoup plus de temps que d’habitude.</p>
-            <p><strong>À toi :</strong> De quelles mesures as-tu besoin? Comment identifier la cause sans désactiver la sécurité?</p>
-            <details class="support-answer"><summary>Voir le corrigé<span class="showcase-sr"> : Le poste est très lent après l’ouverture de session</span></summary>
-              <ol><li>Demande depuis quand le problème existe et s’il touche d’autres postes. Ouvre le Gestionnaire des tâches et relève l’utilisation du processeur, de la mémoire et du disque au moment où la lenteur survient.</li><li>Vérifie l’espace libre et les tâches en cours : mises à jour, synchronisation ou application bloquée. N’arrête pas un processus système ou un outil de sécurité au hasard.</li><li>Refais la même opération après correction. Compare le délai et note ce qui a changé dans le ticket.</li></ol>
-            </details>
-          </article>
-        </div>
-        <p class="lead" style="margin-top:18px"><strong>À noter dans ton ticket :</strong> symptôme, tests, cause, correction et résultat vérifié.</p>
-        <section id="ressources-soutien" class="showcase-more" aria-labelledby="ressources-soutien-titre">
-          <h2 id="ressources-soutien-titre">Pour aller plus loin</h2>
-          <p>Trois ressources externes en anglais pour pratiquer le soutien informatique dans le navigateur.</p>
-          <div class="showcase-groups">
-            <article class="showcase-card">
-              <p class="showcase-kicker">Dépannage réseau</p>
-              <h3>SysOpsBits</h3>
-              <p>Utilise des commandes de diagnostic comme <code>ping</code> et <code>nslookup</code> pour résoudre des pannes DNS et IP.</p>
-              <a class="showcase-link" href="https://sysopsbits.com/simulation.html">Ouvrir SysOpsBits</a>
-            </article>
-            <article class="showcase-card">
-              <p class="showcase-kicker">Tickets et console</p>
-              <h3>SysAdmin Desks</h3>
-              <p>Prends un ticket, teste ta solution dans une console simulée et rédige la note de résolution.</p>
-              <a class="showcase-link" href="https://sysadmindesksbyigg.pages.dev/?lang=en">Ouvrir SysAdmin Desks</a>
-            </article>
-            <article class="showcase-card">
-              <p class="showcase-kicker">Pratique du service d’assistance</p>
-              <h3>Help Desk Simulator</h3>
-              <p>Entraîne-toi à choisir la prochaine action sur 25 tickets gratuits. C’est un exercice de jugement, pas une console de dépannage.</p>
-              <a class="showcase-link" href="https://helpdesksimulator.com/free/">Ouvrir Help Desk Simulator</a>
-            </article>
-          </div>
-        </section>
       </div>
     </section>
 
