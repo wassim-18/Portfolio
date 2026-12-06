@@ -1,92 +1,53 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-CA">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Wassim Ben Younes — Portfolio</title>
   <meta name="description" content="Portfolio — Infrastructure informatique & cybersécurité (Windows Server, Linux, réseaux, sécurité, supervision, Python)." />
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    .showcase{scroll-margin-top:95px}
-    .showcase-intro,.showcase-more>p{color:#bfcbd9}
-    .showcase-intro{max-width:640px;margin-bottom:24px}
-    .showcase h2{color:#f3f7fb;font-size:clamp(1.75rem,4vw,2.55rem);letter-spacing:-.035em;line-height:1.1;margin:.25rem 0 .65rem}
-    .showcase-kicker{color:#8be8d1;font-size:.75rem;font-weight:750;letter-spacing:.10em;text-transform:uppercase;margin:0 0 .55rem}
-    .showcase-main,.showcase-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .showcase-card,.showcase-group{border:1px solid #30455a;background:linear-gradient(155deg,#16283a,#101a2b);border-radius:18px;padding:20px;min-width:0}
-    .showcase-card{display:flex;flex-direction:column;align-items:flex-start}
-    .showcase-card h3,.showcase-group h3{font-size:1.2rem;line-height:1.22;margin:0;color:#f3f7fb}
-    .showcase-card p:not(.showcase-kicker),.showcase-mini p{color:#c1cedd;margin:.7rem 0 .9rem;font-size:.93rem}
-    .showcase-goal{min-height:3em}
-    .showcase-diagram,.showcase-capture{width:100%;box-sizing:border-box;margin:0 0 .4rem;background:#0b1523;border:1px solid #30455a;border-radius:12px;overflow:hidden}
-    .showcase-diagram,.showcase-capture{min-height:178px;display:flex;flex-direction:column;justify-content:space-between}
-    .showcase-flow{display:grid;justify-items:stretch;padding:10px 16px;color:#d8edf5;text-align:center;font-size:.77rem;font-weight:700}
-    .showcase-flow span{border:1px solid #355668;background:#163144;border-radius:7px;padding:4px 6px}
-    .showcase-flow b{color:#8be8d1;font-size:.75rem;line-height:1.1}
-    .showcase-capture a{flex:1;display:flex;align-items:center}
-    .showcase-capture img{display:block;width:100%;height:auto}
-    .showcase figcaption{padding:6px 12px 8px;color:#bfcbd9;font-size:.72rem}
-    .showcase-tech{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:5px}
-    .showcase-tech li{font-size:.72rem;border:1px solid #3a5165;padding:3px 7px;border-radius:999px;color:#d8edf5}
-    .showcase-link{display:inline-block;color:#9aecd8;font-size:.87rem;font-weight:750;text-decoration:underline;text-underline-offset:.2em}
-    .showcase-card .showcase-link{margin-top:auto}
-    .showcase a:focus-visible{outline:2px solid #9aecd8;outline-offset:4px}
-    .showcase-more{margin-top:42px}
-    .showcase-more h2{font-size:clamp(1.45rem,3vw,1.9rem)}
-    .showcase-mini{border-top:1px solid #30455a;margin-top:14px;padding-top:13px}
-    .showcase-mini h4{font-size:.98rem;margin:0;color:#f3f7fb}
-    .showcase-mini p{margin:.35rem 0 .4rem}
-    .showcase-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-    @media(max-width:960px){.showcase-main,.showcase-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:660px){.showcase-main,.showcase-groups{grid-template-columns:minmax(0,1fr)}.showcase-card,.showcase-group{padding:17px}.showcase-goal{min-height:0}}
-    .support-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
-    .support-answer{width:100%;margin-top:auto;border-top:1px solid #30455a;padding-top:12px;color:#c1cedd}
-    .support-answer summary{cursor:pointer;color:#9aecd8;font-weight:700}
-    .support-answer summary:focus-visible{outline:2px solid #9aecd8;outline-offset:3px}
-    .support-answer li+li{margin-top:.65rem}
-    @media(max-width:660px){.support-cases{grid-template-columns:minmax(0,1fr)}}
-  </style>
+  <link rel="icon" href="atelier-ti/logo-wb.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="portfolio-design.css" />
 </head>
 <body>
 
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <div class="avatar" aria-hidden="true">WB</div>
+        <a class="brand-mark" href="#" aria-label="Retour en haut"><img src="atelier-ti/logo-wb.svg" alt="" width="45" height="45"></a>
         <div>
           <h1>Wassim Ben Younes</h1>
-          <p>Soutien informatique et réseaux | Windows Server, Active Directory et Linux</p>
+          <p>Portfolio technique</p>
         </div>
       </div>
 
-      <nav class="nav">
-        <a href="#competences">Compétences</a>
+      <nav class="nav" aria-label="Navigation principale">
         <a href="#projets">Projets</a>
         <a href="#soutien-ti">Soutien TI</a>
+        <a href="#competences">Compétences</a>
         <a href="#formation">Formation</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="contenu">
     <!-- HERO -->
     <section class="hero">
-      <div class="container grid-2">
+      <div class="container hero-grid">
         <div class="hero-left">
-          <h2>Soutien informatique et administration systèmes et réseaux</h2>
+          <p class="eyebrow">Portfolio TI · Laval, Québec</p>
+          <h2>Soutien informatique,<br class="hero-break"> systèmes <span>et réseaux.</span></h2>
           <p class="lead">
             Titulaire d’une AEC en infrastructure informatique et cybersécurité, je cherche un poste en soutien informatique ou en administration systèmes et réseaux. Mes projets de laboratoire couvrent Windows Server, Active Directory, les services réseau sous Debian et la supervision avec Zabbix.
           </p>
 
           <div class="hero-actions">
             <a class="btn" href="#projets">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 5l7 7-7 7v-4H4v-6h9V5z"/></svg>
               Voir mes projets
             </a>
-            <a class="btn-outline" href="#contact">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              Me contacter
+            <a class="btn-outline" href="cv_wassim.pdf">
+              Consulter mon CV
             </a>
           </div>
 
@@ -97,7 +58,12 @@
           </ul>
         </div>
 
-        <aside class="card hero-right">
+        <figure class="hero-visual">
+          <img src="portfolio-infrastructure.webp" alt="" width="1440" height="960" fetchpriority="high">
+          <figcaption><span class="visual-tag">INFRASTRUCTURE</span><span>Illustration</span></figcaption>
+        </figure>
+        </div>
+        <aside class="container hero-right" aria-label="Compétences clés et liens professionnels">
           <h3>Compétences clés</h3>
           <div class="chips">
             <span>Windows Server</span>
@@ -114,9 +80,7 @@
             <span>Virtualisation (VMware/VirtualBox)</span>
           </div>
 
-          <div class="divider"></div>
-
-          <h3>Liens</h3>
+          <h3 class="visually-hidden">Liens</h3>
           <ul class="links">
             <li>
               <a href="https://www.linkedin.com/in/wassim-benyounes-71482834b/" target="_blank" rel="noreferrer">
@@ -135,78 +99,6 @@
             </li>
           </ul>
         </aside>
-      </div>
-    </section>
-
-    <!-- COMPETENCES -->
-    <section id="competences" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Compétences</h2>
-          <p class="muted">Synthèse structurée de mes compétences techniques (Windows, Linux, sécurité, virtualisation, outils).</p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="card skill-block">
-            <h3>Administration systèmes & serveurs</h3>
-            <ul class="skill-list">
-              <li>Windows Server 2022 : AD DS, DNS, DHCP, GPO, WSUS, gestion utilisateurs/groupes/OU</li>
-              <li>Microsoft 365 / Entra ID (notions) : IAM, RBAC, MFA, intégration hybride (en cours)</li>
-              <li>Exchange Online (bases) : boîtes, groupes, flux de messagerie (en cours)</li>
-              <li>Intune (notions) : gestion appareils/utilisateurs, conformité (en cours)</li>
-            </ul>
-          </article>
-
-          <article class="card skill-block">
-            <h3>Linux & services réseau</h3>
-            <ul class="skill-list">
-              <li>Debian/AlmaLinux : déploiement et sécurisation de services</li>
-              <li>DNS/DHCP : BIND9, Kea DHCP, supervision Stork</li>
-              <li>Web/Reverse-proxy : Apache/Nginx, TLS/Let’s Encrypt (selon lab)</li>
-              <li>Messagerie (selon lab) : Postfix/Dovecot, journaux et tests envoi/réception</li>
-            </ul>
-          </article>
-
-          <article class="card skill-block">
-            <h3>Durcissement & sécurité opérationnelle</h3>
-            <ul class="skill-list">
-              <li>SSH sécurisé, gestion clés, durcissement de base</li>
-              <li>Pare-feu : nftables / iptables, politiques restrictives</li>
-              <li>Fail2Ban, audit et journalisation (journald/syslog)</li>
-              <li>Supervision & alerting : Zabbix (items/triggers/actions)</li>
-            </ul>
-          </article>
-
-          <article class="card skill-block">
-            <h3>Réseaux & virtualisation</h3>
-            <ul class="skill-list">
-              <li>Réseaux : VLAN, NAT/PAT, ACL, routage, VPN (selon labs)</li>
-              <li>Outils : Wireshark, nmap (selon labs)</li>
-              <li>Virtualisation : VirtualBox, VMware, Hyper-V (selon environnement)</li>
-              <li>Simulation : GNS3 / Packet Tracer (selon labs)</li>
-            </ul>
-          </article>
-
-          <article class="card skill-block">
-            <h3>Développement & automatisation</h3>
-            <ul class="skill-list">
-              <li>Python : PyQt5 (desktop), Flask (web), scripts d’automatisation</li>
-              <li>Gestion de rôles, journalisation, exports (selon projets)</li>
-              <li>Bases de données : PostgreSQL, MySQL, SQLite</li>
-              <li>Déploiement (selon projet) : Gunicorn, services systemd</li>
-            </ul>
-          </article>
-
-          <article class="card skill-block">
-            <h3>Documentation & méthode</h3>
-            <ul class="skill-list">
-              <li>Cahiers d’installation / administration reproductibles</li>
-              <li>Procédures, captures, preuves (logs, configs, schémas)</li>
-              <li>Approche troubleshooting : diagnostic, hypothèses, validation</li>
-            </ul>
-          </article>
-        </div>
-      </div>
     </section>
 
     <section id="projets" class="section alt showcase" aria-labelledby="showcase-title">
@@ -216,12 +108,13 @@
           <h2 id="showcase-title">Projets en vedette</h2>
           <p>Trois projets pour découvrir comment je configure, dépanne et supervise des systèmes et des réseaux.</p>
         </div>
-        <div class="showcase-main">          <article class="showcase-card">
-            <p class="showcase-kicker">01 / Systèmes Windows</p>
+        <div class="showcase-main">
+          <article class="showcase-card">
+            <p class="showcase-kicker">Systèmes Windows</p>
             <h3>Windows Server et Active Directory</h3>
             <p class="showcase-goal">Administrer un domaine Windows et appliquer des règles communes aux postes.</p>
             <figure class="showcase-diagram">
-              <div class="showcase-flow"><span>Postes Windows</span><b aria-hidden="true">↓</b><span>Active Directory</span><b aria-hidden="true">↓</b><span>GPO · DNS · DHCP</span></div>
+              <div class="showcase-flow"><span class="flow-main">Active Directory</span><div class="flow-branches"><span>Postes Windows</span><span>GPO · DNS · DHCP</span></div></div>
               <figcaption>Schéma simplifié du laboratoire</figcaption>
             </figure>
             <p>J’ai organisé les comptes et les groupes dans Active Directory, configuré les GPO et validé les services DNS et DHCP.</p>
@@ -229,11 +122,11 @@
             <a class="showcase-link" href="https://github.com/wassim-18/windows-infra-ad-dns-dhcp-gpo">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Windows Server et Active Directory</span></a>
           </article>
           <article class="showcase-card">
-            <p class="showcase-kicker">02 / Services réseau</p>
+            <p class="showcase-kicker">Services réseau</p>
             <h3>Debian 12 : DNS, DHCP et supervision</h3>
             <p class="showcase-goal">Fournir l’adressage IP et la résolution de noms dans un réseau de laboratoire.</p>
             <figure class="showcase-diagram">
-              <div class="showcase-flow"><span>Clients du lab</span><b aria-hidden="true">↓</b><span>BIND9 · Kea</span><b aria-hidden="true">↓</b><span>Supervision Stork</span></div>
+              <div class="showcase-flow"><span class="flow-main">BIND9 · Kea</span><div class="flow-branches"><span>Clients du lab</span><span>Supervision Stork</span></div></div>
               <figcaption>Schéma simplifié du laboratoire</figcaption>
             </figure>
             <p>J’ai déployé BIND9 et Kea, utilisé Stork pour superviser le DHCP et renforcé les accès au serveur Debian.</p>
@@ -241,7 +134,7 @@
             <a class="showcase-link" href="https://github.com/wassim-18/debian12-hardened-services-stork">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Debian 12 : DNS, DHCP et supervision</span></a>
           </article>
           <article class="showcase-card">
-            <p class="showcase-kicker">03 / Supervision</p>
+            <p class="showcase-kicker">Supervision</p>
             <h3>Zabbix : serveurs et pare-feu</h3>
             <p class="showcase-goal">Repérer les problèmes de disponibilité sans attendre un signalement.</p>
             <figure class="showcase-capture"><a href="https://github.com/wassim-18/mini-soc-zabbix/blob/main/screens/dashboard.png" aria-label="Voir la capture des hôtes Zabbix en grand"><img src="https://raw.githubusercontent.com/wassim-18/mini-soc-zabbix/main/screens/dashboard.png" alt="Capture de Zabbix : deux hôtes de laboratoire suivis, dont un pare-feu" width="1882" height="690" loading="lazy"></a><figcaption>Capture réelle : suivi des hôtes dans Zabbix</figcaption></figure>
@@ -285,12 +178,15 @@
           <h2 id="soutien-ti-titre">Soutien TI : exercices de dépannage</h2>
           <p>Pars du symptôme, pose une hypothèse, fais un test à la fois, puis confirme la résolution. Lis le scénario et note ta démarche avant d’ouvrir le corrigé.</p>
         </div>
-        <article class="showcase-card" aria-labelledby="atelier-ti-titre">
+        <article class="showcase-card atelier-feature" aria-labelledby="atelier-ti-titre">
+          <figure class="atelier-visual"><img src="atelier-ti/hero.webp" width="1200" height="800" loading="lazy" alt=""></figure>
+          <div class="atelier-copy">
           <p class="showcase-kicker">Projet personnel · Simulateur en français</p>
           <h3 id="atelier-ti-titre">Atelier TI</h3>
           <p>Prends un ticket comme au centre de services : pose ton diagnostic, corrige la panne sur un poste simulé et valide la résolution. Le diagnostic guidé aide à démarrer avec le Wi-Fi, l’impression et les dossiers partagés.</p>
-          <a class="btn" href="atelier-ti/">Ouvrir l’Atelier TI</a>
-          <a class="showcase-link" href="atelier-ti/depannage.html">Consulter la base de dépannage</a>
+          <div class="atelier-actions"><a class="btn" href="atelier-ti/">Ouvrir l’Atelier TI</a>
+          <a class="showcase-link" href="atelier-ti/depannage.html">Consulter la base de dépannage</a></div>
+          </div>
         </article>
         <article class="showcase-card" aria-labelledby="labo-dns-titre">
           <p class="showcase-kicker">Exercice interactif · DNS</p>
@@ -364,10 +260,83 @@
       </div>
     </section>
 
+    <!-- COMPETENCES -->
+    <section id="competences" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Environnements et outils</p>
+          <h2>Compétences</h2>
+          <p class="muted">Synthèse structurée de mes compétences techniques (Windows, Linux, sécurité, virtualisation, outils).</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card skill-block">
+            <h3>Administration systèmes & serveurs</h3>
+            <ul class="skill-list">
+              <li>Windows Server 2022 : AD DS, DNS, DHCP, GPO, WSUS, gestion utilisateurs/groupes/OU</li>
+              <li>Microsoft 365 / Entra ID (notions) : IAM, RBAC, MFA, intégration hybride (en cours)</li>
+              <li>Exchange Online (bases) : boîtes, groupes, flux de messagerie (en cours)</li>
+              <li>Intune (notions) : gestion appareils/utilisateurs, conformité (en cours)</li>
+            </ul>
+          </article>
+
+          <article class="card skill-block">
+            <h3>Linux & services réseau</h3>
+            <ul class="skill-list">
+              <li>Debian/AlmaLinux : déploiement et sécurisation de services</li>
+              <li>DNS/DHCP : BIND9, Kea DHCP, supervision Stork</li>
+              <li>Web/Reverse-proxy : Apache/Nginx, TLS/Let’s Encrypt (selon lab)</li>
+              <li>Messagerie (selon lab) : Postfix/Dovecot, journaux et tests envoi/réception</li>
+            </ul>
+          </article>
+
+          <article class="card skill-block">
+            <h3>Durcissement & sécurité opérationnelle</h3>
+            <ul class="skill-list">
+              <li>SSH sécurisé, gestion clés, durcissement de base</li>
+              <li>Pare-feu : nftables / iptables, politiques restrictives</li>
+              <li>Fail2Ban, audit et journalisation (journald/syslog)</li>
+              <li>Supervision & alerting : Zabbix (items/triggers/actions)</li>
+            </ul>
+          </article>
+
+          <article class="card skill-block">
+            <h3>Réseaux & virtualisation</h3>
+            <ul class="skill-list">
+              <li>Réseaux : VLAN, NAT/PAT, ACL, routage, VPN (selon labs)</li>
+              <li>Outils : Wireshark, nmap (selon labs)</li>
+              <li>Virtualisation : VirtualBox, VMware, Hyper-V (selon environnement)</li>
+              <li>Simulation : GNS3 / Packet Tracer (selon labs)</li>
+            </ul>
+          </article>
+
+          <article class="card skill-block">
+            <h3>Développement & automatisation</h3>
+            <ul class="skill-list">
+              <li>Python : PyQt5 (desktop), Flask (web), scripts d’automatisation</li>
+              <li>Gestion de rôles, journalisation, exports (selon projets)</li>
+              <li>Bases de données : PostgreSQL, MySQL, SQLite</li>
+              <li>Déploiement (selon projet) : Gunicorn, services systemd</li>
+            </ul>
+          </article>
+
+          <article class="card skill-block">
+            <h3>Documentation & méthode</h3>
+            <ul class="skill-list">
+              <li>Cahiers d’installation / administration reproductibles</li>
+              <li>Procédures, captures, preuves (logs, configs, schémas)</li>
+              <li>Approche troubleshooting : diagnostic, hypothèses, validation</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- FORMATION -->
     <section id="formation" class="section">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">Parcours</p>
           <h2>Formation</h2>
         </div>
 
@@ -413,19 +382,19 @@
       <div class="container">
         <div class="section-head">
           <h2>Contact</h2>
-          <p class="muted">Réponse rapide par email.</p>
+          <p class="muted">Pour discuter d’un poste, d’un projet ou d’une collaboration.</p>
         </div>
 
         <div class="card contact-card">
           <p>
-            Email :
+            Courriel :
             <a class="mailto" href="mailto:wassim.benyounes.cv@gmail.com">wassim.benyounes.cv@gmail.com</a>
           </p>
 
           <div class="contact-actions">
             <a class="btn" href="mailto:wassim.benyounes.cv@gmail.com?subject=Contact%20Portfolio%20Wassim%20Ben%20Younes">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              Envoyer un email
+              Écrire un courriel
             </a>
             <a class="btn-outline" href="https://github.com/wassim-18" target="_blank" rel="noreferrer">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.77.6-3.35-1.17-3.35-1.17-.45-1.15-1.1-1.45-1.1-1.45-.9-.62.07-.61.07-.61 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.33 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.21-.25-4.54-1.11-4.54-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.8c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
@@ -440,15 +409,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="year"></span> Wassim Ben Younes — Portfolio</p>
-      <p class="muted tiny">Dernière mise à jour : <span id="today"></span></p>
+      <a href="#contenu">Retour en haut ↑</a>
     </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-    const d = new Date();
-    const pad = (n)=> String(n).padStart(2,"0");
-    document.getElementById("today").textContent = `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
   </script>
 </body>
 </html>
