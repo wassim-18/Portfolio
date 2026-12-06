@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labo de soutien TI : diagnostiquer un accès réseau</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;--ink:#edf7ff;--sub:#b8cadd;--accent:#8aefd0;--line:#38546a}*{box-sizing:border-box}body{margin:0;background:#101923;color:var(--ink)}main{width:min(62rem,100% - 2rem);margin:0 auto;padding:2rem 0 3rem}h1{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.035em;line-height:1.1;margin:.4rem 0}h2{font-size:1.18rem;margin-top:0}.overline{color:var(--accent);font-weight:750;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.lead,small,figcaption{color:var(--sub)}.grid{display:grid;grid-template-columns:1fr 1.45fr;gap:1rem;margin-top:1rem}.panel{background:#172735;border:1px solid var(--line);padding:1rem;border-radius:1rem}.status{color:var(--accent);font-weight:700}.hosts{display:grid;gap:.45rem;margin:1rem 0}.hosts div{padding:.5rem;border-radius:.45rem;background:#22394b}.tools{display:flex;gap:.5rem;flex-wrap:wrap}.tools button,summary{cursor:pointer}button,input{font:inherit;border-radius:.45rem;border:1px solid var(--line);padding:.4rem .65rem}button{background:#244357;color:var(--ink)}button:hover{background:#31566c}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input{width:100%;min-width:0;background:#0d1a27;color:var(--ink)}form{display:flex;gap:.4rem;margin:.6rem 0}pre{background:#0b1620;color:#d1f9ec;border:1px solid var(--line);border-radius:.6rem;padding:.8rem;min-height:13rem;max-height:18rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}summary{font-weight:750;color:var(--accent)}details{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.7rem}code{overflow-wrap:anywhere}#win[hidden]{display:none}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<p><a href="exercices.html" style="color:var(--accent)">Retour aux exercices</a></p><p class="overline">Soutien TI · Exercice 01</p>
+<h1>Le partage réseau ne répond plus</h1>
+<p class="lead">Simulation locale, sans VM ni accès à ton réseau réel. Pratique les étapes du diagnostic avant de les reproduire sur VirtualBox.</p>
+<div class="grid"><section class="panel">
+<h2>Ticket GLPI de test</h2>
+<p><strong>Incident :</strong> « Je n’arrive plus à ouvrir le partage Documents par le nom du serveur. »</p>
+<div class="hosts"><div>💻 Poste Windows · <code>192.168.56.30</code></div><div>🗄️ Serveur de fichiers · <code>192.168.56.20</code></div><div>📖 DNS du laboratoire · <code>192.168.56.10</code></div></div>
+<p class="status" id="progress" role="status">À diagnostiquer</p>
+<details><summary>Indice 1 : par où commencer?</summary><p>Compare l’accès par adresse IP et par nom. Si l’IP fonctionne, vérifie la résolution du nom avant de toucher au partage.</p></details>
+<details><summary>Indice 2 : corriger le bon réglage</summary><p>Compare le DNS configuré sur le poste au DNS indiqué dans le plan. La commande <code>aide</code> montre comment le modifier dans le simulateur.</p></details>
+</section><section class="panel">
+<h2>Console du poste Windows</h2>
+<div class="tools" id="tools"><button type="button" data-cmd="ipconfig /all">Configuration IP</button><button type="button" data-cmd="ping 192.168.56.20">Tester l’IP</button><button type="button" data-cmd="nslookup fichiers.lab.test">Tester le DNS</button><button type="button" data-cmd="set dns 192.168.56.10">Appliquer le bon DNS</button><button type="button" data-cmd="ouvrir //fichiers.lab.test/Documents">Ouvrir le partage</button><button type="button" data-cmd="aide">Aide</button></div>
+<pre id="log" tabindex="0" aria-live="polite" aria-label="Résultats des commandes">Poste de test prêt. Tape une commande ou utilise un raccourci.</pre>
+<form id="form"><input id="cmd" aria-label="Commande de diagnostic" placeholder="Ex. ipconfig /all" autocomplete="off" spellcheck="false"><button type="submit">Exécuter</button></form>
+<button type="button" id="reset">Recommencer</button>
+<div id="win" hidden><p class="status">Incident résolu et accès vérifié.</p><p>Dans GLPI, consigne les symptômes, la comparaison IP/nom, la correction du DNS et l’ouverture réussie du partage.</p></div>
+</section></div>
+<section class="panel" style="margin-top:1rem"><h2>Reproduire l’exercice sur VirtualBox</h2><ol>
+<li>Utilise un <strong>réseau interne</strong> dédié nommé <code>lab-soutien</code>, sans pont vers ton réseau réel. Avant l’exercice, prends un instantané de tes VM de test.</li>
+<li>Sur ce réseau, le client Windows utilise <code>192.168.56.30/24</code>, le serveur de fichiers <code>192.168.56.20/24</code> et le DNS du labo <code>192.168.56.10/24</code>. Le DNS doit associer <code>fichiers.lab.test</code> à <code>192.168.56.20</code>. Valide d’abord que le partage Documents est accessible avec le bon DNS.</li>
+<li>Sur le client de test seulement, remplace temporairement le DNS par <code>192.168.56.99</code> si cette adresse est inutilisée dans ton labo. Compare l’accès par IP et par nom, puis rétablis le bon DNS. Ne modifie pas tes services habituels.</li>
+<li>Prends trois captures réelles : le ticket, le diagnostic avant correction et la validation finale. Masque les données personnelles avant de les mettre dans ton portfolio.</li>
+</ol></section>
+</main>
+<script>
+function fresh(){return {dns:'192.168.56.99',diagnostic:false,corrected:false,confirmed:false}}
+function run(state, raw){
+ const cmd=raw.trim().toLowerCase().replace(/\s+/g,' ');
+ const name='fichiers.lab.test', ip='192.168.56.20', good='192.168.56.10';
+ if(cmd==='aide'||cmd==='help') return 'ipconfig /all\nping 192.168.56.20\nping fichiers.lab.test\nnslookup fichiers.lab.test\nset dns <adresse>  (commande du simulateur, pas de Windows)\nouvrir \\u005c\\u005cfichiers.lab.test\\u005cDocuments';
+ if(cmd==='ipconfig'||cmd==='ipconfig /all')return 'Adresse IPv4 : 192.168.56.30\nMasque : 255.255.255.0\nServeur DNS : '+state.dns;
+ if(cmd==='ping '+ip)return 'Réponse de '+ip+' : délai < 1 ms.\nLe serveur est joignable par IP.';
+ if(cmd==='ping '+name) return state.dns===good?'Réponse de '+ip+' : délai < 1 ms.':'Impossible de trouver l’hôte '+name+'.';
+ if(cmd==='nslookup '+name){
+  if(state.dns!==good){state.diagnostic=true;return 'Serveur DNS interrogé : '+state.dns+'\nDélai d’attente dépassé. Aucun résultat.'}
+  return 'Serveur DNS : '+good+'\nNom : '+name+'\nAdresse : '+ip;
+ }
+ if(cmd.startsWith('set dns ')){
+  const v=cmd.slice(8); if(!/^192\.168\.56\.\d{1,3}$/.test(v)||Number(v.split('.').at(-1))>254||Number(v.split('.').at(-1))===0)return 'Utilise une adresse du laboratoire (192.168.56.1 à 192.168.56.254).';
+  state.dns=v;state.corrected=v===good;state.confirmed=false;return 'DNS configuré sur le poste de test : '+v;
+ }
+ const share=cmd.replace(/\\/g,'/'); 
+ if(share==='ouvrir //'+ip+'/documents')return 'Partage accessible par IP. Vérifie maintenant l’accès par nom.';
+ if(share==='ouvrir //'+name+'/documents'||cmd==='ouvrir '+name){
+  if(state.dns!==good)return 'Chemin réseau introuvable. Le nom du serveur ne se résout pas.';
+  state.confirmed=true;return 'Partage Documents ouvert : lecture du fichier test.txt réussie.';
+ }
+ return 'Commande non reconnue dans ce simulateur. Tape aide.';
+}
+if(typeof document!=='undefined'){
+ let state=fresh();const log=document.getElementById('log'),field=document.getElementById('cmd');
+ function update(){document.getElementById('progress').textContent=state.confirmed?'Résolu et vérifié':state.corrected?'DNS corrigé · accès à vérifier':state.diagnostic?'Problème de résolution à examiner':'À diagnostiquer';document.getElementById('win').hidden=!state.confirmed;}
+ function enter(v){if(!v.trim())return;log.textContent+='\n\n> '+v+'\n'+run(state,v);log.scrollTop=log.scrollHeight;update();}
+ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();enter(field.value);field.value='';field.focus()});
+ document.getElementById('tools').addEventListener('click',e=>{if(e.target.dataset.cmd)enter(e.target.dataset.cmd)});
+ document.getElementById('reset').addEventListener('click',()=>{state=fresh();log.textContent='Poste de test réinitialisé.';update();field.focus()});
+}
+</script>
+</body></html>
