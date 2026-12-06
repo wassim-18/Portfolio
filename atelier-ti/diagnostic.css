@@ -1,0 +1,13 @@
+#diag-open{margin-top:.55rem}
+#diagnostic{box-sizing:border-box;width:min(35rem,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow:auto;padding:clamp(1rem,4vw,1.65rem);border:1px solid #b8cadb;border-radius:.9rem;background:#fff;color:#17263d;box-shadow:0 24px 70px #10203a55}
+#diagnostic::backdrop{background:#10203aab}
+#diagnostic .diag-top,#diagnostic .diag-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+#diagnostic h2{margin:.2rem 0 .45rem;font-size:clamp(1.45rem,6vw,1.9rem)}
+#diagnostic h3{margin:.7rem 0}
+#diagnostic #diag-options{display:grid;gap:.5rem}
+#diagnostic button,#diag-open{min-height:44px}
+#diagnostic #diag-options button{text-align:left;background:#f0f6fb;color:#17263d}
+#diagnostic #diag-options button:hover{background:#e0f3ee;border-color:#08645e}
+#diagnostic .diag-actions{margin-top:.8rem}
+#diagnostic #diag-result{line-height:1.55}
+#diagnostic [hidden]{display:none!important}

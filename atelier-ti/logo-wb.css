@@ -1,0 +1,4 @@
+.wb-brand{display:inline-flex;align-items:center;gap:.62rem;color:#f4fafc;line-height:1.15;white-space:nowrap}
+.wb-brand img{display:block;flex:none;width:2.5rem;height:2.5rem}
+.wb-brand div{display:grid;gap:.2rem}
+.wb-brand small{font-size:.875rem;font-weight:600;color:#a2ebdc}
