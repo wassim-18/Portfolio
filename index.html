@@ -7,6 +7,16 @@
   <meta name="description" content="Portfolio — Infrastructure informatique & cybersécurité (Windows Server, Linux, réseaux, sécurité, supervision, Python)." />
   <link rel="icon" href="atelier-ti/logo-wb.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="portfolio-design.css" />
+  <style>
+    .cloud-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1rem,3vw,2rem);align-items:center;margin:0 0 1.2rem;padding:clamp(1.15rem,3vw,2rem);border-color:#8bbfb9;background:linear-gradient(135deg,#e7f7f4 0%,#fff 74%);overflow:hidden}
+    .cloud-feature h3{font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.05;letter-spacing:-.04em}
+    .cloud-feature .showcase-tech{margin:.85rem 0 1rem}
+    .cloud-feature .showcase-capture{margin:0;min-height:0;border-color:#8aaeba;background:#e7eff4}
+    .cloud-feature .showcase-capture img{width:100%;height:auto;max-height:20rem;object-fit:contain}
+    .cloud-feature .cloud-flow{font-size:.85rem;font-weight:750}
+    .cloud-feature .cloud-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+    @media(max-width:42rem){.cloud-feature{grid-template-columns:minmax(0,1fr)}}
+  </style>
 </head>
 <body>
 
@@ -111,6 +121,23 @@
           <h2 id="showcase-title">Projets en vedette</h2>
           <p>Choisissez un exemple selon le poste ou explorez les laboratoires ci-dessous.</p>
         </div>
+        <article id="projet-azure" class="showcase-card cloud-feature" aria-labelledby="projet-azure-titre">
+          <div>
+            <p class="showcase-kicker">Infonuagique · Projet en vedette</p>
+            <h3 id="projet-azure-titre">Azure : du capteur au tableau de bord</h3>
+            <p>J’ai simulé des relevés de température et d’humidité en Python, acheminé les messages vers Cosmos DB et créé une application Flask qui affiche les mesures dans le navigateur.</p>
+            <p class="cloud-flow">Simulateur Python → Azure IoT Hub → Cosmos DB → Flask</p>
+            <ul class="showcase-tech" aria-label="Technologies du laboratoire Azure"><li>Azure IoT Hub</li><li>Cosmos DB</li><li>Python</li><li>Flask</li></ul>
+            <div class="cloud-actions">
+              <a class="btn" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/lab02%20azure-iot-apaaS-lab/README.md">Voir le labo Azure IoT</a>
+              <a class="showcase-link" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/README.md">Voir le projet complet</a>
+            </div>
+          </div>
+          <figure class="showcase-capture">
+            <a href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/lab02%20azure-iot-apaaS-lab/docs/screenshots/web.png" aria-label="Agrandir la capture du tableau Flask"><img src="https://raw.githubusercontent.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/main/lab02%20azure-iot-apaaS-lab/docs/screenshots/web.png" width="862" height="848" loading="lazy" alt="Tableau Flask : mesures simulées de température et d’humidité, identifiant du capteur et horodatage"></a>
+            <figcaption>Capture réelle du labo : l’application Flask affiche les mesures simulées.</figcaption>
+          </figure>
+        </article>
         <nav class="showcase-main" aria-label="Projets à consulter selon le poste">
           <div class="showcase-card">
             <p class="showcase-kicker">Soutien informatique</p>
@@ -177,7 +204,6 @@
               <article class="showcase-mini"><h4>Infrastructure d’entreprise Équitable</h4><p>Laboratoire intégrant Active Directory, DNS/DHCP, pare-feu, VPN, services web et messagerie.</p><a class="showcase-link" href="https://github.com/wassim-18/Entreprise-quitable-Infrastructure-s-curit-">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Infrastructure d’entreprise Équitable</span></a></article>
               <article class="showcase-mini"><h4>VPN et segmentation réseau</h4><p>Laboratoires de connectivité distante et intersites, avec routage, filtrage et validation des flux.</p></article>
               <article class="showcase-mini"><h4>SQL Server et réseaux Cisco</h4><p>Travaux pratiques de réplication et de sauvegarde SQL Server 2022, ainsi que de segmentation et routage en environnement Cisco.</p></article>
-              <article class="showcase-mini"><h4>Infrastructure infonuagique</h4><p>Projet de virtualisation, de conteneurisation et de déploiement automatisé de services.</p><a class="showcase-link" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-">Voir le dépôt<span aria-hidden="true"> ↗</span><span class="showcase-sr"> : Infrastructure infonuagique</span></a></article>
             </section>
             <section class="showcase-group">
               <h3>Sécurité et exploitation</h3>
