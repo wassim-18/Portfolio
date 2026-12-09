@@ -8,6 +8,9 @@
   <link rel="icon" href="atelier-ti/logo-wb.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="portfolio-design.css" />
   <style>
+    .brand-portrait{display:block;flex:none;border-radius:50%;line-height:0}
+    .brand-portrait img{display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #8bbfb9}
+    .brand-portrait:focus-visible{outline:2px solid #e7f7f4;outline-offset:3px}
     .cloud-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1rem,3vw,2rem);align-items:center;margin:0 0 1.2rem;padding:clamp(1.15rem,3vw,2rem);border-color:#8bbfb9;background:linear-gradient(135deg,#e7f7f4 0%,#fff 74%);overflow:hidden}
     .cloud-feature h3{font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.05;letter-spacing:-.04em}
     .cloud-feature .showcase-tech{margin:.85rem 0 1rem}
@@ -43,7 +46,9 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <a class="brand-mark" href="#" aria-label="Retour en haut"><img src="atelier-ti/logo-wb.svg" alt="" width="45" height="45"></a>
+        <a class="brand-portrait" href="https://www.linkedin.com/in/wassim-benyounes-71482834b/" aria-label="Voir le profil LinkedIn de Wassim Ben Younes">
+          <img src="wassim-profil-linkedin.jpg" alt="" width="52" height="52" decoding="async">
+        </a>
         <div>
           <h1>Wassim Ben Younes</h1>
           <p>Portfolio technique</p>
