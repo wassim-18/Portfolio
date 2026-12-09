@@ -244,12 +244,14 @@
           <h3 class="project-category" id="titre-projets-automatisation">Automatisation et applications</h3>
           <div class="project-grid">
             <article id="projet-mediawiki" class="showcase-card" aria-labelledby="titre-mediawiki">
-              <p class="showcase-kicker">Automatisation</p>
-              <h4 id="titre-mediawiki">Déployer MediaWiki avec Ansible</h4>
+              <p class="showcase-kicker">Automatisation · Démo interactive</p>
+              <h4 id="titre-mediawiki">Contrôleur Ansible : déployer MediaWiki</h4>
               <p class="showcase-brief">Préparer Apache/PHP et MariaDB sur des serveurs distincts depuis un contrôleur Ansible.</p>
               <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Contrôleur Ansible</span><div class="flow-branches"><span>Serveur web</span><span>Serveur MariaDB</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">Le dépôt montre l’inventaire et les rôles. L’assistant Web reste une étape manuelle.</p>
+              <p class="showcase-detail">Dans la démo, teste les hôtes, prévisualise les changements et relance le playbook pour comprendre <code>changed=0</code>. Le kit Windows exécute vraiment Ansible sous WSL sur deux cibles locales; le projet d’origine décrit le déploiement sur deux serveurs Debian.</p>
               <ul class="showcase-tech" aria-label="Technologies"><li>Ansible</li><li>MediaWiki</li><li>Apache</li><li>MariaDB</li></ul>
+              <a class="showcase-link" href="demo-controleur-ansible.html">Essayer la démo<span class="showcase-sr"> : Contrôleur Ansible</span></a>
+              <a class="showcase-link" href="https://github.com/wassim-18/ansible-mediawiki-automation/raw/refs/heads/main/Controleur-Ansible-WSL.zip">Télécharger le labo Windows (WSL)<span class="showcase-sr"> : Contrôleur Ansible</span></a>
               <a class="showcase-link" href="https://github.com/wassim-18/ansible-mediawiki-automation">Voir le déploiement Ansible<span class="showcase-sr"> : Déployer MediaWiki avec Ansible</span></a>
             </article>
             <article id="projet-secureadmin" class="showcase-card" aria-labelledby="titre-secureadmin">

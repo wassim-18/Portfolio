@@ -1,0 +1,42 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrôleur Ansible · Labo MediaWiki</title>
+<style>
+:root{color-scheme:dark;--ink:#eef3fc;--soft:#b4c5d8;--mint:#75eecc;--line:#31455c;--card:#122237;--base:#0b1423}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 88% 0,#18494b,transparent 46%),var(--base);font:16px/1.5 system-ui,sans-serif}main{width:min(1060px,100% - 32px);margin:auto;padding:24px 0 40px}header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}h1{font-size:clamp(1.75rem,5vw,3rem);line-height:1.1;margin:24px 0 12px}h2{font-size:1.15rem;margin:0 0 9px}p{margin:8px 0}.soft,small{color:var(--soft)}a{color:var(--mint)}.tag{font-size:.85rem;color:var(--mint);border:1px solid var(--line);border-radius:99px;padding:4px 9px}.graph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}.node,.pane{border:1px solid var(--line);padding:15px;border-radius:13px;background:var(--card);min-width:0}.node:first-child{border-color:#307a71}.node strong,.node small{display:block}.work{display:grid;grid-template-columns:.9fr 1.3fr;gap:14px}.steps{display:grid;gap:7px;margin-top:12px}button,input{font:inherit;border-radius:8px;padding:.54rem .7rem;border:1px solid var(--line);color:inherit;background:#0d1b2c}button{cursor:pointer;text-align:left}button.go{background:var(--mint);color:#061c21;font-weight:700}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}input{width:100%;margin-top:5px}label{display:block;margin-top:14px;font-size:.9rem}pre{min-height:13em;padding:11px;overflow:auto;background:#080f19;border:1px solid var(--line);border-radius:8px;color:#c9f8e9;font-size:.86rem}.foot{margin-top:22px}.hint{font-size:.9rem;min-height:3em}details{margin-top:12px}summary{cursor:pointer}code{color:var(--mint)}@media(max-width:720px){.work{grid-template-columns:1fr}.graph{grid-template-columns:1fr}.node{padding:10px 12px}}
+</style></head><body><main>
+<header><strong>⚡ Contrôleur Ansible</strong><span class="tag">Simulation · Aucun serveur connecté</span></header>
+<h1>Un contrôleur, deux serveurs</h1><p class="soft">Rejoue le labo MediaWiki de Wassim Ben Younes. Le contrôleur lit l’inventaire et utilise un rôle adapté à chaque machine.</p>
+<div class="graph" aria-label="Topologie">
+<div class="node"><strong>ctrl · Ansible</strong><small>Lit l’inventaire → exécute le playbook</small></div>
+<div class="node"><strong>http1 · Serveur Web</strong><small id="web-state">Pas encore configuré</small></div>
+<div class="node"><strong>db1 · Base de données</strong><small id="db-state">Pas encore configurée</small></div>
+</div>
+<div class="work">
+<section class="pane"><h2>À toi de jouer</h2><p class="soft">Teste l’inventaire, prévisualise et applique deux fois.</p>
+<div class="steps">
+<button data-action="ping">1. Tester les hôtes</button>
+<button data-action="check">2. Prévisualiser <code>--check</code></button>
+<button class="go" data-action="apply">3. Appliquer ou relancer</button>
+</div>
+<label for="title">Titre du wiki</label><input id="title" value="Wiki de laboratoire" maxlength="55"><p class="soft"><small>Change le titre après le deuxième passage. Seul le serveur Web doit changer.</small></p>
+<button data-action="reset">Réinitialiser</button></section>
+<section class="pane"><h2>Sortie du contrôleur</h2><pre id="out" aria-live="polite">Prêt. Commence par tester les hôtes.</pre><p class="hint soft" id="hint" role="status">Aucune commande réelle n’est exécutée dans le navigateur.</p>
+<details><summary>Comment lire le résultat ?</summary><p><code>pong</code> confirme que le module Ansible peut s’exécuter. <code>changed=1</code> indique un changement; <code>changed=0</code> signifie que l’état voulu était déjà atteint.</p></details>
+</section></div>
+<p class="foot soft"><a href="https://github.com/wassim-18/ansible-mediawiki-automation/raw/refs/heads/main/Controleur-Ansible-WSL.zip">Télécharger le labo Windows (WSL)</a> · <a href="https://github.com/wassim-18/ansible-mediawiki-automation">Voir le projet MediaWiki d’origine</a></p>
+</main><script>
+'use strict';
+const out=document.getElementById('out'), hint=document.getElementById('hint'), title=document.getElementById('title');
+let web=null,db=false;
+function render(){document.getElementById('web-state').textContent=web===null?'Pas encore configuré':'Configuré · '+web;document.getElementById('db-state').textContent=db?'Configurée · mediawiki_lab':'Pas encore configurée'}
+function run(action){
+ if(action==='reset'){web=null;db=false;title.value='Wiki de laboratoire';out.textContent='Prêt. Commence par tester les hôtes.';hint.textContent='État simulé réinitialisé.';render();return}
+ if(action==='ping'){out.textContent='$ bash labo.sh ping\n\nhttp1 | SUCCESS => pong\ndb1   | SUCCESS => pong';hint.textContent='Les deux hôtes de l’inventaire répondent dans ce scénario.';return}
+ const desired=title.value.trim();
+ if(!desired){hint.textContent='Donne un titre au wiki avant de continuer.';title.focus();return}
+ const w=Number(web!==desired),d=Number(!db),check=action==='check';
+ if(!check){web=desired;db=true;render()}
+ out.textContent=['$ bash labo.sh '+(check?'apercu':'appliquer'),'','Rôle db_local  → db1 : '+(d?'changed':'ok'),'Rôle web_local → http1 : '+(w?'changed':'ok'),'','PLAY RECAP','db1   : changed='+d+'  failed=0','http1 : changed='+w+'  failed=0'].join('\n');
+ hint.textContent=check?'Aperçu seulement : aucun état n’a été modifié.':!d&&!w?'Aucun changement au second passage : c’est l’idempotence.':!d&&w?'Seule la configuration Web a changé.':'Les deux configurations sont maintenant appliquées.';
+}
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.action)));
+</script></body></html>
