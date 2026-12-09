@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="secureadmin-token" content="PUBLIC_DEMO">
+<title>SecureAdmin · Laboratoire de gestion des accès</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--card:#131f33;--line:#2a3a52;--ink:#eff6ff;--muted:#acbed5;--accent:#66e6c3}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#173b45 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;min-height:100vh}main{width:min(1080px,100% - 32px);margin:auto;padding:38px 0}header{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}header strong{font-size:1.22rem}.logo{color:var(--accent)}.tag{color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.85rem}.intro{padding:26px 0 16px}h1{font-size:clamp(1.85rem,5vw,3.1rem);line-height:1.1;margin:10px 0}h2{font-size:1.17rem;margin:0 0 13px}p{margin:.4rem 0}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1.45fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0;margin-bottom:16px}.rail{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}label{font-size:.88rem;display:block}input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:#0e1728;padding:.54rem .67rem}input,select{width:100%;margin:4px 0 10px}button{cursor:pointer}button:hover,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#071923;font-weight:700}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.86rem}.scroll{overflow:auto}.allow{color:var(--accent)}.deny,#error{color:#ffc3a4}#error{min-height:1.45em;margin-top:8px}ol,ul{padding-left:22px}footer{color:var(--muted);font-size:.87rem}a{color:var(--accent)}[hidden]{display:none!important}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:20px 0}.card{padding:14px}}@media(max-width:420px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><strong><span class="logo">⚡</span> SecureAdmin</strong><span class="tag" id="mode">Laboratoire</span></header>
+<section class="intro"><p class="muted">PROJET DE WASSIM BEN YOUNES</p><h1>Qui a le droit de faire quoi&nbsp;?</h1><p class="muted">Compare les accès, modifie des règles fictives et retrouve les actions dans le journal.</p></section>
+<p id="error" role="alert"></p>
+<div class="grid" id="sign">
+<section class="card"><h2>Connexion</h2><form id="login"><label>Nom du compte<input name="name" maxlength="40" required autocomplete="off"></label><label>Mot de passe de démo<input name="password" type="password" maxlength="128" required autocomplete="off"></label><button class="primary">Se connecter</button></form></section>
+<section class="card"><h2>Essayer les trois profils</h2><p class="muted">Ces boutons remplissent le formulaire. Clique ensuite sur « Se connecter ».</p><div class="rail"><button type="button" data-user="admin">Administrateur</button><button type="button" data-user="lecteur">Lecteur</button><button type="button" data-user="inactif">Compte désactivé</button></div><ol><li>Ajoute une règle fictive en tant qu’administrateur.</li><li>Avec le lecteur, vérifie que la règle est visible mais non modifiable.</li><li>Essaie le compte désactivé, puis consulte le journal avec le compte administrateur.</li></ol></section>
+</div>
+<div id="desk" hidden>
+<section class="card row"><div><h2>Console <span id="role" class="tag"></span></h2><p id="identity" class="muted"></p></div><button id="logout" type="button">Déconnexion</button></section>
+<section class="card"><h2>Règles simulées <span id="count" class="tag"></span></h2><div class="scroll"><table><thead><tr id="head"><th>Nom</th><th>Source</th><th>Protocole</th><th>Port</th><th>Décision</th><th id="actions" scope="col">Action</th></tr></thead><tbody id="rules"></tbody></table></div><p class="muted" id="empty" hidden>Aucune règle.</p></section>
+<div id="admin" class="grid" hidden>
+<section class="card"><h2>Ajouter une règle</h2><form id="add"><div class="fields"><label>Nom<input name="name" maxlength="64" placeholder="Ex. Accès web labo" required></label><label>Source IPv4 (CIDR)<input name="source" maxlength="18" placeholder="192.0.2.0/24" pattern="[0-9.]+/[0-9]{1,2}" required></label><label>Protocole<select name="protocol"><option>TCP</option><option>UDP</option></select></label><label>Port<input name="port" type="number" min="1" max="65535" placeholder="443" required></label><label>Décision<select name="action"><option>Autoriser</option><option>Bloquer</option></select></label></div><button class="primary">Ajouter la règle</button></form></section>
+<section class="card"><h2>Journal des actions</h2><p class="muted"><small>Les 50 derniers événements · UTC</small></p><ul id="events"></ul></section>
+</div>
+</div>
+<footer><p>Environnement pédagogique. Aucun accès à un pare-feu réel. N’entre ni identifiant ni adresse réseau réels.</p><p id="scope"></p></footer>
+</main><script>
+'use strict';
+const token=document.querySelector('meta[name=secureadmin-token]').content;
+const pub=token==='PUBLIC_DEMO';
+const $=id=>document.getElementById(id);
+const demoPass='Atelier-2026!';
+const demo={name:null,role:null,next:3,events:[],rules:[
+{id:1,name:'Support vers DNS',source:'192.0.2.0/24',protocol:'TCP',port:53,action:'Autoriser'},
+{id:2,name:'Invités vers SQL',source:'198.51.100.0/24',protocol:'TCP',port:1433,action:'Bloquer'}]};
+$('mode').textContent=pub?'Démo en ligne':'Version locale · SQLite';
+$('scope').textContent=pub?'Modifications temporaires : la démo se réinitialise au rechargement.':'Les règles et le journal sont enregistrés dans la base SQLite de ce dossier.';
+function journal(actor,event){demo.events.unshift({day:new Date().toISOString().slice(0,19).replace('T',' '),actor,event});demo.events=demo.events.slice(0,50)}
+function normalize(s){const [ip,block,...extra]=s.split('/'),parts=ip.split('.'),p=Number(block);
+if(extra.length||parts.length!==4||parts.some(x=>!/^([1-9][0-9]{0,2}|0)$/.test(x)||+x>255)||!/^([1-9][0-9]?|0)$/.test(block??'')||p>32)throw Error('Vérifie le réseau IPv4 (ex. 192.0.2.0/24).');
+const value=parts.reduce((n,x)=>n*256+Number(x),0), size=2**(32-p),network=Math.floor(value/size)*size;
+return [24,16,8,0].map(x=>(network>>>x)&255).join('.')+'/'+p}
+async function call(action,data){
+if(!pub){const res=await fetch('/api/'+action,data?{method:'POST',headers:{'Content-Type':'application/json','X-Lab-Token':token},body:JSON.stringify(data)}:{});
+const body=await res.json();if(!res.ok)throw Error(body.error);return body;}
+if(action==='state')return demo;
+if(action==='login'){if(!['admin','lecteur'].includes(data.name)||data.password!==demoPass){journal(data.name==='inactif'?'inactif':'inconnu','Connexion refusée');throw Error('Identifiants invalides ou compte désactivé.')}
+demo.name=data.name;demo.role=data.name;journal(demo.name,'Connexion réussie');return}
+if(action==='logout'){journal(demo.name,'Déconnexion');demo.name=null;demo.role=null;return}
+if(demo.role!=='admin')throw Error('Accès en lecture seule.');
+if(action==='add'){demo.rules.push({...data,id:demo.next++});journal(demo.name,'Ajout : '+data.name)}
+if(action==='delete'){const rule=demo.rules.find(r=>r.id===data.id);if(rule){demo.rules=demo.rules.filter(r=>r.id!==data.id);journal(demo.name,'Suppression : '+rule.name)}}
+}
+function elt(tag,value){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e}
+async function refresh(){
+const s=await call('state');const adm=s.role==='admin';
+$('sign').hidden=!!s.name;$('desk').hidden=!s.name;$('admin').hidden=!adm;$('actions').hidden=!adm;
+$('role').textContent=adm?'Administrateur':'Lecteur';$('identity').textContent=s.name?'Connecté : '+s.name+(adm?'':' · lecture seule'):'';
+$('count').textContent=s.rules.length;$('empty').hidden=s.rules.length!==0;
+$('rules').replaceChildren(...s.rules.map(r=>{const tr=elt('tr');for(const field of ['name','source','protocol','port','action']){const td=elt('td',r[field]);if(field==='action')td.className=r.action==='Bloquer'?'deny':'allow';tr.append(td)}
+if(adm){const td=elt('td'),btn=elt('button','Supprimer');btn.type='button';btn.setAttribute('aria-label','Supprimer '+r.name);btn.onclick=()=>{if(confirm('Supprimer cette règle fictive ?'))run(()=>call('delete',{id:r.id}),btn)};td.append(btn);tr.append(td)}return tr}));
+$('events').replaceChildren(...s.events.map(e=>elt('li',e.day+' · '+e.actor+' · '+e.event)));
+}
+async function run(fn,btn){if(btn)btn.disabled=true;$('error').textContent='';try{await fn();await refresh()}catch(e){$('error').textContent=e.message||'Une erreur est survenue.'}finally{if(btn)btn.disabled=false}}
+document.querySelectorAll('button[data-user]').forEach(b=>b.onclick=()=>{ $('login').elements.name.value=b.dataset.user;$('login').elements.password.value=demoPass;$('login').querySelector('button.primary').focus()});
+$('login').onsubmit=e=>{e.preventDefault();const form=e.currentTarget, data=Object.fromEntries(new FormData(form));run(async()=>{await call('login',data);form.reset()},e.submitter)};
+$('logout').onclick=()=>run(()=>call('logout',{}),$('logout'));
+$('add').onsubmit=e=>{e.preventDefault();const form=e.currentTarget;const data=Object.fromEntries(new FormData(form));run(async()=>{data.source=normalize(data.source);data.name=data.name.trim();data.port=Number(data.port);if(!data.name)throw Error('Indique un nom de règle.');await call('add',data);form.reset()},e.submitter)};
+run(async()=>{});
+</script></body></html>
