@@ -93,6 +93,20 @@
     [id^="mini-point-"]{scroll-margin-top:7rem}
     @media(max-width:40rem){.mini-guide-flight{width:3rem;height:4.5rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.mini-guide-flight{transition:none}}
+
+    .mini-guide-flight .mascot-pose{position:absolute;inset:0;opacity:0;transition:opacity .16s ease;transform-origin:50% 75%}
+    .mini-guide-flight .mascot-pose[data-pose="base"]{opacity:1}
+    .mini-guide-flight:is([data-gesture="point"],[data-gesture="wink"]) .mascot-pose[data-pose="base"]{opacity:0}
+    .mini-guide-flight[data-gesture="point"] .mascot-pose[data-pose="point"],.mini-guide-flight[data-gesture="wink"] .mascot-pose[data-pose="wink"]{opacity:1}
+    .mini-guide-flight[data-gesture="wave"] .mascot-pose[data-pose="base"]{animation:mascot-salut .82s ease-in-out both}
+    .mini-guide-flight[data-gesture="point"] .mascot-pose[data-pose="point"]{animation:mascot-repere .42s .22s ease-out both}
+    .mini-guide-flight[data-gesture="wink"] .mascot-pose[data-pose="wink"]{animation:mascot-clin .5s ease-in-out both}
+    .mini-guide-flight[data-gesture="point"][data-direction="right"] .mascot-pose[data-pose="point"]{scale:-1 1}
+    .mini-guide-flight span{z-index:1}
+    @keyframes mascot-salut{0%,100%{transform:rotate(0)}22%{transform:translateY(-5px) rotate(-9deg)}43%{transform:rotate(7deg)}65%{transform:translateY(-4px) rotate(-6deg)}84%{transform:rotate(4deg)}}
+    @keyframes mascot-repere{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    @keyframes mascot-clin{0%,100%{transform:rotate(0)}48%{transform:rotate(8deg) translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){.mini-guide-flight .mascot-pose{transition:none;animation:none!important}}
   </style>
 </head>
 <body>
@@ -598,7 +612,9 @@
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
   <div class="mini-guide-flight" aria-hidden="true">
-    <img src="mini-wassim-3d.webp" alt="" width="320" height="480" decoding="async">
+    <img class="mascot-pose" data-pose="base" src="mini-wassim-3d.webp" alt="" width="320" height="480" decoding="async">
+    <img class="mascot-pose" data-pose="point" src="mini-wassim-point.webp" alt="" width="320" height="480" decoding="async">
+    <img class="mascot-pose" data-pose="wink" src="mini-wassim-wink.webp" alt="" width="320" height="480" decoding="async">
     <span>À voir</span>
   </div>
 
@@ -641,7 +657,19 @@
         .map(([id,label,description,selector])=>({id,label,description,el:document.getElementById(id),target:document.querySelector(selector)}))
         .filter(s=>s.el);
       stops.forEach(s=>{if(s.target&&!s.target.id)s.target.id='mini-point-'+s.id;});
-      let active=-1,queued=false,highlight=null,pinned=null;
+      let active=-1,queued=false,highlight=null,pinned=null,gestureTimer=0;
+      const calm=matchMedia('(prefers-reduced-motion: reduce)');
+      function resetGesture(){clearTimeout(gestureTimer);delete sprite.dataset.gesture;}
+      function act(kind){
+        resetGesture();
+        if(calm.matches)return;
+        sprite.dataset.gesture=kind;
+        gestureTimer=setTimeout(()=>{
+          if(panel.hidden)return;
+          sprite.dataset.gesture='wink';
+          gestureTimer=setTimeout(resetGesture,680);
+        },kind==='wave'?1900:2250);
+      }
       const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
       function anchor(){
         try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}
@@ -663,6 +691,7 @@
         }
         sprite.style.setProperty('--mini-x',Math.round(clamp(x,m,w-sw-m))+'px');
         sprite.style.setProperty('--mini-y',Math.round(clamp(y,m,h-sh-18))+'px');
+        sprite.dataset.direction=r&&r.left+r.width/2>x+sw/2?'right':'left';
         sprite.classList.add('is-visible');
       }
       function index(){
@@ -683,6 +712,7 @@
         const i=index(),here=stops[i],after=stops[(i+1)%stops.length];
         if(i!==active){
           active=i;
+          if(!panel.hidden)act('point');
           stepLabel.textContent='· '+(i+1)+'/'+stops.length;
           title.textContent=here.label;
           tip.textContent=here.description;
@@ -705,11 +735,11 @@
           sprite.style.setProperty('--mini-x',Math.round(r.left+(r.width-w)/2)+'px');
           sprite.style.setProperty('--mini-y',Math.round(r.bottom-h)+'px');
           sprite.getBoundingClientRect();
-        }else sprite.classList.remove('is-visible');
+        }else{sprite.classList.remove('is-visible');resetGesture();}
         panel.hidden=!open;
         toggle.setAttribute('aria-expanded',String(open));
         update();
-        if(open)close.focus({preventScroll:true});
+        if(open){act('wave');close.focus({preventScroll:true});}
         else if(restore)toggle.focus({preventScroll:true});
       }
       const unpin=()=>{pinned=null;};
