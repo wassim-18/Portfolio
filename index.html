@@ -39,6 +39,22 @@
     .project-grid .project-draft .showcase-kicker{color:#6b5118}
     @media(max-width:57rem){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:38rem){.project-grid{grid-template-columns:minmax(0,1fr)}.project-grid article{scroll-margin-top:1rem}}
+
+    /* Couleurs des titres de projet, sans changer les liens ni les cartes. */
+    #projets .showcase-card :is(h3,h4),#soutien-ti .atelier-feature #atelier-ti-titre{color:var(--project-title-ink);background:var(--project-title-bg);border-inline-start:.24rem solid var(--project-title-line);padding:.28em .52em;border-radius:.35rem;max-width:100%;overflow-wrap:anywhere}
+    #projets #projet-azure-titre{--project-title-ink:#094b83;--project-title-bg:#e5f2ff;--project-title-line:#2b79bd}
+    #projets #titre-windows{--project-title-ink:#244b98;--project-title-bg:#edf1ff;--project-title-line:#5879cf}
+    #projets #titre-debian{--project-title-ink:#91204b;--project-title-bg:#fff0f5;--project-title-line:#ce5b87}
+    #projets #titre-equitable{--project-title-ink:#694318;--project-title-bg:#fbf2e4;--project-title-line:#b88442}
+    #projets #titre-vpn{--project-title-ink:#005d58;--project-title-bg:#e3f6f1;--project-title-line:#288c80}
+    #projets #titre-sql{--project-title-ink:#55358b;--project-title-bg:#f3edff;--project-title-line:#8963b9}
+    #projets #titre-zabbix{--project-title-ink:#9b2528;--project-title-bg:#ffeded;--project-title-line:#d95a52}
+    #projets #titre-mini-soc{--project-title-ink:#863707;--project-title-bg:#fff1e7;--project-title-line:#ce692d}
+    #projets #titre-durcissement{--project-title-ink:#334860;--project-title-bg:#edf3f8;--project-title-line:#6e859e}
+    #projets #titre-mediawiki{--project-title-ink:#375c13;--project-title-bg:#f0f6e4;--project-title-line:#7b9d3c}
+    #projets #titre-secureadmin{--project-title-ink:#2f3b78;--project-title-bg:#eef0ff;--project-title-line:#737fce}
+    #projets #titre-intranet{--project-title-ink:#65255f;--project-title-bg:#faedf9;--project-title-line:#ac64a2}
+    #soutien-ti #atelier-ti-titre{--project-title-ink:#785510;--project-title-bg:#fff7dd;--project-title-line:#b68b2c}
   </style>
 </head>
 <body>
