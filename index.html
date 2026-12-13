@@ -60,6 +60,24 @@
     .portfolio-sound p{margin:0;color:#dce8f2;font-size:.82rem;line-height:1.35}
     .portfolio-sound strong{color:#fff}
     .portfolio-sound audio{display:block;width:100%;max-width:100%;height:2.6rem}
+
+    .mini-guide{position:fixed;inset:auto max(.75rem,env(safe-area-inset-right)) max(.75rem,env(safe-area-inset-bottom)) auto;z-index:30;display:grid;justify-items:end;gap:.55rem;pointer-events:none}
+    .mini-guide [hidden]{display:none!important}
+    .mini-guide-toggle,.mini-guide-panel{pointer-events:auto}
+    .mini-guide-toggle{display:flex;align-items:center;gap:.52rem;min-height:3rem;padding:.24rem .64rem .24rem .28rem;border:1px solid #76d9c8;border-radius:2rem;background:#0a2335;color:#e9fff8;box-shadow:0 .3rem 1rem #09233442;font:750 .85rem/1.2 system-ui,sans-serif;cursor:pointer}
+    .mini-guide-toggle:hover{background:#154056}
+    .mini-guide-avatar{width:2.65rem;height:2.75rem;position:relative;display:grid;place-items:start center;flex:none;border-radius:1.3rem;background:linear-gradient(160deg,#d8fbf2,#66d3b9);overflow:hidden}
+    .mini-guide-avatar:before{content:"";position:absolute;bottom:-.4rem;width:2.35rem;height:1.27rem;border-radius:48% 48% 0 0;background:#18656d;border:1px solid #11435b}
+    .mini-guide-avatar img{position:relative;width:1.78rem;height:1.78rem;margin-top:.13rem;object-fit:cover;border-radius:50%;border:1px solid #effffc}
+    .mini-guide-avatar svg{position:absolute;bottom:.01rem;right:.86rem;width:.78rem;height:.78rem;color:#fada84;filter:drop-shadow(0 0 1px #112f3f)}
+    .mini-guide-panel{width:min(19.25rem,calc(100vw - 1.5rem));max-height:min(20rem,65vh);overflow:auto;padding:.9rem 1rem;border-radius:1rem;border:1px solid #a3d0c6;background:#f4fffc;color:#153245;box-shadow:0 .34rem 1.4rem #08233440}
+    .mini-guide-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .4rem}
+    .mini-guide-header strong{font-size:.86rem;color:#185b55}
+    .mini-guide-close{border:1px solid #a3d0c6;border-radius:.5rem;background:#fff;color:#153245;font:600 1.1rem/1 system-ui;width:2.1rem;height:2.1rem;cursor:pointer}
+    .mini-guide-panel p{margin:.35rem 0;font-size:.9rem;color:#254759}
+    .mini-guide-panel h2{margin:0;font-size:1.15rem;color:#112d40}
+    .mini-guide-next{display:inline-flex;align-items:center;min-height:2.25rem;font-weight:700;font-size:.86rem;color:#075a51;text-decoration:underline;text-underline-offset:.15em}
+    .mini-guide :is(button,a):focus-visible{outline:3px solid #217f75;outline-offset:3px}
   </style>
 </head>
 <body>
@@ -563,6 +581,79 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <aside class="mini-guide" aria-label="Guide du portfolio" hidden>
+    <section class="mini-guide-panel" id="mini-guide-panel" aria-labelledby="mini-guide-name" hidden>
+      <div class="mini-guide-header">
+        <strong id="mini-guide-name">Mini-Wassim <span id="mini-guide-step"></span></strong>
+        <button class="mini-guide-close" type="button" aria-label="Fermer le guide">×</button>
+      </div>
+      <h2 id="mini-guide-heading"></h2>
+      <p id="mini-guide-tip"></p>
+      <a class="mini-guide-next" id="mini-guide-next" href="#projets"></a>
+    </section>
+    <button class="mini-guide-toggle" type="button" aria-expanded="false" aria-controls="mini-guide-panel">
+      <span class="mini-guide-avatar" aria-hidden="true">
+        <img src="wassim-profil-linkedin.jpg" alt="" width="32" height="32">
+        <svg viewBox="0 0 16 16" focusable="false"><path fill="currentColor" d="M9 1 3 9h4l-1 6 7-9H9z"/></svg>
+      </span><span>Guide</span>
+    </button>
+  </aside>
+
+  <script>
+    (() => {
+      const wrap = document.querySelector('.mini-guide');
+      const toggle = wrap.querySelector('.mini-guide-toggle');
+      const panel = wrap.querySelector('.mini-guide-panel');
+      const close = wrap.querySelector('.mini-guide-close');
+      const stepLabel = document.getElementById('mini-guide-step');
+      const title = document.getElementById('mini-guide-heading');
+      const tip = document.getElementById('mini-guide-tip');
+      const next = document.getElementById('mini-guide-next');
+      const stops = [
+        ['contenu','Accueil','Bienvenue ! Commence par mes projets ou ouvre mon CV directement.'],
+        ['projets','Projets en vedette','Le labo Azure montre le trajet d’une donnée, du capteur au tableau de bord.'],
+        ['projets-systemes','Systèmes et réseaux','Dans la carte Windows, ouvre le journal WinLab pour revoir les étapes AD DS et DNS.'],
+        ['projets-securite','Supervision et sécurité','Regarde la capture Zabbix pour voir comment je surveille les machines du labo.'],
+        ['projets-automatisation','Automatisation et applications','Teste la démo Ansible ou SecureAdmin : les exercices se font sans toucher à un système réel.'],
+        ['soutien-ti','Atelier TI','Choisis un ticket Wi-Fi, impression ou partage de fichiers, puis vérifie ton diagnostic.'],
+        ['competences','Compétences','Retrouve mes outils par domaine : Windows, Linux, réseau, sécurité et développement.'],
+        ['experience','Expérience','Découvre mon parcours en maintenance d’équipements connectés et en enseignement de l’informatique.'],
+        ['formation','Formation','Mon titre Microsoft Applied Skills est accompagné d’un lien de vérification.'],
+        ['veille-ti','Veille TI','Retrouve une source d’actualité en français et une autre en anglais.'],
+        ['contact','Contact','Pour échanger sur un projet ou un poste, tu trouveras ici mon courriel et mon GitHub.']
+      ].map(([id,label,description])=>({id,label,description,el:document.getElementById(id)})).filter(s=>s.el);
+      let active=-1, queued=false;
+      function update() {
+        const offset=Math.min(window.innerHeight*.28,170);
+        let i=0;
+        for(let n=1;n<stops.length;n++) if(stops[n].el.getBoundingClientRect().top<=offset) i=n;
+        if (window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3) i=stops.length-1;
+        if (i===active) return;
+        active=i;
+        const here=stops[i], after=stops[(i+1)%stops.length];
+        stepLabel.textContent='· '+(i+1)+'/'+stops.length;
+        title.textContent=here.label;
+        tip.textContent=here.description;
+        next.href='#'+after.id;
+        next.textContent=i===stops.length-1?'Revenir à l’accueil ↑':'Suivant : '+after.label+' →';
+      }
+      function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update()});}}
+      function show(open,restore=false){
+        panel.hidden=!open;
+        toggle.setAttribute('aria-expanded',String(open));
+        if(open){update();close.focus({preventScroll:true});}
+        else if(restore)toggle.focus({preventScroll:true});
+      }
+      toggle.addEventListener('click',()=>show(panel.hidden));
+      close.addEventListener('click',()=>show(false,true));
+      wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)show(false,true);});
+      window.addEventListener('scroll',queue,{passive:true});
+      window.addEventListener('resize',queue,{passive:true});
+      window.addEventListener('hashchange',queue);
+      window.addEventListener('load',queue,{once:true});
+      update();wrap.hidden=false;
+    })();
   </script>
 </body>
 </html>
