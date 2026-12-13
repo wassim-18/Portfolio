@@ -107,6 +107,9 @@
     @keyframes mascot-repere{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
     @keyframes mascot-clin{0%,100%{transform:rotate(0)}48%{transform:rotate(8deg) translateY(-4px)}}
     @media(prefers-reduced-motion:reduce){.mini-guide-flight .mascot-pose{transition:none;animation:none!important}}
+    .hero-visual-video video{display:block;width:100%;height:auto;aspect-ratio:24/17;object-fit:contain;background:#091e2f}
+    .hero-visual-video figcaption{position:static;flex-wrap:wrap}
+    .hero-visual-video{scroll-margin-top:8rem}
   </style>
 </head>
 <body>
@@ -174,9 +177,13 @@
           </ul>
         </div>
 
-        <figure class="hero-visual">
-          <img src="portfolio-infrastructure.webp" alt="" width="1440" height="960" fetchpriority="high">
-          <figcaption><span class="visual-tag">INFRASTRUCTURE</span><span>Illustration</span></figcaption>
+        <figure class="hero-visual hero-visual-video" id="presentation-video">
+          <video id="portfolio-intro-video" controls muted playsinline preload="metadata" poster="portfolio-infrastructure.webp" width="960" height="680" aria-label="Présentation animée de Wassim Ben Younes" aria-describedby="portfolio-intro-transcript">
+            <source src="mini-wassim-presentation.mp4" type="video/mp4">
+            <a href="mini-wassim-presentation.mp4">Ouvrir la présentation animée</a>
+          </video>
+          <figcaption><span class="visual-tag">Présentation animée</span><span>17 s · sans son</span></figcaption>
+          <p class="showcase-sr" id="portfolio-intro-transcript">Bonjour, je m’appelle Wassim. Bienvenue dans mon portfolio. J’aime comprendre pourquoi un système ne fonctionne pas et trouver comment le remettre en service. Ici, je vous montre mes projets en systèmes et réseaux, étape par étape.</p>
         </figure>
         </div>
         <aside class="container hero-right" aria-label="Compétences clés et liens professionnels">
@@ -755,6 +762,21 @@
       pinned=anchor();
       update();
       wrap.hidden=false;
+    })();
+  </script>
+  <script>
+    (() => {
+      const video=document.getElementById('portfolio-intro-video');
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const start=()=>{video.muted=true;video.play().catch(()=>{});};
+      if('IntersectionObserver' in window){
+        const watch=new IntersectionObserver(([entry])=>{
+          if(entry.intersectionRatio<.35)return;
+          watch.disconnect();
+          if(video.paused && video.currentTime===0)start();
+        },{threshold:.35});
+        watch.observe(video);
+      }else start();
     })();
   </script>
 </body>
