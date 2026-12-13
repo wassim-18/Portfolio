@@ -81,6 +81,18 @@
     .mini-guide-panel h2{margin:0;font-size:1.13rem;color:#112d40}
     .mini-guide-next{display:inline-flex;align-items:center;min-height:2.4rem;font-weight:700;font-size:.86rem;color:#075a51;text-decoration:underline;text-underline-offset:.15em}
     .mini-guide :is(button,a):focus-visible{outline:3px solid #217f75;outline-offset:3px}
+
+    .mini-guide-flight{position:fixed;inset:0 auto auto 0;width:clamp(3rem,8vw,5rem);height:clamp(4.5rem,12vw,7.5rem);z-index:29;pointer-events:none;opacity:0;transform:translate3d(var(--mini-x,0px),var(--mini-y,0px),0);transition:transform .74s cubic-bezier(.2,.75,.24,1),opacity .2s ease;will-change:transform}
+    .mini-guide-flight.is-visible{opacity:1}
+    .mini-guide-flight img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px #0b234276)}
+    .mini-guide-flight span{position:absolute;left:50%;bottom:.1rem;transform:translate(-50%,45%);white-space:nowrap;padding:.22rem .5rem;border:1px solid #7bdac7;border-radius:1rem;background:#0c303d;color:#fff;font:750 .69rem/1.2 system-ui,sans-serif}
+    .mini-guide-toggle[aria-expanded=true] .mini-guide-avatar{display:none}
+    .mini-guide-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:.85rem}
+    .mini-guide-point{display:inline-flex;align-items:center;min-height:2.4rem;font-weight:750;font-size:.86rem;color:#075a51;text-decoration:underline;text-underline-offset:.15em}
+    .mini-guide-highlight{outline:2px solid #08786b!important;outline-offset:.25rem!important;box-shadow:0 0 0 .27rem #f1fffb!important;border-radius:.3rem}
+    [id^="mini-point-"]{scroll-margin-top:7rem}
+    @media(max-width:40rem){.mini-guide-flight{width:3rem;height:4.5rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.mini-guide-flight{transition:none}}
   </style>
 </head>
 <body>
@@ -585,6 +597,11 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+  <div class="mini-guide-flight" aria-hidden="true">
+    <img src="mini-wassim-3d.webp" alt="" width="320" height="480" decoding="async">
+    <span>À voir</span>
+  </div>
+
   <aside class="mini-guide" aria-label="Guide du portfolio" hidden>
     <section class="mini-guide-panel" id="mini-guide-panel" aria-labelledby="mini-guide-name" hidden>
       <div class="mini-guide-content">
@@ -594,7 +611,10 @@
       </div>
       <h2 id="mini-guide-heading"></h2>
       <p id="mini-guide-tip"></p>
-      <a class="mini-guide-next" id="mini-guide-next" href="#projets"></a>
+      <div class="mini-guide-links">
+        <a class="mini-guide-point" id="mini-guide-point" href="#projets">Voir ce point</a>
+        <a class="mini-guide-next" id="mini-guide-next" href="#projets"></a>
+      </div>
       </div>
     </section>
     <button class="mini-guide-toggle" type="button" aria-expanded="false" aria-controls="mini-guide-panel">
@@ -607,57 +627,104 @@
 
   <script>
     (() => {
-      const wrap = document.querySelector('.mini-guide');
-      const toggle = wrap.querySelector('.mini-guide-toggle');
-      const panel = wrap.querySelector('.mini-guide-panel');
-      const close = wrap.querySelector('.mini-guide-close');
-      const stepLabel = document.getElementById('mini-guide-step');
-      const title = document.getElementById('mini-guide-heading');
-      const tip = document.getElementById('mini-guide-tip');
-      const next = document.getElementById('mini-guide-next');
-      const stops = [
-        ['contenu','Accueil','Bienvenue ! Commence par mes projets ou ouvre mon CV directement.'],
-        ['projets','Projets en vedette','Le labo Azure montre le trajet d’une donnée, du capteur au tableau de bord.'],
-        ['projets-systemes','Systèmes et réseaux','Dans la carte Windows, ouvre le journal WinLab pour revoir les étapes AD DS et DNS.'],
-        ['projets-securite','Supervision et sécurité','Regarde la capture Zabbix pour voir comment je surveille les machines du labo.'],
-        ['projets-automatisation','Automatisation et applications','Teste la démo Ansible ou SecureAdmin : les exercices se font sans toucher à un système réel.'],
-        ['soutien-ti','Atelier TI','Choisis un ticket Wi-Fi, impression ou partage de fichiers, puis vérifie ton diagnostic.'],
-        ['competences','Compétences','Retrouve mes outils par domaine : Windows, Linux, réseau, sécurité et développement.'],
-        ['experience','Expérience','Découvre mon parcours en maintenance d’équipements connectés et en enseignement de l’informatique.'],
-        ['formation','Formation','Mon titre Microsoft Applied Skills est accompagné d’un lien de vérification.'],
-        ['veille-ti','Veille TI','Retrouve une source d’actualité en français et une autre en anglais.'],
-        ['contact','Contact','Pour échanger sur un projet ou un poste, tu trouveras ici mon courriel et mon GitHub.']
-      ].map(([id,label,description])=>({id,label,description,el:document.getElementById(id)})).filter(s=>s.el);
-      let active=-1, queued=false;
-      function update() {
-        const offset=Math.min(window.innerHeight*.28,170);
-        let i=0;
-        for(let n=1;n<stops.length;n++) if(stops[n].el.getBoundingClientRect().top<=offset) i=n;
-        if (window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3) i=stops.length-1;
-        if (i===active) return;
-        active=i;
-        const here=stops[i], after=stops[(i+1)%stops.length];
-        stepLabel.textContent='· '+(i+1)+'/'+stops.length;
-        title.textContent=here.label;
-        tip.textContent=here.description;
-        next.href='#'+after.id;
-        next.textContent=i===stops.length-1?'Revenir à l’accueil ↑':'Suivant : '+after.label+' →';
+      const wrap=document.querySelector('.mini-guide');
+      const toggle=wrap.querySelector('.mini-guide-toggle');
+      const panel=wrap.querySelector('.mini-guide-panel');
+      const close=wrap.querySelector('.mini-guide-close');
+      const sprite=document.querySelector('.mini-guide-flight');
+      const stepLabel=document.getElementById('mini-guide-step');
+      const title=document.getElementById('mini-guide-heading');
+      const tip=document.getElementById('mini-guide-tip');
+      const next=document.getElementById('mini-guide-next');
+      const point=document.getElementById('mini-guide-point');
+      const stops=[["contenu","Accueil","Je te montre où commencer : ouvre mes projets, ou consulte mon CV juste à côté.",".hero-actions a[href=\"#projets\"]"],["projets","Projets en vedette","Regarde le tableau de bord Azure : l’application affiche les mesures d’un capteur simulé.","#projet-azure .showcase-capture"],["projets-systemes","Systèmes et réseaux","Voici mon journal WinLab : tu y trouveras les étapes d’installation et de dépannage AD DS et DNS.","#projet-windows a[href=\"lab-windows-server.html\"]"],["projets-securite","Supervision et sécurité","Cette capture Zabbix montre les machines surveillées dans le laboratoire.","#projet-zabbix .showcase-capture"],["projets-automatisation","Automatisation et applications","Essaie la démo Ansible : lance deux fois le playbook et observe ce qui change.","#projet-mediawiki a[href=\"demo-controleur-ansible.html\"]"],["soutien-ti","Atelier TI","Ouvre l’Atelier TI pour prendre un ticket de dépannage, puis compare ton diagnostic au corrigé.","#soutien-ti a[href=\"atelier-ti/\"]"],["competences","Compétences","Ici, tu trouveras les outils que j’utilise, classés par domaine.","#competences h2"],["experience","Expérience","Ce projet de maintenance montre mes interventions sur des écrans et des équipements réseau.","#maintenance-abribus h3"],["formation","Formation","Tu peux ouvrir le lien Microsoft pour vérifier mon titre Applied Skills.","#titres-de-competences .showcase-link"],["veille-ti","Veille TI","Voici deux sources d’actualité TI : une en français et une en anglais.","#veille-ti-titre"],["contact","Contact","Tu veux discuter d’un projet ou d’un poste ? Mon courriel est ici.","#contact .contact-actions a[href^=\"mailto:\"]"]]
+        .map(([id,label,description,selector])=>({id,label,description,el:document.getElementById(id),target:document.querySelector(selector)}))
+        .filter(s=>s.el);
+      stops.forEach(s=>{if(s.target&&!s.target.id)s.target.id='mini-point-'+s.id;});
+      let active=-1,queued=false,highlight=null,pinned=null;
+      const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+      function anchor(){
+        try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}
       }
-      function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update()});}}
+      function position(target){
+        const w=innerWidth,h=innerHeight, sw=sprite.offsetWidth,sh=sprite.offsetHeight,m=12;
+        const panelBox=panel.getBoundingClientRect();
+        const roof=Math.max(m,panelBox.top-sh-12);
+        const r=target?.getBoundingClientRect();
+        let x=w-sw-18,y=Math.max(m,Math.min(roof,h*.57));
+        if(r&&r.bottom>64&&r.top<h-24){
+          if(w>640){
+            if(r.right+sw+20<w&&r.width<w*.75)x=r.right+10;
+            else if(r.left>sw+20)x=r.left-sw-10;
+            else x=w-sw-18;
+          }
+          y=r.top+(r.height-sh)/2;
+          if(x+sw>panelBox.left && y+sh>panelBox.top-12)y=roof;
+        }
+        sprite.style.setProperty('--mini-x',Math.round(clamp(x,m,w-sw-m))+'px');
+        sprite.style.setProperty('--mini-y',Math.round(clamp(y,m,h-sh-18))+'px');
+        sprite.classList.add('is-visible');
+      }
+      function index(){
+        const hash=anchor();
+        const explicit=stops.findIndex(s=>s.target?.id===hash||s.id===hash);
+        if(pinned&&explicit>=0){
+          const pinEl=stops[explicit].target?.id===hash?stops[explicit].target:stops[explicit].el;
+          const p=pinEl.getBoundingClientRect();
+          if(p.top>-48&&p.top<Math.min(360,innerHeight*.76))return explicit;
+        }
+        const offset=Math.min(innerHeight*.33,190);
+        let i=0;
+        for(let n=1;n<stops.length;n++)if(stops[n].el.getBoundingClientRect().top<=offset)i=n;
+        if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3)i=stops.length-1;
+        return i;
+      }
+      function update(){
+        const i=index(),here=stops[i],after=stops[(i+1)%stops.length];
+        if(i!==active){
+          active=i;
+          stepLabel.textContent='· '+(i+1)+'/'+stops.length;
+          title.textContent=here.label;
+          tip.textContent=here.description;
+          next.href='#'+after.id;
+          next.textContent=i===stops.length-1?'Revenir à l’accueil ↑':'Suivant : '+after.label+' →';
+          point.href='#'+(here.target?.id||here.id);
+        }
+        const candidate=panel.hidden?null:here.target;
+        if(highlight!==candidate){
+          highlight?.classList.remove('mini-guide-highlight');
+          candidate?.classList.add('mini-guide-highlight');
+          highlight=candidate;
+        }
+        if(!panel.hidden)position(candidate);
+      }
+      function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update();});}}
       function show(open,restore=false){
+        if(open){
+          const r=toggle.querySelector('.mini-guide-avatar').getBoundingClientRect(),w=sprite.offsetWidth,h=sprite.offsetHeight;
+          sprite.style.setProperty('--mini-x',Math.round(r.left+(r.width-w)/2)+'px');
+          sprite.style.setProperty('--mini-y',Math.round(r.bottom-h)+'px');
+          sprite.getBoundingClientRect();
+        }else sprite.classList.remove('is-visible');
         panel.hidden=!open;
         toggle.setAttribute('aria-expanded',String(open));
-        if(open){update();close.focus({preventScroll:true});}
+        update();
+        if(open)close.focus({preventScroll:true});
         else if(restore)toggle.focus({preventScroll:true});
       }
+      const unpin=()=>{pinned=null;};
       toggle.addEventListener('click',()=>show(panel.hidden));
       close.addEventListener('click',()=>show(false,true));
       wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)show(false,true);});
       window.addEventListener('scroll',queue,{passive:true});
+      window.addEventListener('wheel',unpin,{passive:true});
+      window.addEventListener('touchstart',e=>{if(!wrap.contains(e.target))unpin();},{passive:true});
       window.addEventListener('resize',queue,{passive:true});
-      window.addEventListener('hashchange',queue);
+      window.addEventListener('hashchange',()=>{pinned=anchor();queue();});
       window.addEventListener('load',queue,{once:true});
-      update();wrap.hidden=false;
+      pinned=anchor();
+      update();
+      wrap.hidden=false;
     })();
   </script>
 </body>
