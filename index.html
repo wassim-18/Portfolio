@@ -41,20 +41,20 @@
     @media(max-width:57rem){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:38rem){.project-grid{grid-template-columns:minmax(0,1fr)}.project-grid article{scroll-margin-top:1rem}}
 
-    /* Couleurs des titres de projet, sans changer les liens ni les cartes. */
+    /* Palette thématique des projets. */
     #projets .showcase-card :is(h3,h4),#soutien-ti .atelier-feature #atelier-ti-titre{color:var(--project-title-ink);background:var(--project-title-bg);border-inline-start:.24rem solid var(--project-title-line);padding:.28em .52em;border-radius:.35rem;max-width:100%;overflow-wrap:anywhere}
-    #projets #projet-azure-titre{--project-title-ink:#094b83;--project-title-bg:#e5f2ff;--project-title-line:#2b79bd}
-    #projets #titre-windows{--project-title-ink:#244b98;--project-title-bg:#edf1ff;--project-title-line:#5879cf}
-    #projets #titre-debian{--project-title-ink:#91204b;--project-title-bg:#fff0f5;--project-title-line:#ce5b87}
-    #projets #titre-equitable{--project-title-ink:#694318;--project-title-bg:#fbf2e4;--project-title-line:#b88442}
-    #projets #titre-vpn{--project-title-ink:#005d58;--project-title-bg:#e3f6f1;--project-title-line:#288c80}
-    #projets #titre-sql{--project-title-ink:#55358b;--project-title-bg:#f3edff;--project-title-line:#8963b9}
-    #projets #titre-zabbix{--project-title-ink:#9b2528;--project-title-bg:#ffeded;--project-title-line:#d95a52}
-    #projets #titre-mini-soc{--project-title-ink:#863707;--project-title-bg:#fff1e7;--project-title-line:#ce692d}
-    #projets #titre-durcissement{--project-title-ink:#334860;--project-title-bg:#edf3f8;--project-title-line:#6e859e}
-    #projets #titre-mediawiki{--project-title-ink:#375c13;--project-title-bg:#f0f6e4;--project-title-line:#7b9d3c}
-    #projets #titre-secureadmin{--project-title-ink:#2f3b78;--project-title-bg:#eef0ff;--project-title-line:#737fce}
-    #projets #titre-intranet{--project-title-ink:#65255f;--project-title-bg:#faedf9;--project-title-line:#ac64a2}
+    #projets #projet-azure{--project-title-ink:#094b83;--project-title-bg:#e5f2ff;--project-title-line:#2b79bd}
+    #projets #projet-windows{--project-title-ink:#244b98;--project-title-bg:#edf1ff;--project-title-line:#5879cf}
+    #projets #projet-debian{--project-title-ink:#91204b;--project-title-bg:#fff0f5;--project-title-line:#ce5b87}
+    #projets #projet-equitable{--project-title-ink:#694318;--project-title-bg:#fbf2e4;--project-title-line:#b88442}
+    #projets #projet-vpn{--project-title-ink:#005d58;--project-title-bg:#e3f6f1;--project-title-line:#288c80}
+    #projets #projet-sql{--project-title-ink:#55358b;--project-title-bg:#f3edff;--project-title-line:#8963b9}
+    #projets #projet-zabbix{--project-title-ink:#9b2528;--project-title-bg:#ffeded;--project-title-line:#d95a52}
+    #projets #projet-mini-soc{--project-title-ink:#863707;--project-title-bg:#fff1e7;--project-title-line:#ce692d}
+    #projets #projet-durcissement{--project-title-ink:#334860;--project-title-bg:#edf3f8;--project-title-line:#6e859e}
+    #projets #projet-mediawiki{--project-title-ink:#375c13;--project-title-bg:#f0f6e4;--project-title-line:#7b9d3c}
+    #projets #projet-secureadmin{--project-title-ink:#2f3b78;--project-title-bg:#eef0ff;--project-title-line:#737fce}
+    #projets #projet-intranet{--project-title-ink:#65255f;--project-title-bg:#faedf9;--project-title-line:#ac64a2}
     #soutien-ti #atelier-ti-titre{--project-title-ink:#785510;--project-title-bg:#fff7dd;--project-title-line:#b68b2c}
 
     .portfolio-sound{display:grid;gap:.35rem;width:min(100%,19.5rem);margin:.85rem 0 1.05rem}
@@ -111,14 +111,10 @@
     .hero-visual-video video{display:block;width:100%;height:auto;aspect-ratio:24/17;object-fit:contain;background:#091e2f}
     .hero-visual-video figcaption{position:static;flex-wrap:wrap}
     .hero-visual-video{scroll-margin-top:8rem}
-    .hero-evidence,.hero-evidence a{scroll-margin-block:9rem}
-    .hero-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1.15rem}
-    .hero-evidence a{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:.55rem .75rem;border:1px solid #527687;border-radius:.55rem;color:#f1f7fc;line-height:1.35;font-size:.92rem;text-decoration:none;background:#ffffff08}
-    .hero-evidence a:hover,.hero-evidence a:focus-visible{background:#183d4b;border-color:var(--mint)}
-    .hero-evidence strong{color:var(--mint);font-size:.81rem;margin-bottom:.15rem}
     #titres-de-competences{scroll-margin-top:10rem}
-    @media(max-width:22rem){.hero-evidence{grid-template-columns:1fr}}
   </style>
+  <link rel="stylesheet" href="refonte.css">
+  <script src="projets.js" defer></script>
 </head>
 <body>
 
@@ -127,25 +123,32 @@
     <div class="container header-inner">
       <div class="brand">
         <a class="brand-mark" href="#" aria-label="Retour en haut"><img src="atelier-ti/logo-wb.svg" alt="" width="45" height="45"></a>
-        <a class="brand-portrait" href="https://www.linkedin.com/in/wassim-benyounes-71482834b/" aria-label="Voir le profil LinkedIn de Wassim Ben Younes">
-          <img src="wassim-profil-linkedin.jpg" alt="" width="52" height="52" decoding="async">
-        </a>
         <div>
           <h1>Wassim Ben Younes</h1>
           <p>Portfolio technique</p>
         </div>
       </div>
 
-      <nav class="nav" aria-label="Navigation principale">
+      <button id="menu" hidden aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="navigation" class="nav" aria-label="Navigation principale">
         <a href="#projets">Projets</a>
         <a href="#soutien-ti">Soutien TI</a>
         <a href="#competences">Compétences</a>
-        <a href="fiches-gpo.html">Fiches GPO</a>
         <a href="#experience">Expérience</a>
-        <a href="#formation">Formation</a>
-        <a href="#veille-ti">Veille TI</a>
-        <a href="#commentaires">Commentaires</a>
-        <a href="#contact" class="nav-cta">Contact</a>
+        <details>
+          <summary>Explorer</summary>
+          <div>
+            <a href="#profil">Présentation et musique</a>
+            <a href="atelier-ti/">Ouvrir l’Atelier TI</a>
+            <a href="#formation">Formation</a>
+            <a href="#titres-de-competences">Titre Microsoft</a>
+            <a href="fiches-gpo.html">Fiches GPO</a>
+            <a href="lab-windows-server.html">Labs Windows</a>
+            <a href="#veille-ti">Veille TI</a>
+            <a href="#commentaires">Commentaires</a>
+          </div>
+        </details>
+        <a href="#contact" class="nav-cta">Contact <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13L13 3M3 3h10v10"/></svg></a>
       </nav>
     </div>
   </header>
@@ -155,29 +158,276 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-left">
-          <p class="eyebrow">Portfolio TI · Laval, Québec</p>
-          <h2>Soutien informatique,<br class="hero-break"> systèmes <span>et réseaux.</span></h2>
+          <div class="identity">
+        <a class="brand-portrait" href="https://www.linkedin.com/in/wassim-benyounes-71482834b/" aria-label="Voir le profil LinkedIn de Wassim Ben Younes">
+          <img src="wassim-profil-linkedin.jpg" alt="" width="52" height="52" decoding="async">
+        </a>
+            <div><strong>En recherche d’emploi</strong>
+              <span>Laval, Québec · Grand Montréal</span></div>
+          </div>
+          <h2>Soutien TI,<br>systèmes <span>et réseaux.</span></h2>
+          <p class="lead">Je cherche un poste en soutien informatique ou en administration de systèmes et réseaux. Découvrez mes diagnostics, mes laboratoires et leurs résultats.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#projets">
+              Mes projets <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn-outline" href="cv_wassim.pdf">
+              Mon CV <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13L13 3M3 3h10v10"/></svg>
+            </a>
+            <a href="#profil" class="play"><span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1l8 5-8 5Z"/></svg></span> Présentation · 17 s</a>
+          </div>
+        </div>
+        <img class="network" src="reseau.svg" alt="Illustration d’un poste relié à un serveur, au nuage et à un service de sécurité" width="600" height="474">
+      </div>
+      <div class="proofs">
+          <nav class="container hero-evidence" aria-label="Titre obtenu et ressources techniques">
+            <a href="#titres-de-competences"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 2 4 .5.5 4 2 3-2 3-.5 3.5-4 .5-3 2-3-2-4-.5-.5-3.5-2-3 2-3 .5-4 4-.5Z M8 11l3 3 5-6"/></svg><strong>Microsoft Applied Skills</strong>AD DS · titre obtenu</a>
+            <a href="atelier-ti/depannage.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-4a8 8 0 0 1 16 0v4M4 11H2v6h5v-6ZM20 11h2v6h-5v-6ZM20 17q0 4-8 4"/></svg><strong>Soutien TI</strong>Fiches de dépannage</a>
+            <a href="lab-windows-server.html#lab-11"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6ZM8 12h8m-4-4v8"/></svg><strong>WinLab 11 · Simulation</strong>Blocage RDP · diagnostic partiel</a>
+            <a href="lab-windows-server.html#lab-12"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8l2 2h10v12H2ZM2 11h20"/></svg><strong>WinLab 12 · Simulation</strong>Serveur de fichiers · 6/6 objectifs</a>
+          </nav>
+
+      </div>
+    </section>
+
+    <section id="projets" class="section alt showcase" aria-labelledby="showcase-title">
+      <div class="container">
+        <div class="showcase-intro">
+          <p class="showcase-kicker">Projets académiques et laboratoires</p>
+          <h2 id="showcase-title">Du diagnostic au déploiement</h2>
+          <p>Explorez les démonstrations, les captures et les procédures par domaine.</p>
+        </div>
+        <nav class="project-jumps" aria-label="Explorer les projets par domaine"><a href="#projets-systemes">Systèmes et réseaux</a><a href="#projets-securite">Supervision et sécurité</a><a href="#projets-automatisation">Automatisation et applications</a><a href="#soutien-ti">Atelier TI interactif</a></nav>
+        <div class="filters" hidden>
+          <div role="group" aria-label="Filtrer les projets">
+            <button data-filter="all" aria-pressed="true">Tous</button>
+            <button data-filter="azure" aria-pressed="false">Cloud</button>
+            <button data-filter="systemes" aria-pressed="false">Systèmes et réseaux</button>
+            <button data-filter="securite" aria-pressed="false">Supervision et sécurité</button>
+            <button data-filter="automatisation" aria-pressed="false">Automatisation et applis</button>
+          </div>
+          <span role="status"></span>
+        </div>
+        <article id="projet-azure" data-group="azure" class="showcase-card cloud-feature" aria-labelledby="projet-azure-titre">
+          <div>
+            <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19C0 19 1 9 6 9C8 1 19 3 19 11C24 12 23 19 18 19Z M12 9v7m-3-3 3 3 3-3"/></svg>Infonuagique · Projet en vedette</p>
+            <h3 id="projet-azure-titre">Azure : du capteur au tableau de bord</h3>
+            <p>J’ai simulé des relevés de température et d’humidité en Python, acheminé les messages vers Cosmos DB et créé une application Flask qui affiche les mesures dans le navigateur.</p>
+            <p class="cloud-flow">Simulateur Python → Azure IoT Hub → Cosmos DB → Flask</p>
+            <ul class="showcase-tech" aria-label="Technologies du laboratoire Azure"><li>Azure IoT Hub</li><li>Cosmos DB</li><li>Python</li><li>Flask</li></ul>
+            <div class="cloud-actions">
+              <a class="btn" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/lab02%20azure-iot-apaaS-lab/README.md">Voir le labo Azure IoT</a>
+              <a class="showcase-link" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/README.md">Voir le projet complet</a>
+            </div>
+          </div>
+          <figure class="showcase-capture">
+            <a href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/lab02%20azure-iot-apaaS-lab/docs/screenshots/web.png" aria-label="Agrandir la capture du tableau Flask"><img src="https://raw.githubusercontent.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/main/lab02%20azure-iot-apaaS-lab/docs/screenshots/web.png" width="862" height="848" loading="lazy" alt="Tableau Flask : mesures simulées de température et d’humidité, identifiant du capteur et horodatage"></a>
+            <figcaption>Capture réelle du labo : l’application Flask affiche les mesures simulées.</figcaption>
+          </figure>
+        </article>
+        <section id="projets-systemes" data-group="systemes" aria-labelledby="titre-projets-systemes">
+          <h3 class="project-category" id="titre-projets-systemes">Systèmes et réseaux</h3>
+          <div class="project-grid">
+            <article id="projet-windows" class="showcase-card" aria-labelledby="titre-windows">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3Z M7 20h10m-5-4v4M8 10h8m-4-4v8"/></svg>Laboratoire Windows</p>
+              <h4 id="titre-windows">Un domaine Windows, des accès maîtrisés</h4>
+              <p class="showcase-brief">Organiser les postes et les comptes autour d’Active Directory, avec DNS, DHCP et stratégies de groupe.</p>
+
+              <p class="showcase-detail">Le dépôt contient des procédures et des scripts PowerShell. Plusieurs scripts de délégation et de GPO restent à vérifier avant exécution.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>AD DS</li><li>GPO</li><li>PowerShell</li></ul>
+              <a class="showcase-link" href="https://github.com/wassim-18/windows-infra-ad-dns-dhcp-gpo">Voir le labo Windows<span class="showcase-sr"> : Un domaine Windows, des accès maîtrisés</span></a>
+              <a class="showcase-link" href="fiches-gpo.html">Consulter les fiches GPO</a>
+              <a class="showcase-link" href="lab-windows-server.html">Suivre le lab Windows Server (WinLab)</a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Contrôleur de domaine</span><div class="flow-branches"><span>Poste Windows</span><span>Stratégies et accès</span></div></div><figcaption>Schéma de principe</figcaption></figure>
+              </details>
+            </article>
+            <article id="projet-debian" class="showcase-card" aria-labelledby="titre-debian">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v7H3ZM3 14h18v7H3ZM7 6v1m0 10v1m5-11h5m-5 10h5"/></svg>Services réseau</p>
+              <h4 id="titre-debian">Debian : du bail DHCP à la supervision</h4>
+              <p class="showcase-brief">Faire coopérer BIND9 et Kea dans un réseau de laboratoire et suivre le DHCP avec Stork.</p>
+
+              <p class="showcase-detail">Configurations et guide de supervision disponibles. Le script historique n’est pas présenté comme un installateur prêt à l’emploi.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>Debian 12</li><li>BIND9</li><li>Kea</li><li>Stork</li></ul>
+              <a class="showcase-link" href="https://github.com/wassim-18/debian12-hardened-services-stork">Voir le labo Debian<span class="showcase-sr"> : Debian : du bail DHCP à la supervision</span></a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Serveur Debian</span><div class="flow-branches"><span>DNS et DHCP</span><span>Stork</span></div></div><figcaption>Schéma de principe</figcaption></figure>
+              </details>
+            </article>
+            <article id="projet-equitable" class="showcase-card project-draft" aria-labelledby="titre-equitable">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V4h12v17M15 10h6v11M7 8h4m-4 4h4m-4 4h4"/></svg>Dossier en cours</p>
+              <h4 id="titre-equitable">Équitable : une infrastructure d’entreprise</h4>
+              <p class="showcase-brief">Scénario intégrant identité, réseau, accès distant et services internes pour une entreprise fictive.</p>
+
+              <p class="showcase-detail">La fiche décrit le périmètre. Les configurations et résultats d’essai restent à ajouter.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>Active Directory</li><li>VPN</li><li>Messagerie</li></ul>
+              <a class="showcase-link" href="https://github.com/wassim-18/Entreprise-quitable-Infrastructure-s-curit-">Lire le scénario Équitable<span class="showcase-sr"> : Équitable : une infrastructure d’entreprise</span></a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Réseau interne</span><div class="flow-branches"><span>Identité et DNS</span><span>Accès et services</span></div></div><figcaption>Schéma de principe</figcaption></figure>
+              </details>
+            </article>
+            <article id="projet-vpn" class="showcase-card" aria-labelledby="titre-vpn">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Travaux pratiques</p>
+              <h4 id="titre-vpn">VPN et segmentation réseau</h4>
+              <p class="showcase-brief">Séparer les postes et les serveurs, puis organiser l’accès distant et contrôler les flux entre segments.</p>
+
+              <p class="showcase-detail">La fiche explique comment vérifier à la fois un accès attendu et un accès qui doit rester bloqué.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>OpenVPN</li><li>VLAN</li><li>Routage</li><li>ACL</li></ul>
+              <a class="showcase-link" href="https://github.com/wassim-18/Portfolio/blob/main/projet-vpn.md">Voir la fiche réseau<span class="showcase-sr"> : VPN et segmentation réseau</span></a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Réseau segmenté</span><div class="flow-branches"><span>Accès distant</span><span>Services internes</span></div></div><figcaption>Schéma de principe</figcaption></figure>
+              </details>
+            </article>
+            <article id="projet-sql" class="showcase-card" aria-labelledby="titre-sql">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6C4 1 20 1 20 6S4 11 4 6V18C4 23 20 23 20 18V6M4 12C4 17 20 17 20 12"/></svg>Travaux pratiques</p>
+              <h4 id="titre-sql">SQL Server et réseaux Cisco</h4>
+              <p class="showcase-brief">Deux familles de laboratoires : protéger une base de données et organiser la circulation sur un réseau Cisco.</p>
+
+              <p class="showcase-detail">Distinguer réplication et sauvegarde côté SQL, puis vérifier la connectivité autorisée côté réseau.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>SQL Server 2022</li><li>Cisco</li><li>VLAN</li></ul>
+              <a class="showcase-link" href="https://github.com/wassim-18/Portfolio/blob/main/projet-sql-cisco.md">Voir la fiche SQL et Cisco<span class="showcase-sr"> : SQL Server et réseaux Cisco</span></a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Deux environnements</span><div class="flow-branches"><span>SQL Server</span><span>Réseau Cisco</span></div></div><figcaption>Schéma de principe</figcaption></figure>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section id="projets-securite" data-group="securite" aria-labelledby="titre-projets-securite">
+          <h3 class="project-category" id="titre-projets-securite">Supervision et sécurité</h3>
+          <div class="project-grid">
+            <article id="projet-zabbix" class="showcase-card" aria-labelledby="titre-zabbix">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Supervision</p>
+              <h4 id="titre-zabbix">Zabbix : surveiller les hôtes du labo</h4>
+              <p class="showcase-brief">Suivre des serveurs et un pare-feu depuis un tableau de supervision, au lieu d’attendre un signalement.</p>
+
+              <p class="showcase-detail">La capture montre les hôtes du laboratoire dans Zabbix. Le dépôt présente également les déclencheurs et les alertes.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>Zabbix</li><li>Debian</li><li>nftables</li></ul>
+              <a class="showcase-link" href="https://github.com/wassim-18/mini-soc-zabbix">Voir le labo Zabbix<span class="showcase-sr"> : Zabbix : surveiller les hôtes du labo</span></a>
+              <details class="project-proof">
+                <summary>Capture du laboratoire</summary>
+                <figure class="showcase-capture"><a href="https://github.com/wassim-18/mini-soc-zabbix/blob/main/screens/dashboard.png" aria-label="Agrandir : Hôtes visibles dans Zabbix"><img src="https://raw.githubusercontent.com/wassim-18/mini-soc-zabbix/main/screens/dashboard.png" loading="lazy" alt="Hôtes visibles dans Zabbix"></a><figcaption>Capture du laboratoire</figcaption></figure>
+              </details>
+            </article>
+            <article id="projet-mini-soc" class="showcase-card project-draft" aria-labelledby="titre-mini-soc">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6m-14-11h6m-3-3v6"/></svg>Dossier en cours</p>
+              <h4 id="titre-mini-soc">Mini-SOC : du signal à l’analyse</h4>
+              <p class="showcase-brief">Relier une capture réseau et des journaux pour expliquer un événement et consigner une chronologie.</p>
+
+              <p class="showcase-detail">La démarche est publiée. Un cas anonymisé étayé par des captures reste à documenter.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>Wireshark</li><li>Journaux</li><li>Analyse</li></ul>
+              <a class="showcase-link" href="https://github.com/wassim-18/Mini-SOC-acad-mique-">Voir la démarche du mini-SOC<span class="showcase-sr"> : Mini-SOC : du signal à l’analyse</span></a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Signal à qualifier</span><div class="flow-branches"><span>Trafic réseau</span><span>Journaux</span></div></div><figcaption>Schéma de principe</figcaption></figure>
+              </details>
+            </article>
+            <article id="projet-durcissement" class="showcase-card" aria-labelledby="titre-durcissement">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6ZM8 12l3 3 5-6"/></svg>Sécurité des services</p>
+              <h4 id="titre-durcissement">Durcir un serveur web et de messagerie</h4>
+              <p class="showcase-brief">Examiner la configuration NGINX et Postfix sous Debian : TLS, journalisation et contrôle des accès.</p>
+
+              <p class="showcase-detail">Le dossier sépare les réglages visibles des validations à faire, notamment SASL et l’activation de la limitation de débit.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>NGINX</li><li>Postfix</li><li>TLS</li><li>Fail2Ban</li></ul>
+              <a class="showcase-link" href="https://github.com/wassim-18/securisation-nginx-postfix-debian12">Lire le labo de durcissement<span class="showcase-sr"> : Durcir un serveur web et de messagerie</span></a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Debian 12</span><div class="flow-branches"><span>HTTPS · NGINX</span><span>SMTP · Postfix</span></div></div><figcaption>Schéma de principe</figcaption></figure>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section id="projets-automatisation" data-group="automatisation" aria-labelledby="titre-projets-automatisation">
+          <h3 class="project-category" id="titre-projets-automatisation">Automatisation et applications</h3>
+          <div class="project-grid">
+            <article id="projet-mediawiki" class="showcase-card" aria-labelledby="titre-mediawiki">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3ZM7 9l3 3-3 3m6 0h4"/></svg>Automatisation · Démo interactive</p>
+              <h4 id="titre-mediawiki">Contrôleur Ansible : déployer MediaWiki</h4>
+              <p class="showcase-brief">Préparer Apache/PHP et MariaDB sur des serveurs distincts depuis un contrôleur Ansible.</p>
+
+              <p class="showcase-detail">Dans la démo, teste les hôtes, prévisualise les changements et relance le playbook pour comprendre <code>changed=0</code>. Le kit Windows exécute vraiment Ansible sous WSL sur deux cibles locales; le projet d’origine décrit le déploiement sur deux serveurs Debian.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>Ansible</li><li>MediaWiki</li><li>Apache</li><li>MariaDB</li></ul>
+              <a class="showcase-link" href="demo-controleur-ansible.html">Essayer la démo<span class="showcase-sr"> : Contrôleur Ansible</span></a>
+              <a class="showcase-link" href="https://github.com/wassim-18/ansible-mediawiki-automation/raw/refs/heads/main/Controleur-Ansible-WSL.zip">Télécharger le labo Windows (WSL)<span class="showcase-sr"> : Contrôleur Ansible</span></a>
+              <a class="showcase-link" href="https://github.com/wassim-18/ansible-mediawiki-automation">Voir le déploiement Ansible<span class="showcase-sr"> : Déployer MediaWiki avec Ansible</span></a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Contrôleur Ansible</span><div class="flow-branches"><span>Serveur web</span><span>Serveur MariaDB</span></div></div><figcaption>Schéma de principe</figcaption></figure>
+              </details>
+            </article>
+            <article id="projet-secureadmin" class="showcase-card" aria-labelledby="titre-secureadmin">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2a7 6 0 0 1 10-5m1 4 3 3 5-7"/></svg>Administration TI · Démo interactive</p>
+              <h4 id="titre-secureadmin">SecureAdmin : rôles, règles et journal d’audit</h4>
+              <p class="showcase-brief">Connecte-toi en administrateur ou en lecteur et observe ce que chaque profil peut faire. Ajoute une règle fictive et retrouve l’action dans le journal.</p>
+
+              <p class="showcase-detail">La démo Windows conserve les exercices localement dans SQLite. Le projet de bureau d’origine utilise PyQt5 et PostgreSQL. Aucun pare-feu réel n’est modifié.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>Python</li><li>SQLite</li><li>PyQt5</li><li>PostgreSQL</li></ul>
+              <a class="showcase-link" href="demo-secureadmin.html">Essayer la démo<span class="showcase-sr"> : SecureAdmin</span></a>
+              <a class="showcase-link" href="https://github.com/wassim-18/secureadmin/raw/refs/heads/main/SecureAdmin-Windows.zip">Télécharger pour Windows<span class="showcase-sr"> : SecureAdmin</span></a>
+              <a class="showcase-link" href="https://github.com/wassim-18/secureadmin">Voir le code et le guide<span class="showcase-sr"> : SecureAdmin</span></a>
+              <details class="project-proof">
+                <summary>Capture du laboratoire</summary>
+                <figure class="showcase-capture"><a href="https://github.com/wassim-18/secureadmin/blob/main/assets/screenshots/login-instructions.png" aria-label="Agrandir : écran de connexion SecureAdmin"><img src="https://raw.githubusercontent.com/wassim-18/secureadmin/main/assets/screenshots/login-instructions.png" alt="Écran de connexion de la version d’origine de SecureAdmin" loading="lazy"></a><figcaption>Version de bureau d’origine</figcaption></figure>
+              </details>
+            </article>
+            <article id="projet-intranet" class="showcase-card" aria-labelledby="titre-intranet">
+              <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg>Application locale · Version Windows disponible</p>
+              <h4 id="titre-intranet">Elbaraa : annuaire et messagerie scolaire</h4>
+              <p class="showcase-brief">Annuaire des élèves, des parents et des enseignantes : importe les fiches par CSV, prépare un courriel individuel et vérifie le destinataire avant l’envoi.</p>
+
+              <p class="showcase-detail">La version Windows est autonome, avec guide et données fictives. L’ancien prototype Flask reste documenté séparément dans le dépôt.</p>
+              <ul class="showcase-tech" aria-label="Technologies"><li>Python</li><li>SQLite</li><li>CSV</li><li>SMTP</li></ul>
+              <a class="showcase-link" href="demo-message-parent.html">Essayer la démo<span class="showcase-sr"> : Elbaraa</span></a>
+              <a class="showcase-link" href="https://github.com/wassim-18/intranet-scolaire-email-automation/raw/refs/heads/main/Elbaraa-Intranet-Windows.zip">Télécharger pour Windows<span class="showcase-sr"> : Elbaraa</span></a>
+              <a class="showcase-link" href="https://github.com/wassim-18/intranet-scolaire-email-automation">Voir le code et la capture<span class="showcase-sr"> : Elbaraa</span></a>
+              <details class="project-proof">
+                <summary>Schéma de principe</summary>
+                <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Fiche parent</span><div class="flow-branches"><span>Aperçu du message</span><span>Confirmation</span></div></div><figcaption>Simulation sans envoi ou envoi réel après configuration SMTP.</figcaption></figure>
+              </details>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="soutien-ti" class="section showcase" aria-labelledby="soutien-ti-titre">
+      <div class="container">
+        <div class="showcase-intro">
+          <p class="showcase-kicker">Apprendre par la pratique · Débutant</p>
+          <h2 id="soutien-ti-titre">Soutien TI</h2>
+          <p>Le simulateur, les exercices corrigés et les fiches de dépannage sont réunis dans l’Atelier TI.</p>
+        </div>
+        <article class="showcase-card atelier-feature" aria-labelledby="atelier-ti-titre">
+          <figure class="atelier-visual"><img src="atelier-ti/hero.webp" width="1200" height="800" loading="lazy" alt=""></figure>
+          <div class="atelier-copy">
+          <p class="showcase-kicker">Projet personnel · Simulateur en français</p>
+          <h3 id="atelier-ti-titre">Atelier TI</h3>
+          <p>Prends un ticket comme au centre de services : pose ton diagnostic, corrige la panne sur un poste simulé et valide la résolution. Commencez par le Wi-Fi, l’impression ou un dossier partagé, puis ouvrez la base de dépannage ou les dialogues en anglais.</p>
+          <div class="atelier-actions"><a id="accueil-atelier" class="btn" href="atelier-ti/">Ouvrir l’Atelier TI</a>
+          <a class="showcase-link" href="atelier-ti/exercices.html">Exercices et corrigés</a><a class="showcase-link" href="atelier-ti/depannage.html">Base de dépannage</a><a class="showcase-link" href="atelier-ti/lexique-it.html#dialogues">Dialogues en anglais</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="profil" class="section">
+      <div class="container profile-grid">
+        <div>
+          <p class="eyebrow">Mon parcours · Laval</p>
+          <h2>En quelques mots</h2>
           <p class="lead">
             Titulaire d’une AEC en infrastructure informatique et cybersécurité, je cherche un poste en soutien informatique ou en administration systèmes et réseaux. Mes projets de laboratoire couvrent Windows Server, Active Directory, les services réseau sous Debian et la supervision avec Zabbix.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn" href="#projets">
-              Voir mes projets
-            </a>
-            <a class="btn-outline" href="cv_wassim.pdf">
-              Consulter mon CV
-            </a>
-            <a id="accueil-atelier" class="btn-outline" href="atelier-ti/">Ouvrir l’Atelier TI</a>
-          </div>
-
-          <nav class="hero-evidence" aria-label="Titre obtenu et ressources techniques">
-            <a href="#titres-de-competences"><strong>Microsoft Applied Skills</strong>Active Directory DS · titre obtenu</a>
-            <a href="atelier-ti/depannage.html"><strong>Soutien TI</strong>Fiches de dépannage</a>
-            <a href="lab-windows-server.html#lab-11"><strong>WinLab 11 · Simulation</strong>Blocage RDP · diagnostic partiel</a>
-            <a href="lab-windows-server.html#lab-12"><strong>WinLab 12 · Simulation</strong>Serveur de fichiers · 6/6 objectifs</a>
-          </nav>
-
+          <ul class="quick-facts">
+            <li><strong>Postes recherchés :</strong> soutien informatique et technicien réseau</li>
+            <li><strong>Localisation :</strong> Laval et Grand Montréal</li>
+            <li><strong>Domaines :</strong> SysAdmin • Réseaux • Sécurité • Supervision • Automatisation</li>
+          </ul>
           <div class="portfolio-sound">
             <p id="portfolio-sound-label"><strong>Halo nocturne</strong> · Ambiance instrumentale</p>
             <audio controls preload="none" aria-labelledby="portfolio-sound-label">
@@ -186,13 +436,7 @@
             </audio>
           </div>
 
-          <ul class="quick-facts">
-            <li><strong>Postes recherchés :</strong> soutien informatique et technicien réseau</li>
-            <li><strong>Localisation :</strong> Laval et Grand Montréal</li>
-            <li><strong>Domaines :</strong> SysAdmin • Réseaux • Sécurité • Supervision • Automatisation</li>
-          </ul>
         </div>
-
         <figure class="hero-visual hero-visual-video" id="presentation-video">
           <video id="portfolio-intro-video" controls muted loop playsinline preload="metadata" poster="portfolio-infrastructure.webp" width="960" height="680" aria-label="Présentation animée de Wassim Ben Younes" aria-describedby="portfolio-intro-transcript">
             <source src="mini-wassim-presentation.mp4" type="video/mp4">
@@ -201,7 +445,7 @@
           <figcaption><span class="visual-tag">Présentation animée</span><span>17 s · en boucle · sans son</span></figcaption>
           <p class="showcase-sr" id="portfolio-intro-transcript">Bonjour, je m’appelle Wassim. Bienvenue dans mon portfolio. J’aime comprendre pourquoi un système ne fonctionne pas et trouver comment le remettre en service. Ici, je vous montre mes projets en systèmes et réseaux, étape par étape.</p>
         </figure>
-        </div>
+      </div>
         <aside class="container hero-right" aria-label="Compétences clés et liens professionnels">
           <h3>Compétences clés</h3>
           <div class="chips">
@@ -238,176 +482,6 @@
             </li>
           </ul>
         </aside>
-    </section>
-
-    <section id="projets" class="section alt showcase" aria-labelledby="showcase-title">
-      <div class="container">
-        <div class="showcase-intro">
-          <p class="showcase-kicker">Portfolio technique · Laboratoires et réalisations</p>
-          <h2 id="showcase-title">Projets en vedette</h2>
-          <p>Découvrez les démonstrations, les schémas de laboratoire et les fiches techniques classées par domaine.</p>
-        </div>
-        <article id="projet-azure" class="showcase-card cloud-feature" aria-labelledby="projet-azure-titre">
-          <div>
-            <p class="showcase-kicker">Infonuagique · Projet en vedette</p>
-            <h3 id="projet-azure-titre">Azure : du capteur au tableau de bord</h3>
-            <p>J’ai simulé des relevés de température et d’humidité en Python, acheminé les messages vers Cosmos DB et créé une application Flask qui affiche les mesures dans le navigateur.</p>
-            <p class="cloud-flow">Simulateur Python → Azure IoT Hub → Cosmos DB → Flask</p>
-            <ul class="showcase-tech" aria-label="Technologies du laboratoire Azure"><li>Azure IoT Hub</li><li>Cosmos DB</li><li>Python</li><li>Flask</li></ul>
-            <div class="cloud-actions">
-              <a class="btn" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/lab02%20azure-iot-apaaS-lab/README.md">Voir le labo Azure IoT</a>
-              <a class="showcase-link" href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/README.md">Voir le projet complet</a>
-            </div>
-          </div>
-          <figure class="showcase-capture">
-            <a href="https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/blob/main/lab02%20azure-iot-apaaS-lab/docs/screenshots/web.png" aria-label="Agrandir la capture du tableau Flask"><img src="https://raw.githubusercontent.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-/main/lab02%20azure-iot-apaaS-lab/docs/screenshots/web.png" width="862" height="848" loading="lazy" alt="Tableau Flask : mesures simulées de température et d’humidité, identifiant du capteur et horodatage"></a>
-            <figcaption>Capture réelle du labo : l’application Flask affiche les mesures simulées.</figcaption>
-          </figure>
-        </article>
-        <nav class="project-jumps" aria-label="Explorer les projets par domaine"><a href="#projets-systemes">Systèmes et réseaux</a><a href="#projets-securite">Supervision et sécurité</a><a href="#projets-automatisation">Automatisation et applications</a><a href="#soutien-ti">Atelier TI interactif</a></nav>
-        <section id="projets-systemes" aria-labelledby="titre-projets-systemes">
-          <h3 class="project-category" id="titre-projets-systemes">Systèmes et réseaux</h3>
-          <div class="project-grid">
-            <article id="projet-windows" class="showcase-card" aria-labelledby="titre-windows">
-              <p class="showcase-kicker">Laboratoire Windows</p>
-              <h4 id="titre-windows">Un domaine Windows, des accès maîtrisés</h4>
-              <p class="showcase-brief">Organiser les postes et les comptes autour d’Active Directory, avec DNS, DHCP et stratégies de groupe.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Contrôleur de domaine</span><div class="flow-branches"><span>Poste Windows</span><span>Stratégies et accès</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">Le dépôt contient des procédures et des scripts PowerShell. Plusieurs scripts de délégation et de GPO restent à vérifier avant exécution.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>AD DS</li><li>GPO</li><li>PowerShell</li></ul>
-              <a class="showcase-link" href="https://github.com/wassim-18/windows-infra-ad-dns-dhcp-gpo">Voir le labo Windows<span class="showcase-sr"> : Un domaine Windows, des accès maîtrisés</span></a>
-              <a class="showcase-link" href="fiches-gpo.html">Consulter les fiches GPO</a>
-              <a class="showcase-link" href="lab-windows-server.html">Suivre le lab Windows Server (WinLab)</a>
-            </article>
-            <article id="projet-debian" class="showcase-card" aria-labelledby="titre-debian">
-              <p class="showcase-kicker">Services réseau</p>
-              <h4 id="titre-debian">Debian : du bail DHCP à la supervision</h4>
-              <p class="showcase-brief">Faire coopérer BIND9 et Kea dans un réseau de laboratoire et suivre le DHCP avec Stork.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Serveur Debian</span><div class="flow-branches"><span>DNS et DHCP</span><span>Stork</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">Configurations et guide de supervision disponibles. Le script historique n’est pas présenté comme un installateur prêt à l’emploi.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>Debian 12</li><li>BIND9</li><li>Kea</li><li>Stork</li></ul>
-              <a class="showcase-link" href="https://github.com/wassim-18/debian12-hardened-services-stork">Voir le labo Debian<span class="showcase-sr"> : Debian : du bail DHCP à la supervision</span></a>
-            </article>
-            <article id="projet-equitable" class="showcase-card project-draft" aria-labelledby="titre-equitable">
-              <p class="showcase-kicker">Dossier en cours</p>
-              <h4 id="titre-equitable">Équitable : une infrastructure d’entreprise</h4>
-              <p class="showcase-brief">Scénario intégrant identité, réseau, accès distant et services internes pour une entreprise fictive.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Réseau interne</span><div class="flow-branches"><span>Identité et DNS</span><span>Accès et services</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">La fiche décrit le périmètre. Les configurations et résultats d’essai restent à ajouter.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>Active Directory</li><li>VPN</li><li>Messagerie</li></ul>
-              <a class="showcase-link" href="https://github.com/wassim-18/Entreprise-quitable-Infrastructure-s-curit-">Lire le scénario Équitable<span class="showcase-sr"> : Équitable : une infrastructure d’entreprise</span></a>
-            </article>
-            <article id="projet-vpn" class="showcase-card" aria-labelledby="titre-vpn">
-              <p class="showcase-kicker">Travaux pratiques</p>
-              <h4 id="titre-vpn">VPN et segmentation réseau</h4>
-              <p class="showcase-brief">Séparer les postes et les serveurs, puis organiser l’accès distant et contrôler les flux entre segments.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Réseau segmenté</span><div class="flow-branches"><span>Accès distant</span><span>Services internes</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">La fiche explique comment vérifier à la fois un accès attendu et un accès qui doit rester bloqué.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>OpenVPN</li><li>VLAN</li><li>Routage</li><li>ACL</li></ul>
-              <a class="showcase-link" href="https://github.com/wassim-18/Portfolio/blob/main/projet-vpn.md">Voir la fiche réseau<span class="showcase-sr"> : VPN et segmentation réseau</span></a>
-            </article>
-            <article id="projet-sql" class="showcase-card" aria-labelledby="titre-sql">
-              <p class="showcase-kicker">Travaux pratiques</p>
-              <h4 id="titre-sql">SQL Server et réseaux Cisco</h4>
-              <p class="showcase-brief">Deux familles de laboratoires : protéger une base de données et organiser la circulation sur un réseau Cisco.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Deux environnements</span><div class="flow-branches"><span>SQL Server</span><span>Réseau Cisco</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">Distinguer réplication et sauvegarde côté SQL, puis vérifier la connectivité autorisée côté réseau.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>SQL Server 2022</li><li>Cisco</li><li>VLAN</li></ul>
-              <a class="showcase-link" href="https://github.com/wassim-18/Portfolio/blob/main/projet-sql-cisco.md">Voir la fiche SQL et Cisco<span class="showcase-sr"> : SQL Server et réseaux Cisco</span></a>
-            </article>
-          </div>
-        </section>
-        <section id="projets-securite" aria-labelledby="titre-projets-securite">
-          <h3 class="project-category" id="titre-projets-securite">Supervision et sécurité</h3>
-          <div class="project-grid">
-            <article id="projet-zabbix" class="showcase-card" aria-labelledby="titre-zabbix">
-              <p class="showcase-kicker">Supervision</p>
-              <h4 id="titre-zabbix">Zabbix : surveiller les hôtes du labo</h4>
-              <p class="showcase-brief">Suivre des serveurs et un pare-feu depuis un tableau de supervision, au lieu d’attendre un signalement.</p>
-              <figure class="showcase-capture"><a href="https://github.com/wassim-18/mini-soc-zabbix/blob/main/screens/dashboard.png" aria-label="Agrandir : Hôtes visibles dans Zabbix"><img src="https://raw.githubusercontent.com/wassim-18/mini-soc-zabbix/main/screens/dashboard.png" loading="lazy" alt="Hôtes visibles dans Zabbix"></a><figcaption>Capture du laboratoire</figcaption></figure>
-              <p class="showcase-detail">La capture montre les hôtes du laboratoire dans Zabbix. Le dépôt présente également les déclencheurs et les alertes.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>Zabbix</li><li>Debian</li><li>nftables</li></ul>
-              <a class="showcase-link" href="https://github.com/wassim-18/mini-soc-zabbix">Voir le labo Zabbix<span class="showcase-sr"> : Zabbix : surveiller les hôtes du labo</span></a>
-            </article>
-            <article id="projet-mini-soc" class="showcase-card project-draft" aria-labelledby="titre-mini-soc">
-              <p class="showcase-kicker">Dossier en cours</p>
-              <h4 id="titre-mini-soc">Mini-SOC : du signal à l’analyse</h4>
-              <p class="showcase-brief">Relier une capture réseau et des journaux pour expliquer un événement et consigner une chronologie.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Signal à qualifier</span><div class="flow-branches"><span>Trafic réseau</span><span>Journaux</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">La démarche est publiée. Un cas anonymisé étayé par des captures reste à documenter.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>Wireshark</li><li>Journaux</li><li>Analyse</li></ul>
-              <a class="showcase-link" href="https://github.com/wassim-18/Mini-SOC-acad-mique-">Voir la démarche du mini-SOC<span class="showcase-sr"> : Mini-SOC : du signal à l’analyse</span></a>
-            </article>
-            <article id="projet-durcissement" class="showcase-card" aria-labelledby="titre-durcissement">
-              <p class="showcase-kicker">Sécurité des services</p>
-              <h4 id="titre-durcissement">Durcir un serveur web et de messagerie</h4>
-              <p class="showcase-brief">Examiner la configuration NGINX et Postfix sous Debian : TLS, journalisation et contrôle des accès.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Debian 12</span><div class="flow-branches"><span>HTTPS · NGINX</span><span>SMTP · Postfix</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">Le dossier sépare les réglages visibles des validations à faire, notamment SASL et l’activation de la limitation de débit.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>NGINX</li><li>Postfix</li><li>TLS</li><li>Fail2Ban</li></ul>
-              <a class="showcase-link" href="https://github.com/wassim-18/securisation-nginx-postfix-debian12">Lire le labo de durcissement<span class="showcase-sr"> : Durcir un serveur web et de messagerie</span></a>
-            </article>
-          </div>
-        </section>
-        <section id="projets-automatisation" aria-labelledby="titre-projets-automatisation">
-          <h3 class="project-category" id="titre-projets-automatisation">Automatisation et applications</h3>
-          <div class="project-grid">
-            <article id="projet-mediawiki" class="showcase-card" aria-labelledby="titre-mediawiki">
-              <p class="showcase-kicker">Automatisation · Démo interactive</p>
-              <h4 id="titre-mediawiki">Contrôleur Ansible : déployer MediaWiki</h4>
-              <p class="showcase-brief">Préparer Apache/PHP et MariaDB sur des serveurs distincts depuis un contrôleur Ansible.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Contrôleur Ansible</span><div class="flow-branches"><span>Serveur web</span><span>Serveur MariaDB</span></div></div><figcaption>Schéma de principe</figcaption></figure>
-              <p class="showcase-detail">Dans la démo, teste les hôtes, prévisualise les changements et relance le playbook pour comprendre <code>changed=0</code>. Le kit Windows exécute vraiment Ansible sous WSL sur deux cibles locales; le projet d’origine décrit le déploiement sur deux serveurs Debian.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>Ansible</li><li>MediaWiki</li><li>Apache</li><li>MariaDB</li></ul>
-              <a class="showcase-link" href="demo-controleur-ansible.html">Essayer la démo<span class="showcase-sr"> : Contrôleur Ansible</span></a>
-              <a class="showcase-link" href="https://github.com/wassim-18/ansible-mediawiki-automation/raw/refs/heads/main/Controleur-Ansible-WSL.zip">Télécharger le labo Windows (WSL)<span class="showcase-sr"> : Contrôleur Ansible</span></a>
-              <a class="showcase-link" href="https://github.com/wassim-18/ansible-mediawiki-automation">Voir le déploiement Ansible<span class="showcase-sr"> : Déployer MediaWiki avec Ansible</span></a>
-            </article>
-            <article id="projet-secureadmin" class="showcase-card" aria-labelledby="titre-secureadmin">
-              <p class="showcase-kicker">Administration TI · Démo interactive</p>
-              <h4 id="titre-secureadmin">SecureAdmin : rôles, règles et journal d’audit</h4>
-              <p class="showcase-brief">Connecte-toi en administrateur ou en lecteur et observe ce que chaque profil peut faire. Ajoute une règle fictive et retrouve l’action dans le journal.</p>
-              <figure class="showcase-capture"><a href="https://github.com/wassim-18/secureadmin/blob/main/assets/screenshots/login-instructions.png" aria-label="Agrandir : écran de connexion SecureAdmin"><img src="https://raw.githubusercontent.com/wassim-18/secureadmin/main/assets/screenshots/login-instructions.png" alt="Écran de connexion de la version d’origine de SecureAdmin" loading="lazy"></a><figcaption>Version de bureau d’origine</figcaption></figure>
-              <p class="showcase-detail">La démo Windows conserve les exercices localement dans SQLite. Le projet de bureau d’origine utilise PyQt5 et PostgreSQL. Aucun pare-feu réel n’est modifié.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>Python</li><li>SQLite</li><li>PyQt5</li><li>PostgreSQL</li></ul>
-              <a class="showcase-link" href="demo-secureadmin.html">Essayer la démo<span class="showcase-sr"> : SecureAdmin</span></a>
-              <a class="showcase-link" href="https://github.com/wassim-18/secureadmin/raw/refs/heads/main/SecureAdmin-Windows.zip">Télécharger pour Windows<span class="showcase-sr"> : SecureAdmin</span></a>
-              <a class="showcase-link" href="https://github.com/wassim-18/secureadmin">Voir le code et le guide<span class="showcase-sr"> : SecureAdmin</span></a>
-            </article>
-            <article id="projet-intranet" class="showcase-card" aria-labelledby="titre-intranet">
-              <p class="showcase-kicker">Application locale · Version Windows disponible</p>
-              <h4 id="titre-intranet">Elbaraa : annuaire et messagerie scolaire</h4>
-              <p class="showcase-brief">Annuaire des élèves, des parents et des enseignantes : importe les fiches par CSV, prépare un courriel individuel et vérifie le destinataire avant l’envoi.</p>
-              <figure class="showcase-diagram"><div class="showcase-flow"><span class="flow-main">Fiche parent</span><div class="flow-branches"><span>Aperçu du message</span><span>Confirmation</span></div></div><figcaption>Simulation sans envoi ou envoi réel après configuration SMTP.</figcaption></figure>
-              <p class="showcase-detail">La version Windows est autonome, avec guide et données fictives. L’ancien prototype Flask reste documenté séparément dans le dépôt.</p>
-              <ul class="showcase-tech" aria-label="Technologies"><li>Python</li><li>SQLite</li><li>CSV</li><li>SMTP</li></ul>
-              <a class="showcase-link" href="demo-message-parent.html">Essayer la démo<span class="showcase-sr"> : Elbaraa</span></a>
-              <a class="showcase-link" href="https://github.com/wassim-18/intranet-scolaire-email-automation/raw/refs/heads/main/Elbaraa-Intranet-Windows.zip">Télécharger pour Windows<span class="showcase-sr"> : Elbaraa</span></a>
-              <a class="showcase-link" href="https://github.com/wassim-18/intranet-scolaire-email-automation">Voir le code et la capture<span class="showcase-sr"> : Elbaraa</span></a>
-            </article>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <section id="soutien-ti" class="section showcase" aria-labelledby="soutien-ti-titre">
-      <div class="container">
-        <div class="showcase-intro">
-          <p class="showcase-kicker">Apprendre par la pratique · Débutant</p>
-          <h2 id="soutien-ti-titre">Soutien TI</h2>
-          <p>Le simulateur, les exercices corrigés et les fiches de dépannage sont réunis dans l’Atelier TI.</p>
-        </div>
-        <article class="showcase-card atelier-feature" aria-labelledby="atelier-ti-titre">
-          <figure class="atelier-visual"><img src="atelier-ti/hero.webp" width="1200" height="800" loading="lazy" alt=""></figure>
-          <div class="atelier-copy">
-          <p class="showcase-kicker">Projet personnel · Simulateur en français</p>
-          <h3 id="atelier-ti-titre">Atelier TI</h3>
-          <p>Prends un ticket comme au centre de services : pose ton diagnostic, corrige la panne sur un poste simulé et valide la résolution. Commencez par le Wi-Fi, l’impression ou un dossier partagé, puis ouvrez la base de dépannage ou les dialogues en anglais.</p>
-          <div class="atelier-actions"><a class="btn" href="atelier-ti/">Ouvrir l’Atelier TI</a>
-          <a class="showcase-link" href="atelier-ti/exercices.html">Exercices et corrigés</a><a class="showcase-link" href="atelier-ti/depannage.html">Base de dépannage</a><a class="showcase-link" href="atelier-ti/lexique-it.html#dialogues">Dialogues en anglais</a></div>
-          </div>
-        </article>
-      </div>
     </section>
 
     <!-- COMPETENCES -->
@@ -736,7 +810,7 @@
         }
         const offset=Math.min(innerHeight*.33,190);
         let i=0;
-        for(let n=1;n<stops.length;n++)if(stops[n].el.getBoundingClientRect().top<=offset)i=n;
+        for(let n=1;n<stops.length;n++)if(!stops[n].el.hidden&&stops[n].el.getBoundingClientRect().top<=offset)i=n;
         if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3)i=stops.length-1;
         return i;
       }
