@@ -112,6 +112,9 @@
     .hero-visual-video figcaption{position:static;flex-wrap:wrap}
     .hero-visual-video{scroll-margin-top:8rem}
     #titres-de-competences{scroll-margin-top:10rem}
+    .credential-status{display:inline-block;padding:.2rem .7rem;margin-bottom:.55rem;border-radius:1rem;background:#d9f5eb;color:#07584a;font-size:.84rem;font-weight:700}
+    #az-900{scroll-margin-top:8rem;border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1.2rem}
+    #az-900 .credential-status{background:#fff0ca;color:#744609}
   </style>
   <link rel="stylesheet" href="refonte.css">
   <script src="projets.js" defer></script>
@@ -141,7 +144,7 @@
             <a href="#profil">Présentation et musique</a>
             <a href="atelier-ti/">Ouvrir l’Atelier TI</a>
             <a href="#formation">Formation</a>
-            <a href="#titres-de-competences">Titre Microsoft</a>
+            <a href="#titres-de-competences">Certifications et titres</a>
             <a href="fiches-gpo.html">Fiches GPO</a>
             <a href="lab-windows-server.html">Labs Windows</a>
             <a href="#veille-ti">Veille TI</a>
@@ -627,12 +630,18 @@
 </article>
 
 
-          <article id="titres-de-competences" class="card" aria-labelledby="titre-microsoft">
-            <p class="eyebrow">Titres de compétences</p>
+          <article id="titres-de-competences" class="card" aria-labelledby="titres-microsoft">
+            <p id="titres-microsoft" class="eyebrow">Certifications et titres</p>
+            <span class="credential-status">Titre obtenu</span>
             <h3 id="titre-microsoft">Microsoft Applied Skills : Administrer Active Directory Domain Services</h3>
             <p class="muted">Microsoft · <time datetime="2026-12-12">12 décembre 2026</time></p>
             <p>Administration des contrôleurs de domaine, des objets AD DS et des stratégies de groupe (GPO).</p>
             <a class="showcase-link" href="https://learn.microsoft.com/api/credentials/share/fr-ca/WassimBenyounes-6495/D4ECF757F69E4126?sharingId=B0F6594CAC77068E">Vérifier le titre sur Microsoft Learn</a>
+            <div id="az-900">
+              <span class="credential-status">En préparation</span>
+              <h3>Microsoft Azure Fundamentals (AZ-900)</h3>
+              <a class="showcase-link" href="https://learn.microsoft.com/fr-fr/credentials/certifications/azure-fundamentals/">Consulter le programme sur Microsoft Learn</a>
+            </div>
           </article>
 
           <article class="card">

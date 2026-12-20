@@ -7,6 +7,8 @@ Je cherche un poste en soutien informatique ou en administration de systèmes et
 **Titre obtenu — Microsoft Applied Skills · Administer Active Directory Domain Services**
 Contrôleurs de domaine, objets AD DS et stratégies de groupe. [Vérifier le titre sur Microsoft Learn](https://learn.microsoft.com/api/credentials/share/fr-ca/WassimBenyounes-6495/D4ECF757F69E4126?sharingId=B0F6594CAC77068E)
 
+**Microsoft Azure Fundamentals (AZ-900) – En préparation** · [Programme sur Microsoft Learn](https://learn.microsoft.com/fr-fr/credentials/certifications/azure-fundamentals/)
+
 ## Deux cas Windows Server
 
 Ces exercices ont été réalisés dans le simulateur WinLab. Les captures indiquent ce qui a pu être vérifié.
