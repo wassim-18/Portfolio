@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les bases du cloud · AZ-900 · Cours 1 | Wassim Ben Younes</title>
+<link rel="icon" href="atelier-ti/logo-wb.svg">
+<script data-goatcounter="https://wassim18.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fc;color:#1d2445;font:1.04rem/1.65 system-ui,sans-serif}
+.wrap{width:min(62rem,92%);margin:auto}
+header{background:radial-gradient(circle at 93% 15%,#474aab,transparent 52%),#1c1748;color:white;padding:1.25rem 0 2.8rem}
+a{color:#403393;text-underline-offset:.22em;font-weight:650}
+a:focus-visible{outline:3px solid #e67713;outline-offset:3px}
+header a{color:white;font-size:.9rem}
+h1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.45rem,7vw,4.6rem);margin:.5rem 0 1rem}
+header p{max-width:47ch;color:#e0e4ff;margin:0}
+.tag{margin-top:2.5rem;font-size:.79rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#88f2dd}
+header .wrap{position:relative}
+svg{width:25%;position:absolute;right:0;bottom:0}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.5rem 0}
+nav a{padding:.55rem .85rem;border:1px solid #c9cbe5;background:white;font-size:.9rem;border-radius:2rem;text-decoration:none}
+nav a:hover{background:#e4e3ff}
+section,footer{background:white;border:1px solid #dcdff0;border-radius:1.2rem;padding:clamp(1rem,4vw,2.45rem);margin-bottom:1.3rem;scroll-margin:1rem}
+h2{font-size:clamp(1.5rem,4vw,2.12rem);display:flex;gap:.7rem;align-items:baseline;margin:0 0 1.1rem}
+h2 span{font:700 1rem monospace;background:#e8e7ff;color:#413493;padding:.5rem;border-radius:.5rem}
+h3{font-size:1.26rem;margin:1.6rem 0 .55rem;color:#403393}
+p{margin:.7rem 0}
+aside,figure{background:#e5f8f5;border-left:4px solid #088372;border-radius:0 .65rem .65rem 0;padding:1rem 1.15rem;margin:1.3rem 0 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.96rem}
+th,td{padding:.75rem;vertical-align:top;border-bottom:1px solid #dee3ef}
+thead{background:#26205b;color:white}
+tbody th{color:#403393;background:#f0f0ff}
+ul{padding-left:1.25rem;margin-bottom:0}
+li+li{margin-top:.6rem}
+.flow{display:flex;align-items:center;justify-content:center;gap:.65rem;text-align:center;margin:1rem 0}
+.flow b{background:white;color:#165755;padding:.65rem;border:1px solid #9cd2cb;border-radius:.55rem;flex:1}
+.flow span{color:#006661;font-weight:bold}
+footer a{display:block;padding:.5rem 0}
+@media(max-width:52rem){svg{display:none}}
+@media(max-width:38rem){
+ body{font-size:1rem}nav a{font-size:.83rem;padding:.65rem .7rem}
+ table{font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+ th,td{padding:.55rem .38rem}
+ .flow{flex-direction:column;gap:.25rem}.flow span{transform:rotate(90deg)}.flow b{width:100%}
+}
+@media print{body,header,header p,.tag,header a{background:white;color:black;font-size:10pt}nav,svg{display:none}section,footer{border:0;padding:.5rem;margin:0}h2,h3{break-after:avoid}tr,figure,aside{break-inside:avoid}thead{color:black}}
+</style>
+</head>
+<body id="haut">
+<header><div class="wrap">
+<a href="./#az-900">← Retour au portfolio</a>
+<p class="tag">AZ-900 · Cours 1 · En préparation</p>
+<h1>Les bases du cloud</h1>
+<p>Fiche de révision de Wassim Ben Younes</p>
+<p>Du choix d’un hébergement à la gestion d’une panne, suivez le cas fictif d’une application de garderie.</p>
+<svg viewBox="0 0 240 210" aria-hidden="true" fill="none" stroke="#8ff6e3" stroke-width="4" stroke-linejoin="round">
+<path d="M65 99a30 30 0 0 1-1-60 52 52 0 0 1 98 9 26 26 0 1 1 5 51Z" fill="#333180"/>
+<path d="M117 99v65m-74 0v-33h148v33"/>
+<path d="M20 164h46v29H20zM94 164h46v29H94zM168 164h46v29h-46z" fill="#474aab"/>
+<path d="M99 53h36m-18-18v36" stroke="white"/></svg>
+</div></header>
+<main class="wrap">
+<nav aria-label="Sommaire du cours">
+<a href="#cloud">1 · Cloud</a><a href="#modeles">2 · Déploiement</a><a href="#couts">3 · Coûts</a>
+<a href="#services">4 · Services</a><a href="#roles">5 · Responsabilités</a><a href="#avantages">6 · Avantages</a><a href="#pieges">7 · Pièges</a>
+</nav>
+<section id="cloud">
+<h2><span>01</span> Le cloud à la demande</h2>
+<p>Le <strong>cloud computing</strong>, ou informatique en nuage, donne accès par le réseau à des ressources comme du calcul, du stockage et des bases de données. En libre-service, une équipe autorisée peut créer une machine virtuelle (VM) en quelques minutes et la supprimer après ses essais.</p>
+<p>Dans un cloud public, le fournisseur exploite les bâtiments, le matériel et le réseau physique. Avec une offre à la consommation, le client paie selon les ressources utilisées ou réservées par son déploiement.</p>
+<aside><strong>Cas pratique.</strong> Pour tester son formulaire d’inscription, la garderie crée une VM le matin et la supprime le soir. Un disque conservé après la suppression de la VM peut encore générer des frais.</aside>
+</section>
+<section id="modeles">
+<h2><span>02</span> Où se trouvent les ressources ?</h2>
+<table><thead><tr><th>Modèle</th><th>Ce qui le distingue</th></tr></thead><tbody>
+<tr><th scope="row">Public</th><td>Le fournisseur mutualise son infrastructure entre plusieurs clients et isole leurs environnements. Une base de données Azure peut rester inaccessible depuis Internet.</td></tr>
+<tr><th scope="row">Privé</th><td>Une seule organisation dispose de l’environnement cloud. Elle peut l’héberger sur place ou chez un prestataire et le connecter à Internet.</td></tr>
+<tr><th scope="row">Hybride</th><td>Un cloud privé ou une infrastructure locale communique avec un cloud public. Par exemple, une application Azure consulte un service local par un réseau privé virtuel (VPN).</td></tr>
+<tr><th scope="row">Multicloud</th><td>Une organisation utilise plusieurs fournisseurs de cloud, par exemple Azure et AWS. Elle peut aussi conserver une infrastructure locale.</td></tr>
+</tbody></table>
+<aside>Les mots <strong>public</strong> et <strong>privé</strong> décrivent le modèle de déploiement. Les règles réseau et les permissions déterminent qui peut entrer.</aside>
+</section>
+<section id="couts">
+<h2><span>03</span> Acheter ou louer</h2>
+<table><thead><tr><th>Dépense</th><th>Exemples</th></tr></thead><tbody>
+<tr><th scope="row">CapEx</th><td>Investissement initial dans un actif durable, comme l’achat d’un serveur ou la construction d’un centre de données.</td></tr>
+<tr><th scope="row">OpEx</th><td>Dépenses courantes, comme la location d’une VM, les abonnements et les salaires d’exploitation.</td></tr>
+</tbody></table>
+<p><strong>Pay-as-you-go</strong> désigne une tarification selon l’usage. Pour estimer le coût du calcul, multipliez la durée facturée par le tarif de la VM, puis ajoutez les autres services consommés. L’élasticité et la scalabilité décrivent la capacité technique du système.</p>
+</section>
+<section id="services">
+<h2><span>04</span> IaaS, PaaS ou SaaS ?</h2>
+<p>Pour classer un service, identifiez ce que l’équipe doit installer et maintenir.</p>
+<table><thead><tr><th>Service</th><th>Travail du client et exemples</th></tr></thead><tbody>
+<tr><th scope="row">IaaS</th><td><strong>Infrastructure.</strong> Configurer la VM, gérer son système d’exploitation (OS), installer les applications et protéger les données. Exemple avec Azure Virtual Machines.</td></tr>
+<tr><th scope="row">PaaS</th><td><strong>Plateforme.</strong> Déployer le code ou les données et configurer le service. Microsoft maintient l’OS et la plateforme. Exemples avec Azure App Service, Azure SQL Database, Azure Cosmos DB et Azure Functions.</td></tr>
+<tr><th scope="row">SaaS</th><td><strong>Logiciel.</strong> Utiliser une application prête à l’emploi et gérer les comptes, les accès, les données et les paramètres. Exemples avec Microsoft 365 et Dynamics 365.</td></tr>
+</tbody></table>
+<h3>Trois options pour la garderie</h3>
+<ul><li><strong>IaaS.</strong> L’équipe prépare une VM Linux, installe Apache et y déploie son application Flask.</li>
+<li><strong>PaaS.</strong> Elle publie le même code Flask sur Azure App Service et laisse Microsoft maintenir le système sous-jacent.</li>
+<li><strong>SaaS.</strong> Elle choisit un logiciel de gestion de garderie déjà hébergé et configure les accès du personnel.</li></ul>
+<aside><strong>Repère SQL.</strong> Installer SQL Server sur une VM relève de l’IaaS. Créer une base avec Azure SQL Database relève du PaaS. Le langage SQL reste le même, la gestion du moteur change.</aside>
+</section>
+<section id="roles">
+<h2><span>05</span> La responsabilité partagée</h2>
+<p>Dans les trois modèles Azure, <strong>Microsoft</strong> protège le centre de données, les serveurs physiques et le réseau physique. <strong>Le client</strong> reste responsable de ses données, de ses identités, de ses autorisations et des réglages à sa disposition.</p>
+<table><thead><tr><th>Modèle</th><th>Répartition des tâches</th></tr></thead><tbody>
+<tr><th scope="row">IaaS</th><td>Microsoft maintient aussi l’hyperviseur. Le client applique les correctifs du système invité et des applications, configure le réseau virtuel et les permissions, organise les sauvegardes et teste la restauration.</td></tr>
+<tr><th scope="row">PaaS</th><td>Microsoft met à jour l’OS et la plateforme. Le client sécurise son code, ses dépendances et ses secrets. Il vérifie les sauvegardes intégrées, la durée de conservation et les possibilités de restauration.</td></tr>
+<tr><th scope="row">SaaS</th><td>Le fournisseur met à jour l’application et son infrastructure. Le client choisit les droits de partage, retire les comptes inutiles et vérifie si les fonctions de récupération couvrent ses besoins.</td></tr>
+</tbody></table>
+<aside><strong>Exemple.</strong> Quand une éducatrice quitte la garderie, l’administrateur de l’organisation retire ses accès. Une mise à jour du logiciel par le fournisseur ne révoque pas ces permissions.</aside>
+</section>
+<section id="avantages">
+<h2><span>06</span> Adapter et protéger le service</h2>
+<h3>Disponibilité et fiabilité</h3>
+<p>La <strong>fiabilité</strong> mesure la capacité à remplir la fonction attendue dans la durée. Une architecture redondante réduit l’impact des pannes.</p>
+<ul><li><strong>Haute disponibilité.</strong> Limiter les interruptions en prévoyant plusieurs instances et un mécanisme de bascule.</li>
+<li><strong>Tolérance aux pannes</strong> (<i lang="en">fault tolerance</i>). Continuer à servir les utilisateurs malgré la panne d’un composant.</li>
+<li><strong>Reprise après sinistre</strong> (<i lang="en">disaster recovery</i>). Rétablir le service et les données après un incident majeur, par exemple en restaurant une sauvegarde dans un environnement de secours.</li></ul>
+<h3>Scalabilité et élasticité</h3>
+<p>La <strong>scalabilité</strong> est la capacité à changer la puissance disponible. L’<strong>élasticité</strong> consiste à ajuster cette capacité à la demande, souvent automatiquement, puis à libérer le surplus.</p>
+<table><thead><tr><th>Dimension</th><th>Augmenter</th><th>Réduire</th></tr></thead><tbody>
+<tr><th scope="row">Verticale</th><td><b>Scale up</b><br>Plus de CPU ou de RAM par VM.</td><td><b>Scale down</b><br>Moins de CPU ou de RAM par VM.</td></tr>
+<tr><th scope="row">Horizontale</th><td><b>Scale out</b><br>Ajouter des instances.</td><td><b>Scale in</b><br>Retirer des instances.</td></tr>
+</tbody></table>
+<figure><figcaption><strong>Pic de fin de mois à la garderie</strong></figcaption>
+<div class="flow"><b>Familles connectées</b><span aria-hidden="true">→</span><b>Équilibreur de charge</b><span aria-hidden="true">→</span><b>VM disponibles</b></div>
+Au moment des paiements, une règle ajoute des VM, puis les retire après le pic. C’est l’élasticité. L’équilibreur de charge (<i lang="en">load balancer</i>) répartit les requêtes entre les instances saines.</figure>
+<h3>Autres avantages à connaître</h3>
+<ul><li><strong>Faible latence.</strong> Une région proche des utilisateurs peut réduire le délai de réponse. Il faut le mesurer sur le trajet réel.</li>
+<li><strong>Prévisibilité.</strong> Les estimations de coûts, les budgets et les mesures de performance aident à anticiper les besoins.</li>
+<li><strong>Sécurité et gouvernance.</strong> Les rôles limitent les droits et les stratégies encadrent les déploiements.</li>
+<li><strong>Gestion et automatisation.</strong> Des modèles permettent de reproduire un environnement. Les alertes signalent les anomalies.</li>
+<li><strong>Durabilité.</strong> La mutualisation et l’arrêt des ressources inutilisées peuvent réduire le gaspillage énergétique.</li></ul>
+</section>
+<section id="pieges">
+<h2><span>07</span> Les pièges à éviter</h2>
+<ul><li><strong>Achat ou location ?</strong> Acheter un serveur relève du CapEx. Louer une VM relève de l’OpEx.</li>
+<li><strong>Qui gère l’OS ?</strong> Installer ses logiciels dans un OS que l’on administre indique l’IaaS. Publier son code sans gérer l’OS indique le PaaS. Utiliser un logiciel prêt à l’emploi indique le SaaS.</li>
+<li><strong>Continuer ou rétablir ?</strong> Continuer malgré la panne indique la tolérance aux pannes. Restaurer le service après un sinistre indique la reprise.</li>
+<li><strong>Capacité ou trafic ?</strong> Adapter le nombre de VM à la demande relève de l’élasticité. Distribuer les requêtes relève de l’équilibrage de charge.</li>
+<li><strong>Invité ou autorisé ?</strong> Un membre, un invité ou une identité d’application peut recevoir des droits. Vérifiez toujours l’autorisation sur la ressource visée. Une invitation seule ne donne pas tous les accès.</li></ul>
+<a href="#haut">Retour au sommaire ↑</a>
+</section>
+<footer><h2>Pour approfondir sur Microsoft Learn</h2>
+<a href="https://learn.microsoft.com/fr-fr/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/">Décrire les concepts du cloud</a>
+<a href="https://learn.microsoft.com/fr-fr/azure/security/fundamentals/shared-responsibility">Responsabilité partagée dans Azure</a>
+<a href="https://learn.microsoft.com/fr-fr/training/modules/describe-benefits-use-cloud-services/">Avantages des services cloud</a>
+<a href="./#az-900">← Revenir à la section AZ-900</a>
+</footer></main></body></html>
