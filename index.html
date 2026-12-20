@@ -111,6 +111,13 @@
     .hero-visual-video video{display:block;width:100%;height:auto;aspect-ratio:24/17;object-fit:contain;background:#091e2f}
     .hero-visual-video figcaption{position:static;flex-wrap:wrap}
     .hero-visual-video{scroll-margin-top:8rem}
+    .hero-evidence,.hero-evidence a{scroll-margin-block:9rem}
+    .hero-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1.15rem}
+    .hero-evidence a{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:.55rem .75rem;border:1px solid #527687;border-radius:.55rem;color:#f1f7fc;line-height:1.35;font-size:.92rem;text-decoration:none;background:#ffffff08}
+    .hero-evidence a:hover,.hero-evidence a:focus-visible{background:#183d4b;border-color:var(--mint)}
+    .hero-evidence strong{color:var(--mint);font-size:.81rem;margin-bottom:.15rem}
+    #titres-de-competences{scroll-margin-top:10rem}
+    @media(max-width:22rem){.hero-evidence{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -163,6 +170,13 @@
             </a>
             <a id="accueil-atelier" class="btn-outline" href="atelier-ti/">Ouvrir l’Atelier TI</a>
           </div>
+
+          <nav class="hero-evidence" aria-label="Titre obtenu et ressources techniques">
+            <a href="#titres-de-competences"><strong>Microsoft Applied Skills</strong>Active Directory DS · titre obtenu</a>
+            <a href="atelier-ti/depannage.html"><strong>Soutien TI</strong>Fiches de dépannage</a>
+            <a href="lab-windows-server.html#lab-11"><strong>WinLab 11 · Simulation</strong>Blocage RDP · diagnostic partiel</a>
+            <a href="lab-windows-server.html#lab-12"><strong>WinLab 12 · Simulation</strong>Serveur de fichiers · 6/6 objectifs</a>
+          </nav>
 
           <div class="portfolio-sound">
             <p id="portfolio-sound-label"><strong>Halo nocturne</strong> · Ambiance instrumentale</p>
