@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture et premiers services Azure · AZ-900 · Cours 2 | Wassim Ben Younes</title>
+<link rel="icon" href="atelier-ti/logo-wb.svg">
+<script data-goatcounter="https://wassim18.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fc;color:#1d2445;font:1.04rem/1.65 system-ui,sans-serif}
+.wrap{width:min(62rem,92%);margin:auto}
+header{background:radial-gradient(circle at 93% 15%,#474aab,transparent 52%),#1c1748;color:white;padding:1.25rem 0 2.8rem}
+a{color:#403393;text-underline-offset:.22em;font-weight:650}
+a:focus-visible{outline:3px solid #e67713;outline-offset:3px}
+header a{color:white;font-size:.9rem}
+h1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.45rem,7vw,4.6rem);margin:.5rem 0 1rem}
+header p{max-width:47ch;color:#e0e4ff;margin:0}
+.tag{margin-top:2.5rem;font-size:.79rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#88f2dd}
+header .wrap{position:relative}
+svg{width:25%;position:absolute;right:0;bottom:0}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.5rem 0}
+nav a{padding:.55rem .85rem;border:1px solid #c9cbe5;background:white;font-size:.9rem;border-radius:2rem;text-decoration:none}
+nav a:hover{background:#e4e3ff}
+section,footer{background:white;border:1px solid #dcdff0;border-radius:1.2rem;padding:clamp(1rem,4vw,2.45rem);margin-bottom:1.3rem;scroll-margin:1rem}
+h2{font-size:clamp(1.5rem,4vw,2.12rem);display:flex;gap:.7rem;align-items:baseline;margin:0 0 1.1rem}
+h2 span{font:700 1rem monospace;background:#e8e7ff;color:#413493;padding:.5rem;border-radius:.5rem}
+h3{font-size:1.26rem;margin:1.6rem 0 .55rem;color:#403393}
+p{margin:.7rem 0}
+aside,figure{background:#e5f8f5;border-left:4px solid #088372;border-radius:0 .65rem .65rem 0;padding:1rem 1.15rem;margin:1.3rem 0 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.96rem}
+th,td{padding:.75rem;vertical-align:top;border-bottom:1px solid #dee3ef}
+thead{background:#26205b;color:white}
+tbody th{color:#403393;background:#f0f0ff}
+ul{padding-left:1.25rem;margin-bottom:0}
+li+li{margin-top:.6rem}
+.flow{display:flex;align-items:center;justify-content:center;gap:.65rem;text-align:center;margin:1rem 0}
+.flow b{background:white;color:#165755;padding:.65rem;border:1px solid #9cd2cb;border-radius:.55rem;flex:1}
+.flow span{color:#006661;font-weight:bold}
+footer a{display:block;padding:.5rem 0}
+@media(max-width:52rem){svg{display:none}}
+@media(max-width:38rem){
+ body{font-size:1rem}nav a{font-size:.83rem;padding:.65rem .7rem}
+ table{font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+ th,td{padding:.55rem .38rem}
+ .flow{flex-direction:column;gap:.25rem}.flow span{transform:rotate(90deg)}.flow b{width:100%}
+}
+@media print{body,header,header p,.tag,header a{background:white;color:black;font-size:10pt}nav,svg{display:none}section,footer{border:0;padding:.5rem;margin:0}h2,h3{break-after:avoid}tr,figure,aside{break-inside:avoid}thead{color:black}}
+</style>
+</head>
+<body id="haut">
+<header><div class="wrap">
+<a href="./#az-900">← Retour au portfolio</a>
+<p class="tag">AZ-900 · Cours 2 · En préparation</p>
+<h1>Architecture et premiers services Azure</h1>
+<p>Fiche de révision de Wassim Ben Younes</p>
+<p>Du serveur au réseau privé, suivez le cas fictif d’un portail de garderie. Module 1 : architecture. Module 2 : calcul. Module 3 : réseau.</p>
+<svg viewBox="0 0 240 210" aria-hidden="true" fill="none" stroke="#8ff6e3" stroke-width="4" stroke-linejoin="round">
+<path d="M65 99a30 30 0 0 1-1-60 52 52 0 0 1 98 9 26 26 0 1 1 5 51Z" fill="#333180"/>
+<path d="M117 99v65m-74 0v-33h148v33"/>
+<path d="M20 164h46v29H20zM94 164h46v29H94zM168 164h46v29h-46z" fill="#474aab"/>
+<path d="M99 53h36m-18-18v36" stroke="white"/></svg>
+</div></header>
+<main class="wrap">
+<nav aria-label="Sommaire de la fiche">
+<a href="#architecture">1 · Architecture</a><a href="#calcul">2 · Calcul</a><a href="#reseau">3 · Réseau</a><a href="#revision">Révision express</a>
+</nav>
+<section id="architecture">
+<h2><span>01</span> Architecture Azure</h2>
+<h3>Où les ressources tournent</h3>
+<ul>
+<li><strong>Centre de données :</strong> bâtiment abritant les serveurs et leurs équipements.</li>
+<li><strong>Région :</strong> emplacement géographique regroupant des centres de données, par exemple Canada Centre.</li>
+<li><strong>Zone de disponibilité :</strong> emplacement séparé à l’intérieur d’une région, avec une alimentation, un refroidissement et un réseau indépendants. Répartir des instances entre zones aide à maintenir le service si une zone tombe en panne.</li>
+<li><strong>Paire de régions :</strong> association utilisée par certains services pour la résilience régionale. Elle ne déclenche pas à elle seule la réplication de toutes les ressources.</li>
+<li><strong>Région souveraine :</strong> environnement Azure distinct qui répond à certaines exigences de conformité. Un choix de région géographique n’est pas en soi un choix de cloud souverain.</li>
+</ul>
+<h3>Comment les ressources sont gérées</h3>
+<div class="flow" aria-label="Hiérarchie Azure"><b>Groupe d’administration</b><span aria-hidden="true">→</span><b>Abonnement</b><span aria-hidden="true">→</span><b>Groupe de ressources</b><span aria-hidden="true">→</span><b>Ressource</b></div>
+<p>Un groupe d’administration permet d’appliquer des règles à plusieurs abonnements. L’abonnement délimite notamment la facturation et les accès. Le groupe de ressources réunit les éléments à gérer ensemble. Une ressource appartient à un seul groupe de ressources à la fois.</p>
+<aside><strong>Exemple.</strong> Mettez le portail de test dans <code>rg-garderie-test</code> et la production dans <code>rg-garderie-prod</code>. La région du groupe indique où sont stockées ses métadonnées ; ses ressources peuvent être déployées dans d’autres régions.</aside>
+<p><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-core-architectural-components-of-azure/">Approfondir l’architecture sur Microsoft Learn</a></p>
+</section>
+<section id="calcul">
+<h2><span>02</span> Services de calcul</h2>
+<table><thead><tr><th scope="col">Service</th><th scope="col">Quand le choisir</th></tr></thead><tbody>
+<tr><th scope="row">Azure Virtual Machines</th><td>Administrer Windows ou Linux, installer des logiciels et choisir la taille de la VM, ses disques et son réseau. Exemple : un lab Active Directory. Modèle IaaS.</td></tr>
+<tr><th scope="row">Azure App Service</th><td>Héberger un site ou une API sans administrer le système du serveur. Exemple : un portail Flask. Modèle PaaS.</td></tr>
+<tr><th scope="row">Azure Container Instances (ACI)</th><td>Exécuter simplement un conteneur, notamment pour un traitement ponctuel à partir d’une image existante.</td></tr>
+<tr><th scope="row">Azure Container Apps / AKS</th><td>Container Apps simplifie l’exécution d’applications conteneurisées avec une mise à l’échelle gérée. AKS fournit Kubernetes managé lorsqu’on a besoin de son orchestration et de son niveau de contrôle.</td></tr>
+<tr><th scope="row">Azure Functions</th><td>Exécuter du code en réponse à un événement ou à une heure prévue. Exemple : créer une miniature à chaque dépôt de photo.</td></tr>
+<tr><th scope="row">Azure Virtual Desktop</th><td>Donner accès à distance à un bureau Windows ou à des applications, plutôt que publier un site web.</td></tr>
+</tbody></table>
+<aside><strong>Nombre de VM ou disponibilité ?</strong> Un <em>VM Scale Set</em> peut ajuster le nombre de VM si la mise à l’échelle automatique est configurée. Un <em>Availability Set</em> répartit des VM entre domaines de panne et de mise à jour. Deux Scale Sets ne garantissent pas que les VM sont déployées dans des zones distinctes.</aside>
+<p><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-compute-networking-services/">Approfondir les services de calcul sur Microsoft Learn</a></p>
+</section>
+<section id="reseau">
+<h2><span>03</span> Réseau Azure</h2>
+<ul>
+<li><strong>VNet et sous-réseaux :</strong> espace d’adressage privé découpé en segments. Le <strong>peering</strong> permet à deux VNet de communiquer via le réseau de Microsoft.</li>
+<li><strong>NSG :</strong> règles qui autorisent ou bloquent les flux réseau. Mettre deux ressources dans des sous-réseaux distincts ne suffit pas à bloquer leurs échanges.</li>
+<li><strong>Point de terminaison privé :</strong> donne à un service compatible une adresse IP privée dans un VNet. La désactivation de l’accès public se configure séparément.</li>
+<li><strong>Passerelle VPN :</strong> le <em>point à site</em> relie un appareil au réseau Azure ; le <em>site à site</em> relie deux réseaux via un tunnel chiffré sur Internet.</li>
+<li><strong>ExpressRoute :</strong> connexion privée via un fournisseur de connectivité, sans transit par l’Internet public.</li>
+<li><strong>Azure DNS :</strong> héberge des zones DNS publiques ou privées. Le DNS résout un nom ; il n’accorde pas l’accès à la ressource.</li>
+</ul>
+<aside><strong>Exemple.</strong> Les parents accèdent au portail web par Internet. L’application peut joindre la base de données par un point de terminaison privé, sans exposer la base directement au public.</aside>
+<p><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/">Approfondir le réseau sur Microsoft Learn</a></p>
+</section>
+<section id="revision">
+<h2>Révision express</h2>
+<p><strong>Où ?</strong> Région et zone. <strong>Qui peut gérer ?</strong> Abonnement, groupe de ressources et droits associés. <strong>Sur quoi tourne le code ?</strong> VM, App Service, conteneur ou Functions. <strong>Quel trafic passe ?</strong> Réseau et règles d’accès.</p>
+<p>Suite du parcours : <strong>stockage Azure</strong>, puis <strong>identité, accès et sécurité</strong>.</p>
+</section>
+<footer><h2>Liens de révision</h2>
+<a href="az-900-cours-1.html">← Cours 1 : Les bases du cloud</a>
+<a href="https://learn.microsoft.com/fr-fr/training/paths/azure-fundamentals-describe-azure-architecture-services/">Parcours officiel : Architecture et services Azure</a>
+<a href="./#az-900">Revenir à la section AZ-900 du portfolio</a>
+</footer></main></body></html>
