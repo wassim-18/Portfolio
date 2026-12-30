@@ -120,6 +120,12 @@
     .project-date time{white-space:nowrap}
     .project-date .project-date-update{background:#f3f5f7;border-color:#d5dde1;color:#455563}
     .project-date-explanation{font-size:.82rem;color:inherit;margin:.35rem 0 .8rem}
+      .project-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.1rem 0 .7rem}
+    .project-journey>div{display:grid;align-content:start;gap:.35rem;padding:.85rem .95rem;background:#fff;border:1px solid #aed4cf;border-top:3px solid #397b74;border-radius:.6rem;color:#24504c}
+    .project-journey strong{font-size:1.05rem}
+    .project-journey span{font-size:.83rem;line-height:1.45}
+    @media(max-width:48rem){.project-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:24rem){.project-journey{grid-template-columns:1fr}}
   </style>
   <link rel="stylesheet" href="refonte.css">
   <script src="projets.js" defer></script>
@@ -211,7 +217,13 @@
           <h2 id="showcase-title">Du diagnostic au déploiement</h2>
           <p>Explorez les démonstrations, les captures et les procédures par domaine.</p>
         </div>
-        <p class="project-date-explanation">Dates de première documentation ou de publication sur GitHub, avec les mises à jour vérifiées lorsqu’elles existent.</p>
+        <div class="project-journey" aria-label="Chronologie du parcours technique">
+  <div><strong>2024</strong><span>Transition au Québec et débuts en maintenance d’équipements connectés.</span></div>
+  <div><strong>2025</strong><span>AEC : programmation, réseaux, systèmes, administration des serveurs et automatisation.</span></div>
+  <div><strong>Janv. – juin 2026</strong><span>Fin de l’AEC : projets d’infrastructure, cybersécurité et cloud.</span></div>
+  <div><strong>Déc. 2026</strong><span>Pratique personnelle : WinLab, 10 GPO, Atelier TI et préparation AZ-900.</span></div>
+</div>
+<p class="project-date-explanation">Les périodes de travaux et de conception sont des repères de mon parcours, pas des durées continues. Les dates de publication GitHub et de révision sont indiquées séparément : publier un dossier ne signifie pas l’avoir réalisé en une seule journée.</p>
         <nav class="project-jumps" aria-label="Explorer les projets par domaine"><a href="#projets-systemes">Systèmes et réseaux</a><a href="#projets-securite">Supervision et sécurité</a><a href="#projets-automatisation">Automatisation et applications</a><a href="#soutien-ti">Atelier TI interactif</a></nav>
         <div class="filters" hidden>
           <div role="group" aria-label="Filtrer les projets">
@@ -225,7 +237,7 @@
         </div>
 <article id="projet-gpo-securite" class="showcase-card gpo-feature" data-group="securite" aria-labelledby="projet-gpo-securite-titre">
 <div class="gpo-feature-body"><p class="showcase-kicker">SÉCURITÉ WINDOWS · PROJET EN VEDETTE</p><h3 id="projet-gpo-securite-titre">Sécurisation d’une entreprise Windows avec 10 GPO</h3>
-              <p class="project-date"><span>Guide publié <time datetime="2026-12-30">30 déc. 2026</time></span></p><div class="gpo-feature-badges"><span>Guide réalisé</span><span>Lab 13 : 8/8 validés en simulation</span></div>
+              <p class="project-date"><span>Guide de conception · Déc. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-12-30">30 déc. 2026</time></span></p><div class="gpo-feature-badges"><span>Guide réalisé</span><span>Lab 13 : 8/8 validés en simulation</span></div>
 <p>Un scénario d’entreprise complet : organiser Active Directory, configurer les stratégies de protection et documenter les tests sur des postes et serveurs pilotes.</p><ul class="showcase-tech" aria-label="Familles GPO"><li>AD DS / GPMC</li><li>Defender et pare-feu</li><li>LAPS et BitLocker</li><li>Audit</li><li>PowerShell</li></ul>
 <p class="gpo-feature-note">Dix fiches de configuration réalisées avec chemins et commandes. Les résultats attendus sont distincts des 8 objectifs réellement validés dans WinLab.</p>
 <a class="btn" href="securisation-entreprise-gpo.html">Explorer les 10 GPO →</a><a class="showcase-link" href="lab-windows-server.html#lab-13">Lab 13 : explications et dépannage</a><a class="showcase-link" href="fiches-gpo.html">Catalogue de 100 fiches GPO</a></div>
@@ -234,7 +246,7 @@
           <div>
             <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19C0 19 1 9 6 9C8 1 19 3 19 11C24 12 23 19 18 19Z M12 9v7m-3-3 3 3 3-3"/></svg>Infonuagique · Projet en vedette</p>
             <h3 id="projet-azure-titre">Azure : du capteur au tableau de bord</h3>
-              <p class="project-date"><span>Documenté le <time datetime="2026-01-28">28 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-08">8 déc. 2026</time></span></p>
+              <p class="project-date"><span>Travaux pratiques · Janv. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-01-28">28 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-08">8 déc. 2026</time></span></p>
             <p>J’ai simulé des relevés de température et d’humidité en Python, acheminé les messages vers Cosmos DB et créé une application Flask qui affiche les mesures dans le navigateur.</p>
             <p class="cloud-flow">Simulateur Python → Azure IoT Hub → Cosmos DB → Flask</p>
             <ul class="showcase-tech" aria-label="Technologies du laboratoire Azure"><li>Azure IoT Hub</li><li>Cosmos DB</li><li>Python</li><li>Flask</li></ul>
@@ -254,7 +266,7 @@
             <article id="projet-windows" class="showcase-card" aria-labelledby="titre-windows">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3Z M7 20h10m-5-4v4M8 10h8m-4-4v8"/></svg>Laboratoire Windows</p>
               <h4 id="titre-windows">Un domaine Windows, des accès maîtrisés</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-01-28">28 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-30">30 déc. 2026</time></span></p>
+              <p class="project-date"><span>Travaux pratiques · Été 2025 – janv. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-01-28">28 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-30">30 déc. 2026</time></span></p>
               <p class="showcase-brief">Organiser les postes et les comptes autour d’Active Directory, avec DNS, DHCP et stratégies de groupe.</p>
 
               <p class="showcase-detail">Le dépôt contient des procédures et des scripts PowerShell. Plusieurs scripts de délégation et de GPO restent à vérifier avant exécution.</p>
@@ -271,7 +283,7 @@
             <article id="projet-debian" class="showcase-card" aria-labelledby="titre-debian">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v7H3ZM3 14h18v7H3ZM7 6v1m0 10v1m5-11h5m-5 10h5"/></svg>Services réseau</p>
               <h4 id="titre-debian">Debian : du bail DHCP à la supervision</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-01-27">27 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-08">8 déc. 2026</time></span></p>
+              <p class="project-date"><span>Travaux pratiques · Automne 2025 – janv. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-01-27">27 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-08">8 déc. 2026</time></span></p>
               <p class="showcase-brief">Faire coopérer BIND9 et Kea dans un réseau de laboratoire et suivre le DHCP avec Stork.</p>
 
               <p class="showcase-detail">Configurations et guide de supervision disponibles. Le script historique n’est pas présenté comme un installateur prêt à l’emploi.</p>
@@ -285,7 +297,7 @@
             <article id="projet-equitable" class="showcase-card project-draft" aria-labelledby="titre-equitable">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V4h12v17M15 10h6v11M7 8h4m-4 4h4m-4 4h4"/></svg>Dossier en cours</p>
               <h4 id="titre-equitable">Équitable : une infrastructure d’entreprise</h4>
-              <p class="project-date"><span>Dossier ouvert <time datetime="2026-01-26">26 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-08">8 déc. 2026</time></span></p>
+              <p class="project-date"><span>Projet intégrateur · Janv. – avr. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-01-26">26 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-08">8 déc. 2026</time></span></p>
               <p class="showcase-brief">Scénario intégrant identité, réseau, accès distant et services internes pour une entreprise fictive.</p>
 
               <p class="showcase-detail">La fiche décrit le périmètre. Les configurations et résultats d’essai restent à ajouter.</p>
@@ -299,7 +311,7 @@
             <article id="projet-vpn" class="showcase-card" aria-labelledby="titre-vpn">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Travaux pratiques</p>
               <h4 id="titre-vpn">VPN et segmentation réseau</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-12-08">8 déc. 2026</time></span></p>
+              <p class="project-date"><span>Travaux pratiques · Mars 2026</span><span class="project-date-update">GitHub · <time datetime="2026-12-08">8 déc. 2026</time></span></p>
               <p class="showcase-brief">Séparer les postes et les serveurs, puis organiser l’accès distant et contrôler les flux entre segments.</p>
 
               <p class="showcase-detail">La fiche explique comment vérifier à la fois un accès attendu et un accès qui doit rester bloqué.</p>
@@ -313,7 +325,7 @@
             <article id="projet-sql" class="showcase-card" aria-labelledby="titre-sql">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6C4 1 20 1 20 6S4 11 4 6V18C4 23 20 23 20 18V6M4 12C4 17 20 17 20 12"/></svg>Travaux pratiques</p>
               <h4 id="titre-sql">SQL Server et réseaux Cisco</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-12-08">8 déc. 2026</time></span></p>
+              <p class="project-date"><span>Cisco · Été 2025</span><span>SQL · Nov. – déc. 2025</span><span class="project-date-update">GitHub · <time datetime="2026-12-08">8 déc. 2026</time></span></p>
               <p class="showcase-brief">Deux familles de laboratoires : protéger une base de données et organiser la circulation sur un réseau Cisco.</p>
 
               <p class="showcase-detail">Distinguer réplication et sauvegarde côté SQL, puis vérifier la connectivité autorisée côté réseau.</p>
@@ -332,7 +344,7 @@
             <article id="projet-zabbix" class="showcase-card" aria-labelledby="titre-zabbix">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Supervision</p>
               <h4 id="titre-zabbix">Zabbix : surveiller les hôtes du labo</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-01-25">25 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-08">8 déc. 2026</time></span></p>
+              <p class="project-date"><span>Lab documenté · Janv. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-01-25">25 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-08">8 déc. 2026</time></span></p>
               <p class="showcase-brief">Suivre des serveurs et un pare-feu depuis un tableau de supervision, au lieu d’attendre un signalement.</p>
 
               <p class="showcase-detail">La capture montre les hôtes du laboratoire dans Zabbix. Le dépôt présente également les déclencheurs et les alertes.</p>
@@ -346,7 +358,7 @@
             <article id="projet-mini-soc" class="showcase-card project-draft" aria-labelledby="titre-mini-soc">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6m-14-11h6m-3-3v6"/></svg>Dossier en cours</p>
               <h4 id="titre-mini-soc">Mini-SOC : du signal à l’analyse</h4>
-              <p class="project-date"><span>Dossier ouvert <time datetime="2026-01-26">26 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-08">8 déc. 2026</time></span></p>
+              <p class="project-date"><span>Travaux pratiques · Janv. – févr. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-01-26">26 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-08">8 déc. 2026</time></span></p>
               <p class="showcase-brief">Relier une capture réseau et des journaux pour expliquer un événement et consigner une chronologie.</p>
 
               <p class="showcase-detail">La démarche est publiée. Un cas anonymisé étayé par des captures reste à documenter.</p>
@@ -360,7 +372,7 @@
             <article id="projet-durcissement" class="showcase-card" aria-labelledby="titre-durcissement">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6ZM8 12l3 3 5-6"/></svg>Sécurité des services</p>
               <h4 id="titre-durcissement">Durcir un serveur web et de messagerie</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-01-27">27 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-08">8 déc. 2026</time></span></p>
+              <p class="project-date"><span>Travaux pratiques · Déc. 2025 – janv. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-01-27">27 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-08">8 déc. 2026</time></span></p>
               <p class="showcase-brief">Examiner la configuration NGINX et Postfix sous Debian : TLS, journalisation et contrôle des accès.</p>
 
               <p class="showcase-detail">Le dossier sépare les réglages visibles des validations à faire, notamment SASL et l’activation de la limitation de débit.</p>
@@ -379,7 +391,7 @@
             <article id="projet-mediawiki" class="showcase-card" aria-labelledby="titre-mediawiki">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3ZM7 9l3 3-3 3m6 0h4"/></svg>Automatisation · Démo interactive</p>
               <h4 id="titre-mediawiki">Contrôleur Ansible : déployer MediaWiki</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-01-26">26 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-09">9 déc. 2026</time></span></p>
+              <p class="project-date"><span>Travaux pratiques · Nov. 2025</span><span class="project-date-update">GitHub · <time datetime="2026-01-26">26 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-09">9 déc. 2026</time></span></p>
               <p class="showcase-brief">Préparer Apache/PHP et MariaDB sur des serveurs distincts depuis un contrôleur Ansible.</p>
 
               <p class="showcase-detail">Dans la démo, teste les hôtes, prévisualise les changements et relance le playbook pour comprendre <code>changed=0</code>. Le kit Windows exécute vraiment Ansible sous WSL sur deux cibles locales; le projet d’origine décrit le déploiement sur deux serveurs Debian.</p>
@@ -395,7 +407,7 @@
             <article id="projet-secureadmin" class="showcase-card" aria-labelledby="titre-secureadmin">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2a7 6 0 0 1 10-5m1 4 3 3 5-7"/></svg>Administration TI · Démo interactive</p>
               <h4 id="titre-secureadmin">SecureAdmin : rôles, règles et journal d’audit</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-01-26">26 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-09">9 déc. 2026</time></span></p>
+              <p class="project-date"><span>Conception · Juin 2025</span><span class="project-date-update">GitHub · <time datetime="2026-01-26">26 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-09">9 déc. 2026</time></span></p>
               <p class="showcase-brief">Connecte-toi en administrateur ou en lecteur et observe ce que chaque profil peut faire. Ajoute une règle fictive et retrouve l’action dans le journal.</p>
 
               <p class="showcase-detail">La démo Windows conserve les exercices localement dans SQLite. Le projet de bureau d’origine utilise PyQt5 et PostgreSQL. Aucun pare-feu réel n’est modifié.</p>
@@ -411,7 +423,7 @@
             <article id="projet-intranet" class="showcase-card" aria-labelledby="titre-intranet">
               <p class="showcase-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg>Application locale · Version Windows disponible</p>
               <h4 id="titre-intranet">Elbaraa : annuaire et messagerie scolaire</h4>
-              <p class="project-date"><span>Documenté le <time datetime="2026-01-25">25 janv. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-09">9 déc. 2026</time></span></p>
+              <p class="project-date"><span>Prototype · Janv. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-01-25">25 janv. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-09">9 déc. 2026</time></span></p>
               <p class="showcase-brief">Annuaire des élèves, des parents et des enseignantes : importe les fiches par CSV, prépare un courriel individuel et vérifie le destinataire avant l’envoi.</p>
 
               <p class="showcase-detail">La version Windows est autonome, avec guide et données fictives. L’ancien prototype Flask reste documenté séparément dans le dépôt.</p>
@@ -441,7 +453,7 @@
           <div class="atelier-copy">
           <p class="showcase-kicker">Projet personnel · Simulateur en français</p>
           <h3 id="atelier-ti-titre">Atelier TI</h3>
-              <p class="project-date"><span>Documenté le <time datetime="2026-12-06">6 déc. 2026</time></span><span class="project-date-update">Mis à jour le <time datetime="2026-12-07">7 déc. 2026</time></span></p>
+              <p class="project-date"><span>Projet personnel · Déc. 2026</span><span class="project-date-update">GitHub · <time datetime="2026-12-06">6 déc. 2026</time></span><span class="project-date-update">Révision · <time datetime="2026-12-07">7 déc. 2026</time></span></p>
           <p>Prends un ticket comme au centre de services : pose ton diagnostic, corrige la panne sur un poste simulé et valide la résolution. Commencez par le Wi-Fi, l’impression ou un dossier partagé, puis ouvrez la base de dépannage ou les dialogues en anglais.</p>
           <div class="atelier-actions"><a id="accueil-atelier" class="btn" href="atelier-ti/">Ouvrir l’Atelier TI</a>
           <a class="showcase-link" href="atelier-ti/exercices.html">Exercices et corrigés</a><a class="showcase-link" href="atelier-ti/depannage.html">Base de dépannage</a><a class="showcase-link" href="atelier-ti/lexique-it.html#dialogues">Dialogues en anglais</a></div>
