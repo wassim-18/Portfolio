@@ -47,6 +47,11 @@ footer a{display:block;padding:.5rem 0}
  .flow{flex-direction:column;gap:.25rem}.flow span{transform:rotate(90deg)}.flow b{width:100%}
 }
 @media print{body,header,header p,.tag,header a{background:white;color:black;font-size:10pt}nav,svg{display:none}section,footer{border:0;padding:.5rem;margin:0}h2,h3{break-after:avoid}tr,figure,aside{break-inside:avoid}thead{color:black}}
+.updated{color:#4c5478;font-size:.9rem;margin-top:-.3rem}
+details{border:1px solid #dcdff0;border-radius:.65rem;padding:.7rem 1rem;margin:.65rem 0;background:#f7f7ff}
+summary{font-weight:650;cursor:pointer;color:#403393}
+details p{margin:.65rem 0 .2rem}
+#reseau h3{scroll-margin:1rem}
 </style>
 </head>
 <body id="haut">
@@ -64,7 +69,7 @@ footer a{display:block;padding:.5rem 0}
 </div></header>
 <main class="wrap">
 <nav aria-label="Sommaire de la fiche">
-<a href="#architecture">1 · Architecture</a><a href="#calcul">2 · Calcul</a><a href="#reseau">3 · Réseau</a><a href="#revision">Révision express</a>
+<a href="#architecture">1 · Architecture</a><a href="#calcul">2 · Calcul</a><a href="#reseau">3 · Réseau</a><a href="#exercices-reseau">QCM réseau</a><a href="#revision">Révision express</a>
 </nav>
 <section id="architecture">
 <h2><span>01</span> Architecture Azure</h2>
@@ -97,16 +102,59 @@ footer a{display:block;padding:.5rem 0}
 </section>
 <section id="reseau">
 <h2><span>03</span> Réseau Azure</h2>
-<ul>
-<li><strong>VNet et sous-réseaux :</strong> espace d’adressage privé découpé en segments. Le <strong>peering</strong> permet à deux VNet de communiquer via le réseau de Microsoft.</li>
-<li><strong>NSG :</strong> règles qui autorisent ou bloquent les flux réseau. Mettre deux ressources dans des sous-réseaux distincts ne suffit pas à bloquer leurs échanges.</li>
-<li><strong>Point de terminaison privé :</strong> donne à un service compatible une adresse IP privée dans un VNet. La désactivation de l’accès public se configure séparément.</li>
-<li><strong>Passerelle VPN :</strong> le <em>point à site</em> relie un appareil au réseau Azure ; le <em>site à site</em> relie deux réseaux via un tunnel chiffré sur Internet.</li>
-<li><strong>ExpressRoute :</strong> connexion privée via un fournisseur de connectivité, sans transit par l’Internet public.</li>
-<li><strong>Azure DNS :</strong> héberge des zones DNS publiques ou privées. Le DNS résout un nom ; il n’accorde pas l’accès à la ressource.</li>
-</ul>
-<aside><strong>Exemple.</strong> Les parents accèdent au portail web par Internet. L’application peut joindre la base de données par un point de terminaison privé, sans exposer la base directement au public.</aside>
-<p><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/">Approfondir le réseau sur Microsoft Learn</a></p>
+<p class="updated">Fiche complétée le <time datetime="2026-12-30">30 décembre 2026</time> · Notions AZ-900 et exercices de révision</p>
+<h3 id="vnet">1. Réseau virtuel, segmentation et routage</h3>
+<p>Un <strong>VNet</strong> (Virtual Network) fournit un espace réseau logique dans Azure. Un <strong>subnet</strong> est une subdivision de cet espace d’adressage. Dans le même VNet, Azure route par défaut entre les sous-réseaux : une segmentation d’adresses n’est pas une isolation de sécurité.</p>
+<figure><figcaption><strong>Exemple de topologie (schéma pédagogique)</strong></figcaption><div class="flow"><b>VNet 10.0.0.0/16</b><span aria-hidden="true">→</span><b>Web 10.0.1.0/24</b><span aria-hidden="true">↔</span><b>Data 10.0.2.0/24</b></div><p>Pour limiter les échanges, définir les règles NSG appropriées. Les règles et les routes sont deux mécanismes distincts.</p></figure>
+<table><thead><tr><th scope="col">Notion</th><th scope="col">À retenir</th></tr></thead><tbody>
+<tr><th scope="row">VNet Peering</th><td>Connecte deux VNet non chevauchants via le réseau privé Microsoft, y compris entre régions. Pas besoin de passerelle VPN pour le peering lui-même.</td></tr>
+<tr><th scope="row">Route Table / UDR</th><td>Personnalise le chemin des flux : par exemple, rediriger le trafic d’un subnet vers une appliance de sécurité.</td></tr>
+<tr><th scope="row">BGP</th><td>Échange des routes dynamiquement entre réseaux, notamment avec VPN Gateway et ExpressRoute.</td></tr>
+</tbody></table>
+<h3 id="filtrage">2. Sécurité du réseau : NSG, ASG et Azure Firewall</h3>
+<table><thead><tr><th scope="col">Service</th><th scope="col">Fonction et exemple</th></tr></thead><tbody>
+<tr><th scope="row">NSG</th><td>Network Security Group : règles entrantes et sortantes par source, destination, protocole et port. S’applique à un sous-réseau ou une interface réseau. Exemple : autoriser TCP 443 depuis une source approuvée.</td></tr>
+<tr><th scope="row">ASG</th><td>Application Security Group : regroupe les interfaces réseau selon leur rôle (Web, App, Data), puis permet de désigner ces groupes dans les règles NSG. Ne filtre pas à lui seul.</td></tr>
+<tr><th scope="row">Azure Firewall</th><td>Pare-feu géré permettant le filtrage et la journalisation de flux centralisés. Peut protéger plusieurs VNet si leurs flux passent par le pare-feu avec la topologie et le routage appropriés.</td></tr>
+<tr><th scope="row">DDoS Protection</th><td>Atténue des attaques de déni de service au niveau réseau visant les ressources publiques prises en charge. Ne remplace ni un NSG ni un WAF.</td></tr>
+</tbody></table>
+<aside><strong>Repère :</strong> UDR = chemin ; ASG = regroupement ; NSG = règles de filtrage ; Azure Firewall = protection centralisée ; DDoS Protection = atténuation des saturations réseau.</aside>
+<h3 id="endpoints">3. Accès aux services : Public, Service et Private Endpoint</h3>
+<table><thead><tr><th scope="col">Type</th><th scope="col">Différence</th></tr></thead><tbody>
+<tr><th scope="row">Public Endpoint</th><td>Le service possède un point d’accès public ; les permissions et règles réseau régissent ce qui est accessible.</td></tr>
+<tr><th scope="row">Service Endpoint</th><td>Étend l’identité d’un subnet à un service Azure compatible et permet de restreindre son accès à des subnets approuvés. Le service conserve son endpoint public.</td></tr>
+<tr><th scope="row">Private Endpoint</th><td>Attribue une adresse IP privée dans le VNet pour joindre une ressource compatible via Private Link. Désactiver l’accès public séparément et configurer la résolution DNS privée appropriée si nécessaire.</td></tr>
+</tbody></table>
+<h3 id="vpn">4. VPN Gateway et ExpressRoute</h3>
+<p>Le VPN établit un tunnel chiffré sur Internet pour rejoindre un réseau privé.</p>
+<table><thead><tr><th scope="col">Connexion</th><th scope="col">Exemple</th></tr></thead><tbody>
+<tr><th scope="row">Point-to-Site (P2S)</th><td>Un ordinateur portable se connecte au VNet Azure.</td></tr>
+<tr><th scope="row">Site-to-Site (S2S)</th><td>Le réseau d’une entreprise se connecte à un VNet Azure.</td></tr>
+<tr><th scope="row">VNet-to-VNet</th><td>Deux VNet sont reliés via des passerelles VPN et un tunnel chiffré.</td></tr>
+<tr><th scope="row">ExpressRoute</th><td>Circuit de connectivité privée entre un réseau local et Microsoft, sans passer par l’Internet public. Débit et latence plus prévisibles ; le chiffrement doit être considéré séparément.</td></tr>
+</tbody></table>
+<figure><figcaption><strong>VPN site à site : identifier les deux côtés</strong></figcaption><div class="flow"><b>Routeur de l’entreprise<br>Local Network Gateway (représentation)</b><span aria-hidden="true">↔</span><b>Tunnel VPN<br>Internet chiffré</b><span aria-hidden="true">↔</span><b>Azure<br>Virtual Network Gateway</b></div><p>Le <strong>Local Network Gateway</strong> représente le site local et ses préfixes IP dans Azure. Le <strong>Virtual Network Gateway</strong> termine la connexion côté Azure, dans un sous-réseau dédié nommé <code>GatewaySubnet</code>. Une ressource Connection relie les deux.</p></figure>
+<ul><li><strong>Policy-based :</strong> sélection du trafic par politiques d’adresses.</li><li><strong>Route-based :</strong> sélection du tunnel via routes, plus flexible pour les architectures complexes.</li><li><strong>Actif/passif :</strong> une instance de secours prend le relais. <strong>Actif/actif :</strong> plusieurs tunnels peuvent être utilisés simultanément avec une configuration adaptée.</li></ul>
+<h3 id="dns">5. Azure DNS, Traffic Manager et CDN</h3>
+<table><thead><tr><th scope="col">Technologie</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr><th scope="row">Azure DNS public</th><td>Hébergement de zones et enregistrements DNS publics. Le service ne vend pas directement de noms de domaine.</td></tr>
+<tr><th scope="row">Azure Private DNS</th><td>Résolution de noms internes depuis les réseaux virtuels liés à la zone privée.</td></tr>
+<tr><th scope="row">Traffic Manager</th><td>Oriente les nouvelles résolutions DNS vers un endpoint approprié en fonction d’une méthode de routage et de l’état des endpoints. Ne met pas les fichiers en cache ; ne débloque pas les ports.</td></tr>
+<tr><th scope="row">CDN (Content Delivery Network)</th><td>Rapproche des copies du contenu des visiteurs grâce à des emplacements de cache distribués. Azure Front Door peut notamment fournir des capacités de cache et de livraison globale.</td></tr>
+</tbody></table>
+<aside><strong>Mémo :</strong> CDN = rapproche le contenu (images, vidéos). Traffic Manager = choisit la destination du trafic via DNS. Un basculement DNS peut être retardé par la mise en cache.</aside>
+<h3 id="exercices-reseau">6. Exercices de révision sans notes</h3>
+<p>Scénarios originaux de préparation. Ouvrez la réponse après avoir choisi le service et expliqué votre raisonnement.</p>
+<details><summary>1. Le routeur VPN physique est dans un bureau à Laval. Quel objet Azure le représente ?</summary><p><strong>Local Network Gateway.</strong> Le Virtual Network Gateway se trouve côté Azure.</p></details>
+<details><summary>2. Deux VM sont dans deux subnets du même VNet. Comment empêcher leur communication ?</summary><p>Des règles NSG adaptées. Les subnets ne sont pas isolés par défaut ; un VNet distinct non interconnecté est une autre possibilité.</p></details>
+<details><summary>3. Comment regrouper des interfaces de VM web sans écrire chaque IP dans les règles ?</summary><p>Un ASG utilisé comme source ou destination dans des règles NSG.</p></details>
+<details><summary>4. Quelle connexion évite l’Internet public entre les bureaux et Azure ?</summary><p>ExpressRoute. Un VPN site à site utilise un tunnel chiffré sur Internet.</p></details>
+<details><summary>5. Comment accéder à Azure SQL via une IP privée sans exposer le service publiquement ?</summary><p>Private Endpoint, résolution DNS et désactivation de l’accès public de la base.</p></details>
+<details><summary>6. Quelle protection atténue une attaque qui cherche à saturer un endpoint public ?</summary><p>Azure DDoS Protection, pour les attaques réseau sur ressources prises en charge.</p></details>
+<details><summary>7. Le site est lent pour charger des images à l’étranger ; un autre besoin est le basculement DNS entre deux serveurs. Quels services utiliser ?</summary><p>CDN pour la livraison des images ; Traffic Manager pour sélectionner le serveur via DNS.</p></details>
+<details><summary>8. Les clients doivent résoudre un nom interne sans publication DNS Internet. Quel service ?</summary><p>Azure Private DNS, avec zone liée au VNet.</p></details>
+<h3>Sources officielles</h3>
+<ul><li><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/">Microsoft Learn — module Réseau Azure</a></li><li><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/3-virtual-private-networks">VPN</a> · <a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/4-expressroute">ExpressRoute</a> · <a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/5-domain-name-system">DNS</a></li><li><a href="https://learn.microsoft.com/azure/networking/design-guide/network-application-security-groups">NSG et ASG</a> · <a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings">Paramètres VPN Gateway</a></li><li><a href="https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview">Traffic Manager</a> · <a href="https://learn.microsoft.com/azure/frontdoor/front-door-lb-with-azure-app-delivery-suite">Front Door et services de répartition du trafic</a> · <a href="https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview">DDoS Protection</a></li></ul>
 </section>
 <section id="revision">
 <h2>Révision express</h2>
