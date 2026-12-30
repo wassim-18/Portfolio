@@ -18,7 +18,9 @@ Ces exercices ont été réalisés dans le simulateur WinLab. Les captures indiq
 | [11 · Bureau à distance inaccessible](https://wassim-18.github.io/Portfolio/lab-windows-server.html#lab-11) | Examiner le profil du pare-feu et le blocage RDP. Le premier objectif est confirmé. Le rétablissement de la connexion reste à vérifier. | [Capture du blocage](winlab-11-rdp-blocage.webp) · [Diagnostic](winlab-firewall.md) |
 | [12 · Serveur de fichiers](https://wassim-18.github.io/Portfolio/lab-windows-server.html#lab-12) | Préparer un volume ReFS, étendre Archive et configurer un partage à accès restreint. Les six objectifs sont validés en simulation. | [Résultat 6/6](winlab-12-validation.webp) · [Procédure](winlab-file-server.md) |
 
-[Parcourir le journal Windows Server](https://wassim-18.github.io/Portfolio/lab-windows-server.html) · [Consulter les fiches GPO](https://wassim-18.github.io/Portfolio/fiches-gpo.html)
+[Parcourir le journal Windows Server](https://wassim-18.github.io/Portfolio/lab-windows-server.html) · [Consulter les fiches GPO](https://wassim-18.github.io/Portfolio/fiches-gpo.html) · [Projet de sécurisation Windows avec GPO](https://wassim-18.github.io/Portfolio/securisation-entreprise-gpo.html)
+
+Lab 13 : Group Policy, 8/8 objectifs validés dans WinLab. Le guide de durcissement propose dix familles de GPO, avec chemins, visuels pédagogiques et tests à reproduire.
 
 ## Soutien aux utilisateurs
 
