@@ -60,7 +60,7 @@ details p{margin:.65rem 0 .2rem}
 <p class="tag">AZ-900 · Cours 2 · En préparation</p>
 <h1>Architecture et premiers services Azure</h1>
 <p>Fiche de révision de Wassim Ben Younes</p>
-<p>Du serveur au réseau privé, suivez le cas fictif d’un portail de garderie. Module 1 : architecture. Module 2 : calcul. Module 3 : réseau.</p>
+<p>Du serveur au réseau privé, suivez le cas fictif d’un portail de garderie. Architecture, calcul, réseau, stockage, identité et sécurité : les cinq modules du cours 2.</p>
 <svg viewBox="0 0 240 210" aria-hidden="true" fill="none" stroke="#8ff6e3" stroke-width="4" stroke-linejoin="round">
 <path d="M65 99a30 30 0 0 1-1-60 52 52 0 0 1 98 9 26 26 0 1 1 5 51Z" fill="#333180"/>
 <path d="M117 99v65m-74 0v-33h148v33"/>
@@ -69,7 +69,7 @@ details p{margin:.65rem 0 .2rem}
 </div></header>
 <main class="wrap">
 <nav aria-label="Sommaire de la fiche">
-<a href="#architecture">1 · Architecture</a><a href="#calcul">2 · Calcul</a><a href="#reseau">3 · Réseau</a><a href="#exercices-reseau">QCM réseau</a><a href="#revision">Révision express</a>
+<a href="#architecture">1 · Architecture</a><a href="#calcul">2 · Calcul</a><a href="#reseau">3 · Réseau</a><a href="#exercices-reseau">QCM réseau</a><a href="#stockage">4 · Stockage</a><a href="#exercices-stockage">QCM stockage</a><a href="#identite">5 · Identité et sécurité</a><a href="#exercices-identite">QCM identité</a><a href="#revision">Révision express</a>
 </nav>
 <section id="architecture">
 <h2><span>01</span> Architecture Azure</h2>
@@ -156,10 +156,99 @@ details p{margin:.65rem 0 .2rem}
 <h3>Sources officielles</h3>
 <ul><li><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/">Microsoft Learn — module Réseau Azure</a></li><li><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/3-virtual-private-networks">VPN</a> · <a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/4-expressroute">ExpressRoute</a> · <a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-networking-services/5-domain-name-system">DNS</a></li><li><a href="https://learn.microsoft.com/azure/networking/design-guide/network-application-security-groups">NSG et ASG</a> · <a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings">Paramètres VPN Gateway</a></li><li><a href="https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview">Traffic Manager</a> · <a href="https://learn.microsoft.com/azure/frontdoor/front-door-lb-with-azure-app-delivery-suite">Front Door et services de répartition du trafic</a> · <a href="https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview">DDoS Protection</a></li></ul>
 </section>
+<section id="stockage">
+<h2><span>04</span> Services de stockage Azure</h2>
+<p class="updated">Fiche complétée le <time datetime="2026-12-31">31 décembre 2026</time> · Révision AZ-900</p>
+<h3>1. Choisir un service de stockage</h3>
+<table><thead><tr><th scope="col">Service</th><th scope="col">Usage</th></tr></thead><tbody>
+<tr><th scope="row">Blob Storage</th><td>Objets non structurés : images, fichiers PDF, vidéos, sauvegardes et archives.</td></tr>
+<tr><th scope="row">Azure Files</th><td>Partages de fichiers gérés, accessibles par SMB ou NFS selon la configuration. Exemple : lecteur réseau partagé par une équipe.</td></tr>
+<tr><th scope="row">Queue Storage</th><td>Messages en attente de traitement asynchrone entre composants d’une application.</td></tr>
+<tr><th scope="row">Table Storage</th><td>Données structurées non relationnelles de type clé/valeur, avec propriétés flexibles.</td></tr>
+<tr><th scope="row">Azure Managed Disks</th><td>Disques attachés aux machines virtuelles. Le stockage reste facturé quand une VM est désallouée ; le calcul ne l’est plus.</td></tr>
+</tbody></table>
+<p>Le compte de stockage constitue un espace de noms pour les services compatibles. Son nom doit être unique globalement, contenir 3 à 24 caractères et uniquement des lettres minuscules et des chiffres.</p>
+<h3>2. Redondance : où sont conservées les copies ?</h3>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Protection et accès</th></tr></thead><tbody>
+<tr><th scope="row">LRS</th><td>Trois copies synchrones dans un emplacement physique de la région principale.</td></tr>
+<tr><th scope="row">ZRS</th><td>Copies synchrones dans trois zones de disponibilité de la région principale ; protège d'une panne de zone.</td></tr>
+<tr><th scope="row">GRS</th><td>LRS dans la région principale et réplication asynchrone vers une région secondaire ; LRS dans cette région.</td></tr>
+<tr><th scope="row">GZRS</th><td>ZRS dans la région principale et réplication asynchrone vers une région secondaire ; LRS dans cette région.</td></tr>
+<tr><th scope="row">RA-GRS / RA-GZRS</th><td>Variantes permettant également de lire sur l’endpoint secondaire avant un basculement. Les données peuvent y être légèrement en retard.</td></tr>
+</tbody></table>
+<aside><strong>Repère :</strong> L = local, Z = zones, G = géographique, RA = accès en lecture à la région secondaire. La redondance ne remplace pas une stratégie de sauvegarde.</aside>
+<h3>3. Niveaux d’accès Blob</h3>
+<table><thead><tr><th scope="col">Niveau</th><th scope="col">Choix selon la fréquence d’accès</th></tr></thead><tbody>
+<tr><th scope="row">Hot (chaud)</th><td>Consultation fréquente : stockage plus coûteux, accès moins coûteux.</td></tr>
+<tr><th scope="row">Cool (frais)</th><td>Consultation occasionnelle, données en ligne et immédiatement accessibles.</td></tr>
+<tr><th scope="row">Cold (froid)</th><td>Consultation rare, accès en ligne immédiat, coûts de récupération plus élevés.</td></tr>
+<tr><th scope="row">Archive</th><td>Conservation longue durée ; nécessite une réhydratation avant lecture, pouvant prendre plusieurs heures.</td></tr>
+</tbody></table>
+<p>Premium correspond à des offres de stockage à hautes performances, pas à un niveau de fréquence d’accès interchangeable avec Cold ou Archive. Les options admissibles dépendent du type de compte et du service. Une règle de cycle de vie peut déplacer les blobs vers un niveau moins coûteux.</p>
+<h3>4. Déplacer et synchroniser des données</h3>
+<ul><li><strong>AzCopy :</strong> copie de fichiers et d’objets en ligne de commande.</li><li><strong>Azure Storage Explorer :</strong> interface graphique pour gérer les données.</li><li><strong>Azure File Sync :</strong> synchronise les partages Windows Server et Azure Files ; la hiérarchisation cloud conserve localement les fichiers utilisés souvent, et rappelle les autres à la demande.</li><li><strong>Azure Data Box :</strong> transfert de gros volumes par un appareil physique lorsque le réseau n'est pas adapté.</li><li><strong>Azure Migrate :</strong> évaluation et migration de charges de travail et de serveurs vers Azure.</li></ul>
+<figure><figcaption><strong>Exemple fictif : portail de garderie</strong></figcaption><div class="flow"><b>Fichiers locaux</b><span aria-hidden="true">↔</span><b>Azure File Sync</b><span aria-hidden="true">↔</span><b>Azure Files</b></div><p>Les documents de travail restent accessibles depuis le serveur local, tandis que les photos du portail peuvent être stockées dans Blob Storage. Une stratégie de sauvegarde et des droits adaptés restent nécessaires.</p></figure>
+<h3 id="exercices-stockage">5. Exercices de révision</h3>
+<details><summary>1. Un lecteur réseau Windows partagé sans serveur de fichiers à administrer : quel service choisir ?</summary><p>Azure Files, via un partage SMB compatible.</p></details>
+<details><summary>2. Le compte doit résister à une panne de zone et permettre la lecture depuis la région secondaire. Quelle redondance ?</summary><p>RA-GZRS, lorsque cette option est prise en charge.</p></details>
+<details><summary>3. Des archives rarement lues doivent rester immédiatement disponibles. Cold ou Archive ?</summary><p>Cold : les données restent en ligne ; Archive impose une réhydratation.</p></details>
+<details><summary>4. Déplacer un grand volume de données avec une connexion Internet insuffisante ?</summary><p>Azure Data Box. Pour une copie en ligne de commande, AzCopy.</p></details>
+<details><summary>5. Une VM est désallouée. Les disques sont-ils gratuits ?</summary><p>Non. Les frais de calcul cessent, mais les disques managés restent facturés.</p></details>
+<p><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-storage-services/">Microsoft Learn — Services de stockage Azure</a></p>
+</section>
+<section id="identite">
+<h2><span>05</span> Identité, accès et sécurité Azure</h2>
+<p class="updated">Fiche complétée le <time datetime="2026-12-31">31 décembre 2026</time> · Révision AZ-900</p>
+<h3 id="annuaires">1. Comprendre les annuaires et l’identité hybride</h3>
+<table><thead><tr><th scope="col">Service</th><th scope="col">Rôle dans une entreprise</th></tr></thead><tbody>
+<tr><th scope="row">AD DS local</th><td>Annuaire Windows Server avec domaines, OU, GPO, contrôleurs de domaine et protocoles LDAP/Kerberos. Les administrateurs gèrent l’infrastructure locale.</td></tr>
+<tr><th scope="row">Microsoft Entra ID</th><td>Annuaire d’identités cloud : utilisateurs, groupes, applications et appareils. Authentification moderne pour Microsoft 365, Azure et applications compatibles. Ce n’est pas un domaine AD DS traditionnel avec OU et GPO.</td></tr>
+<tr><th scope="row">Microsoft Entra Connect Sync</th><td>Synchronise les objets d’un AD DS local vers Entra ID pour une identité hybride. L’entreprise évite de gérer un second compte indépendant pour chaque salarié. Selon la méthode d’authentification, le hachage du mot de passe peut être synchronisé.</td></tr>
+<tr><th scope="row">Microsoft Entra Domain Services</th><td>Service de domaine managé dans Azure : jointure au domaine, LDAP, Kerberos, NTLM et stratégies de groupe prises en charge. Microsoft gère les contrôleurs de domaine. Utile pour les applications anciennes ; ne reproduit pas toutes les fonctions d’un AD DS administré localement.</td></tr>
+<tr><th scope="row">Microsoft Entra External ID (B2B)</th><td>Accès des partenaires et consultants invités avec leur identité existante ; les autorisations sont attribuées par l’entreprise qui les invite.</td></tr>
+</tbody></table>
+<figure><figcaption><strong>Exemple fictif : une entreprise conserve son AD DS et adopte Microsoft 365</strong></figcaption><div class="flow"><b>AD DS local<br>Utilisateurs et groupes</b><span aria-hidden="true">→</span><b>Entra Connect Sync</b><span aria-hidden="true">→</span><b>Microsoft Entra ID<br>Microsoft 365 et Azure</b></div><p>Les employés utilisent leur identité professionnelle. Si une application déployée dans Azure exige LDAP ou Kerberos et un domaine managé, Entra Domain Services répond à ce besoin distinct.</p></figure>
+<h3 id="authentification">2. Authentification, accès conditionnel et SSO</h3>
+<p><strong>Authentification :</strong> vérifier qui se connecte. <strong>Autorisation :</strong> déterminer ce que cette identité peut faire.</p>
+<ul><li><strong>SSO (Single Sign-On) :</strong> utiliser une session d’identité pour accéder à plusieurs applications compatibles.</li><li><strong>MFA :</strong> demander au moins deux types de facteurs différents : quelque chose que l’on connaît (mot de passe ou PIN), possède (clé de sécurité ou appareil) ou est (biométrie). Mot de passe + question secrète ne constitue pas deux facteurs distincts.</li><li><strong>Sans mot de passe :</strong> méthodes telles que les clés de sécurité/passkeys et Windows Hello Entreprise, selon la configuration.</li><li><strong>Conditional Access :</strong> évalue les signaux du contexte (utilisateur, localisation, appareil, risque, application) et applique une décision comme imposer le MFA ou refuser l’accès. Il ne confère pas de droits de modification Azure.</li></ul>
+<h3 id="rbac">3. Azure RBAC : qui peut faire quoi et où ?</h3>
+<div class="flow"><b>Identité<br>Utilisateur ou groupe</b><span aria-hidden="true">+</span><b>Rôle<br>Permissions</b><span aria-hidden="true">+</span><b>Portée<br>Scope</b></div>
+<table><thead><tr><th scope="col">Rôle intégré</th><th scope="col">Permissions de gestion</th></tr></thead><tbody>
+<tr><th scope="row">Owner</th><td>Gérer les ressources et attribuer des rôles.</td></tr>
+<tr><th scope="row">Contributor</th><td>Créer, modifier et supprimer les ressources, mais ne peut pas attribuer de rôles Azure RBAC.</td></tr>
+<tr><th scope="row">Reader</th><td>Consulter la configuration des ressources sans les modifier.</td></tr>
+<tr><th scope="row">User Access Administrator</th><td>Gérer l’accès aux ressources Azure.</td></tr>
+</tbody></table>
+<p>La portée peut être un groupe d’administration, un abonnement, un groupe de ressources ou une ressource. Les attributions applicables sont héritées et cumulatives, sauf restrictions distinctes. Les rôles d’annuaire Microsoft Entra ne sont pas les rôles de gestion des ressources Azure.</p>
+<aside><strong>Cas RH :</strong> Reader sur l’abonnement + Contributor sur RG-RH permet de lire les autres groupes et de gérer RG-RH, sans modifier les autres. Inversement, Contributor sur l’abonnement + Reader sur RG-RH n’annule pas le droit de modification hérité. Pour limiter un technicien à la gestion des seules VM RH, préférer un rôle adapté tel que Virtual Machine Contributor à la portée strictement nécessaire.</aside>
+<p>Un rôle du plan de gestion ne donne pas nécessairement accès aux données : lire la configuration d'un coffre Key Vault ne permet pas de lire les valeurs de ses secrets.</p>
+<h3 id="identites-managees">4. Identités managées et Azure Key Vault</h3>
+<p><strong>Key Vault</strong> est un coffre numérique pour les secrets (mots de passe, clés d’API), les clés cryptographiques et les certificats. Une application peut utiliser une identité managée au lieu de conserver des identifiants dans son code.</p>
+<table><thead><tr><th scope="col">Type d’identité</th><th scope="col">Cycle de vie</th></tr></thead><tbody>
+<tr><th scope="row">System-assigned</th><td>Identité attachée à une ressource unique ; elle disparaît avec cette ressource.</td></tr>
+<tr><th scope="row">User-assigned</th><td>Identité créée comme ressource indépendante, associable à plusieurs applications compatibles ; elle survit à la suppression de l’une d’elles.</td></tr>
+</tbody></table>
+<figure><figcaption><strong>Scénario technique : une application sur une VM lit un secret</strong></figcaption><div class="flow"><b>VM Azure<br>Identité managée</b><span aria-hidden="true">→</span><b>Entra ID<br>Jeton d’accès</b><span aria-hidden="true">→</span><b>Key Vault<br>Vérification RBAC</b></div><ol><li>Activer ou associer une identité managée à la VM.</li><li>Dans un coffre utilisant Azure RBAC, attribuer le rôle <code>Key Vault Secrets User</code> à cette identité, à la portée appropriée.</li><li>L’application demande un jeton via le service de métadonnées Azure (IMDS sur la VM, <code>169.254.169.254</code>), généralement au moyen du SDK Azure Identity.</li><li>Elle présente le jeton à Key Vault sur HTTPS ; le coffre vérifie l’accès aux données et les restrictions réseau.</li></ol><p>Une identité valide ne suffit pas : un refus 403 peut indiquer des permissions manquantes ou une restriction réseau. Vérifier les rôles effectifs, le modèle d'autorisation et la connectivité. Lorsque la base de données prend en charge Entra ID, une identité managée peut aussi l'authentifier directement sans mot de passe.</p></figure>
+<h3 id="protection">5. Zero Trust, défense en profondeur et Defender</h3>
+<ul><li><strong>Zero Trust :</strong> vérifier explicitement chaque accès, appliquer le moindre privilège, partir du principe qu’une compromission est possible. Le réseau interne n’est pas une preuve de confiance.</li><li><strong>Défense en profondeur :</strong> combiner plusieurs couches de contrôle, de la sécurité physique à la protection des données, en passant par l’identité, le périmètre, le réseau, les systèmes et les applications.</li><li><strong>Chiffrement :</strong> protéger les données au repos et en transit. Les clés gérées par Microsoft ou par le client dépendent du service et des exigences ; Key Vault contribue à la gestion des clés et secrets.</li><li><strong>Microsoft Defender for Cloud :</strong> évaluer la posture de sécurité, identifier des configurations à risque, recommander des remédiations et, selon les plans activés, détecter des menaces sur les charges de travail.</li></ul>
+<aside><strong>À distinguer :</strong> MFA sécurise la connexion ; Conditional Access décide des conditions d’accès ; RBAC fixe les autorisations des ressources ; Key Vault protège les secrets ; Defender for Cloud évalue et aide à protéger les ressources. Azure Policy, étudiée dans le prochain cours, contrôle leur conformité aux règles de gouvernance.</aside>
+<h3 id="exercices-identite">6. Exercices de révision sans notes</h3>
+<p>Scénarios d’entraînement originaux : déterminer le service et vérifier le raisonnement en ouvrant la réponse.</p>
+<details><summary>1. Des salariés ont déjà des comptes AD DS locaux et doivent utiliser Microsoft 365 avec une identité hybride. Quelle solution ?</summary><p>Microsoft Entra Connect Sync pour synchroniser les comptes vers Entra ID.</p></details>
+<details><summary>2. Une ancienne application exige LDAP et Kerberos, sans contrôleur de domaine à administrer. Quel service ?</summary><p>Microsoft Entra Domain Services.</p></details>
+<details><summary>3. Mot de passe et question secrète : est-ce du MFA ?</summary><p>Non : ces deux éléments relèvent du facteur connaissance. Mot de passe et clé physique combinent connaissance et possession.</p></details>
+<details><summary>4. Contributor sur l’abonnement et Reader sur RG-RH : peut-on modifier une VM dans RG-RH ?</summary><p>Oui, en l’absence d’autres restrictions. Les rôles sont cumulatifs et Contributor est hérité.</p></details>
+<details><summary>5. Une application doit lire un secret sans stocker sa clé d’accès. Quelles deux mesures ?</summary><p>Identité managée et attribution du rôle Key Vault Secrets User à cette identité, avec le modèle Azure RBAC du coffre.</p></details>
+<details><summary>6. Plusieurs applications partagent une identité qui doit survivre à leur suppression. Quel type d’identité ?</summary><p>Une identité managée user-assigned, indépendante des applications.</p></details>
+<details><summary>7. Exiger le MFA à l’étranger, limiter la gestion aux VM RH et relever les erreurs de configuration : quels services ?</summary><p>Conditional Access pour le contexte de connexion ; RBAC pour les autorisations ; Defender for Cloud pour la posture de sécurité.</p></details>
+<details><summary>8. Un utilisateur Reader réussit son MFA. Peut-il redémarrer une VM ?</summary><p>Non. Le MFA confirme l’identité, mais ne change pas les droits RBAC.</p></details>
+<h3>Sources officielles</h3>
+<ul><li><a href="https://learn.microsoft.com/fr-fr/training/modules/describe-azure-identity-access-security/">Microsoft Learn — Identité, accès et sécurité Azure</a></li><li><a href="https://learn.microsoft.com/fr-fr/training/modules/secure-azure-resources-with-rbac/">Sécuriser les ressources avec Azure RBAC</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview">Identités managées</a> · <a href="https://learn.microsoft.com/fr-fr/azure/key-vault/general/rbac-guide">Autorisations Azure Key Vault</a></li></ul>
+</section>
 <section id="revision">
 <h2>Révision express</h2>
 <p><strong>Où ?</strong> Région et zone. <strong>Qui peut gérer ?</strong> Abonnement, groupe de ressources et droits associés. <strong>Sur quoi tourne le code ?</strong> VM, App Service, conteneur ou Functions. <strong>Quel trafic passe ?</strong> Réseau et règles d’accès.</p>
-<p>Suite du parcours : <strong>stockage Azure</strong>, puis <strong>identité, accès et sécurité</strong>.</p>
+<p><strong>Où sont les données ?</strong> Blob, Files, disques et redondance. <strong>Qui se connecte et avec quels droits ?</strong> Entra ID, Conditional Access, MFA et RBAC. <strong>Comment protéger les secrets et les ressources ?</strong> Identité managée, Key Vault, Zero Trust et Defender for Cloud.</p><p>Suite du parcours : <strong>gestion et gouvernance Azure</strong>. Certification AZ-900 en préparation.</p>
 </section>
 <footer><h2>Liens de révision</h2>
 <a href="az-900-cours-1.html">← Cours 1 : Les bases du cloud</a>
